@@ -11,7 +11,7 @@
 - **Linking madness**: The workaround is to use [npm link](https://docs.npmjs.com/cli/link) to symlink your **application** directly to **lib3**.  But NPM creates symlinks via a global folder, which causes trouble if you need to work with multiple branches of **lib3** on the same laptop.  Also, with 10+ libraries, it's hard to remember what is symlinked to what.
 - **Downstream victims**: When Bob publishes a change to **lib3**, it can take a while before all downstream projects get updated to use it.  If there's a regression, it might be a week before Alice tries to run "npm update" in **lib1** and discovers the problem.  By then, maybe Bob has left for his backpacking trip across Europe.  Why should Alice shoulder the burden of investigating someone else's bug?
 
-## Rush to the rescue!
+### Rush to the rescue!
 
 The **"one repo per package"** approach makes sense for typical NPM packages because they're developed by random, uncoordinated strangers on the internet.  Whereas in our example, everyone works at the same company, and their packages are part of a big architecture, not isolated utilities.  A better rule should be **"one Git repo per team"**, or perhaps **"as few Git repos as possible to get the job done"**.
 
@@ -24,7 +24,7 @@ If you're looking to consolidate many NPM packages into a central git repo, you 
 - **Incremental and subset builds:** If you make changes to a few projects, Rush can detect what changed and do an incremental build of any dependent projects.  Also, if you have 5 different applications in your repo, you can say "only build these two applications" and Rush will determine the minimal subset of dependencies to build.
 - **Cyclic dependencies:** If you have hammers that build hammer factory factories, Rush supports this too.
 
-## But what about...
+### But what about...
 
 #### Won't my NPM installs be slow?
 If you use NPM a lot, you're probably doing some math in your head: If my current install takes 3 minutes, and you want me to put 20 projects in one repo, won't that multiply my install time to 60 minutes!?  Nope.  Rush centralizes your dependencies in a "common" folder and runs "npm install" exactly once, with essentially the same install time as your original monolithic application.
