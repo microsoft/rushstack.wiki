@@ -1,4 +1,6 @@
 ![rush](https://github.com/Microsoft/web-build-tools/blob/master/common/wiki-images/rush-logo.png)
+<br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://aka.ms/rush
 
 **Rush** makes life easier for JavaScript developers who build and publish many [NPM packages](https://www.npmjs.com/) at once.  Most people don't start out like that.  They start by building a single web application, not a library.  Over time their application grows and grows, until one day you are sitting in front of a massive rat's nest of poorly factored components, and the need arises to share some code.  Time to refactor!  It's obvious that you must split this thing up into manageable libraries with well-defined purposes.  NPM packages are how you do that in JavaScript.  The convention seems to be "one GitHub repo for each package."  So you create 10 Git repos and give it a try...
 
