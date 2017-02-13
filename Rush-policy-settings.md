@@ -1,4 +1,4 @@
-The  [rush-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/rush/rush-lib/src/rush-schema.json) defines some additional settings you can specify in **rush.json**.
+The  [rush-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/rush/rush-lib/src/rush-schema.json) JSON schema defines some additional settings you can specify in **rush.json**.
 
 ## projectFolderMinDepth: Controlling folder size
 
