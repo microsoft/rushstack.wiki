@@ -35,7 +35,7 @@ Nope!  Rush works within the existing systems and standards.  It just does thing
 - Each project folder can still build without Rush; just do "npm install" and "gulp" as usual
 - A project can be moved to a separate repo at any time, without any code changes; no commitment!
 
-## Getting Started
+# Getting Started
 
 From your shell, install the tool like this:
 ```
@@ -52,5 +52,6 @@ $ rush link
 $ rush rebuild -q
 ```
 
+Then take a look at these topics:
 - [[Setting up a repo for Rush]]
 - [[Everyday Rush commands]]
