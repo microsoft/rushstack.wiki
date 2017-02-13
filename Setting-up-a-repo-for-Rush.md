@@ -18,9 +18,12 @@ The first step is to create a config file "**~/demo/rush.json**".  It should con
 
 ```json
 {
-  "npmVersion": "4.0.5",
+  "commonFolder": "common",
   "rushMinimumVersion": "1.5.1",
+  "npmVersion": "4.0.5",
   "nodeSupportedVersionRange": ">=6.9.0 <7.0.0",
+  "useLocalNpmCache": true,
+
   "projects": [
     {
       "packageName": "application",
@@ -37,3 +40,23 @@ The first step is to create a config file "**~/demo/rush.json**".  It should con
   ]
 }
 ```
+
+Notes about options:
+
+| JSON Field                 | Notes                                                                 |
+| -------------------------- | --------------------------------------------------------------------- |
+| commonFolder               | The folder under **~/demo** where cross-project state will be saved.  |
+|                            | Generally it is recommended to leave this as **~/demo/common/**.      |
+|                            | The Rush convention is that every top-level directory contain a       |
+|                            | buildable NPM package; the "common" folder is the only exception.     |
+| rushMinimumVersion         | Specify your version of Rush here.  If developers have an old version,|
+|                            | they will be asked to upgrade.  This ensures their Rush tool will     |
+|                            | support all the settings in your rush.json.                           |
+| npmVersion                 | Rush will install and use this specific version of NPM when building. |
+|                            | This is needed to get deterministic results, since the NPM tool       |
+|                            | has unpredictable quirks depending on its version.                    |
+| nodeSupportedVersionRange  | This field tells developers which versions of the NodeJS engine       |
+|                            | to use for your repo, to minimize the time you waste with             |
+|                            | engine bugs.  We suggest to disallow NodeJS releases that are not     |
+|                            | [LTS](https://github.com/nodejs/LTS), since they frequently seem to   |
+|                            | have problems.                                                        |
