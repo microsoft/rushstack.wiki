@@ -134,7 +134,7 @@ After setting up this file, run "rush generate" to populate it.  The file will g
   "nonBrowserPackages": [
     {
       "name": "@microsoft/gulp-core-build",
-      "allowedCategories": [ "internal", "published" ]
+      "allowedCategories": [ "internal" ]
     },
     {
       "name": "@microsoft/node-library-build",
@@ -149,8 +149,10 @@ After setting up this file, run "rush generate" to populate it.  The file will g
 }
 ```
 
-In addition to the categories, note that the file is separated into "nonBrowserPackages" (for NodeJS development) and "browserPackages" (for use in a web page).  This provides an additional granularity, since the requirements are so different for those two environments.
+For example, this file is showing that the external dependency **@microsoft/gulp-core-build** was found in the package.json file for an "internal" project (let's say **~/demo/lib1**) but not any "public" project (such as **~/demo/application**).
+
+In addition to the categories, note that the above file is separated into "nonBrowserPackages" (for NodeJS development) and "browserPackages" (for use in a web page).  This provides an additional granularity, since the requirements are so different for those two environments.  Rush has no way to detect whether an NPM package is for the browser or not; to use this feature, you must manually move it to the other section and then run "rush generate" again.
 
 #### How approvals work
 
-Whenever "rush generate" is run, the state of this file will be broadened to match the current contents of package.json.  This file must be committed to Git.  When the developer creates a pull request, the PR diff can be used to trigger a special signoff.
+Whenever "rush generate" is run, the state of this file will be broadened to match the current contents of package.json.  This file must be committed to Git.  When the developer creates a pull request, the PR diff can be used e.g. to trigger a special signoff.
