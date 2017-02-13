@@ -20,6 +20,8 @@ The **"one repo per package"** approach makes sense for public NPM packages beca
 - **Incremental and subset builds:** If you make changes to a project, Rush can detect the minimal set of projects that need to be rebuilt.  If you have 5 different applications in your repo, you can say "just build these two applications" and it will figure out the minimal set of dependencies to build.
 - **Cyclic dependencies:** If you have tools that are used to build themselves, Rush supports this too.
 
+## But what about...
+
 #### If I'm to building everything together, won't my installs be slow?
 Now if you've used NPM, you're probably thinking skeptically: That sounds great, but if "npm install" typically takes 3 minutes, and I have 20 projects in one repo, that's going to be like 60 minutes of waiting before I can start compiling anything!?  Nope.  Rush collects all your dependencies into a "common" folder and runs "npm install" exactly once, with essentially the same install time as a single project.
 
