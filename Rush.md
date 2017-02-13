@@ -13,24 +13,24 @@
 
 ## Rush to the rescue!
 
-The **"one repo per package"** approach makes sense for typical NPM packages because they're developed by random, uncoordinated strangers on the internet.  Whereas in our example, everyone works at the same company, and their packages are part of a big architecture, not isolated utilities.  A better rule should be **"one Git repo per team"**, or perhaps **"as few Git repos as possible to get the job done"**.  From this view, Rush allows you to consolidate many NPM packages into a single git repo.
+The **"one repo per package"** approach makes sense for typical NPM packages because they're developed by random, uncoordinated strangers on the internet.  Whereas in our example, everyone works at the same company, and their packages are part of a big architecture, not isolated utilities.  A better rule should be **"one Git repo per team"**, or perhaps **"as few Git repos as possible to get the job done"**.
 
-This brings a bunch of nice features:
+If you're looking to consolidate many NPM packages into a central git repo, you came to the right place.  Rush is a fast, professional solution for managing projects.  It regularly builds repos containing 50+ packages.  Some features:
 
-- **Automatic local linking:** During development, your projects are locally symlinked to each other; you can immediately see the effects of a change without publishing anything.  Under this model, Bob cannot merge his fix to **lib3** without passing unit tests for all downstream projects.
+- **Automatic local linking:** During development, your projects are locally symlinked to each other; you can immediately see the effects of a change without publishing anything.  Under this model, Bob cannot merge his fix to **lib3** without passing unit tests for all downstream projects such as Alice's **lib1**.
 - **Bulk publishing:** When it's time to publish your packages, Rush can detect which packages have changed, automatically bump all the appropriate version numbers, and run "npm publish" in each folder.
 - **Changelog tracking:** Each time a PR is created, the change can be recorded using the Rush tool.  When packages are published, the changes are automatically aggregated into a nicely formatted [CHANGELOG.md](https://github.com/Microsoft/web-build-tools/blob/master/web-library-build/CHANGELOG.md) file.
 - **Dependency solver:** Rush automatically detects your dependency graph and builds your projects in the right order.  When packages don't directly depend on each other, Rush executes their builds in parallel.
-- **Incremental and subset builds:** If you make changes to a project, Rush can detect the minimal set of projects that need to be rebuilt.  If you have 5 different applications in your repo, you can say "just build these two applications" and it will figure out the minimal set of dependencies to build.
-- **Cyclic dependencies:** If you have tools that are used to build themselves, Rush supports this too.
+- **Incremental and subset builds:** If you make changes to a few projects, Rush can detect what changed and do an incremental build of any dependent projects.  Also, if you have 5 different applications in your repo, you can say "only build these two applications" and Rush will determine the minimal subset of dependencies to build.
+- **Cyclic dependencies:** If you have hammers that build hammer factory factories, Rush supports this too.
 
 ## But what about...
 
-#### Won't my installs be slow?
-If you've used NPM much, you're probably doing some math in your head: If "npm install" current takes 3 minutes, and you want me to put 20 projects in one repo, won't that multiply my install time to like 60 minutes!?  Nope.  Rush centralizes your dependencies in a "common" folder and runs "npm install" exactly once, with essentially the same install time as a single project.
+#### Won't my NPM installs be slow?
+If you use NPM a lot, you're probably doing some math in your head: If my current install takes 3 minutes, and you want me to put 20 projects in one repo, won't that multiply my install time to 60 minutes!?  Nope.  Rush centralizes your dependencies in a "common" folder and runs "npm install" exactly once, with essentially the same install time as your original monolithic application.
 
 #### Will Rush make my project nonstandard?
-Nope!  Rush works within the existing systems and standards.  It just does it better and faster.
+Nope!  Rush works within the existing systems and standards.  It just does things better and faster.
 - Each project folder remains self-contained
 - Each project folder can still build without Rush; just do "npm install" and "gulp" as usual
 - A project can be moved to a separate repo at any time, without any code changes; no commitment!
@@ -43,7 +43,7 @@ $ npm install @microsoft/rush
 $ rush -h
 ```
 
-If you want to see an example of Rush in action, try running these commands:  :-)
+If you want to see a quick example of Rush in action, try running these commands:  :-)
 ```
 $ git clone https://github.com/Microsoft/web-build-tools
 $ cd web-build-tools
@@ -53,4 +53,4 @@ $ rush rebuild -q
 ```
 
 - [[Setting up a repo for Rush]]
-- Everyday Rush commands
+- [[Everyday Rush commands]]
