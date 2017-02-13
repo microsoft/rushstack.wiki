@@ -35,7 +35,7 @@ Nope!  Rush works within the existing systems and standards.  It just does thing
 - Each project folder can still build without Rush; just do "npm install" and "gulp" as usual
 - A project can be moved to a separate repo at any time, without any code changes; no commitment!
 
-## Getting Started with Rush
+## Getting Started
 
 From your shell, install the tool like this:
 ```
