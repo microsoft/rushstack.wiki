@@ -13,7 +13,7 @@
 
 ## Rush to the rescue!
 
-The **"one repo per package"** approach makes sense for typical NPM packages because they're developed by random, uncoordinated strangers on the internet.  Whereas in our example, everyone works at the same company, and their packages are part of a big architecture, not isolated utilities.  A better rule should be **"one Git repo per team"**, or perhaps **"as few Git repos as needed to get the job done"**.  From this view, Rush allows you to consolidate many NPM packages into a single git repo.
+The **"one repo per package"** approach makes sense for typical NPM packages because they're developed by random, uncoordinated strangers on the internet.  Whereas in our example, everyone works at the same company, and their packages are part of a big architecture, not isolated utilities.  A better rule should be **"one Git repo per team"**, or perhaps **"as few Git repos as possible to get the job done"**.  From this view, Rush allows you to consolidate many NPM packages into a single git repo.
 
 This brings a bunch of nice features:
 
