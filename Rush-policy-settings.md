@@ -75,3 +75,82 @@ Aborting, so you can go fix your settings.  (Or use --bypass-policy to skip.)
 ```
 
 ## packageReviewFile: Approving new NPM dependencies
+
+Are there certain people on your team who constantly find interesting new libraries and add them to your package.json?  This can quickly get out of hand, especially in environments that require legal or security reviews for new dependencies.  The **packageReviewFile** feature allows you to detect when new NPM dependencies are introduced.
+
+Since different levels of scrutiny are often required (e.g. for a shipping product, versus an intern project, versus an internal library), we define "review categories".  This allows us to approve a package once for an entire category of projects, while still being alerted when the dependency is used somewhere else.
+
+Continuing the example scenario from [[Setting up a repo for Rush]], here's how we would update **rush.json** to define some review categories for "published" versus "internal" projects:
+
+```JavaScript
+{
+  "commonFolder": "common",
+  "npmVersion": "4.0.5",
+  "rushMinimumVersion": "1.5.1",
+  "nodeSupportedVersionRange": ">=6.9.0 <7.0.0",
+  "useLocalNpmCache": true,
+
+  // These categories are used for the "reviewCategory" setting below.
+  "reviewCategories": [ "published", "internal" ],
+  // Where to put the the package review file.
+  "packageReviewFile": "common/package-dependencies.json",
+
+  "projects": [
+    {
+      "packageName": "application",
+      "projectFolder": "application",
+      "reviewCategory": "internal"
+    },
+    {
+      "packageName": "lib1",
+      "projectFolder": "lib1",
+      "reviewCategory": "internal"
+    },
+    {
+      "packageName": "lib2",
+      "projectFolder": "lib2",
+      "reviewCategory": "published"
+    }
+  ]
+}
+```
+
+NOTE: Currently, the **packageReviewFile** file is not automatically created.
+You will need to create the file manually by pasting some text like this:
+
+**~/demo/common/package-dependencies.json**:
+```JavaScript
+{
+  "nonBrowserPackages": [],
+  "browserPackages": []
+}
+```
+
+After setting up this file, run "rush generate" to populate it.  The file will get rewritten with content like this:
+
+```JavaScript
+// DO NOT ADD COMMENTS IN THIS FILE.  They will be lost when the Rush tool resaves it.
+{
+  "nonBrowserPackages": [
+    {
+      "name": "@microsoft/gulp-core-build",
+      "allowedCategories": [ "internal", "published" ]
+    },
+    {
+      "name": "@microsoft/node-library-build",
+      "allowedCategories": [ "internal", "published" ]
+    },
+    {
+      "name": "gulp",
+      "allowedCategories": [ "internal", "published" ]
+    }
+  ],
+  "browserPackages": []
+}
+```
+
+In addition to the categories, note that the file is separated into "nonBrowserPackages" (for NodeJS development) and "browserPackages" (for use in a web page).  This provides an additional granularity, since the requirements are so different for those two environments.
+
+#### How approvals work
+
+Whenever "rush generate" is run, the state of this file will be broadened to match the current contents of package.json.  This file must be committed to Git.  When the developer creates a pull request, the PR diff can be used to trigger a special signoff.
