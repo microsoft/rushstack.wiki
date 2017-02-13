@@ -37,5 +37,20 @@ Nope!  Rush works within the existing systems and standards.  It just does it be
 
 ## Getting Started with Rush
 
-- Converting a repo to use Rush
-- Everyday commands in a rushified repo
+From your shell, install the tool like this:
+```
+$ npm install @microsoft/rush
+$ rush -h
+```
+
+If you want to see an example of Rush in action, try running these commands:  :-)
+```
+$ git clone https://github.com/Microsoft/web-build-tools
+$ cd web-build-tools
+$ rush install
+$ rush link
+$ rush rebuild -q
+```
+
+- [[Setting up a repo for Rush]]
+- Everyday Rush commands
