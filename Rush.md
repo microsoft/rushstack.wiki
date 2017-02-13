@@ -9,7 +9,7 @@ It is a terrible experience!  There are just so many problems:
 - **Linking madness**: The workaround is to use [npm link](https://docs.npmjs.com/cli/link) to symlink your *application** directly to **lib3**.  But this goes through a global folder, so you can't easily build two branches of **lib3** on the same laptop.  Also, with 10+ libraries, it's easy to forget what is linked to what.
 - **Downstream victims**: When Bob publishes a change to **lib3**, it can take a while before all downstream projects get updated to use it.  If a regression or break occurs, it might be a week before Alice tries to run "npm update" in **lib1** and finds out that it's broken, at which point Bob has left for his backpacking trip across Europe.  That's not fair!
 
-# Rush to the rescue!
+## Rush to the rescue!
 
 The **"one repo per package"** approach makes sense for public NPM packages because they're developed by random, uncoordinated strangers on the internet.  A better rule should be **"one repo per team"**, or perhaps **"as few git repos as practically possible"**.  Rush allows you to consolidate many NPM packages in a single git repo:
 
@@ -29,3 +29,4 @@ Nope:
 - Each project folder can still run "npm install" and "gulp" by itself, without the Rush tool.
 - As such, any project can be moved to a separate repo at any time, without any code changes.
 
+## Getting Started with Rush
