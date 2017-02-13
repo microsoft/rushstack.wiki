@@ -76,3 +76,29 @@ Besides **~/demo/common/package.json**, a number of other files will be created:
 | common/npm-shrinkwrap.json  | **YES** | The NPM "[shrinkwrap](https://docs.npmjs.com/cli/shrinkwrap)" file. This ensures that if two developers pull the same checkpoint from Git, they will get the same results when they run "npm install." This is crucial to avoiding maddening issues with "I dunno -- it builds for me!". |
 | common/package.json         | **YES** | The common package definition. |
 | common/rush-link.json       | No  | Don't worry about this file.  It is created whenever you run "rush link", and read by later commands such as "rush build". |
+
+## Step 3: Set up .gitignore
+
+Based on the above, you might want to add something like this to your top-level **~/demo/.gitignore** file:
+```
+# Rush files
+/common/last-install.flag
+/common/local-npm
+/common/npm-cache
+/common/npm-local
+/common/npm-tmp
+/common/rush-link.json
+/common/rush-recycler
+package-deps.json
+```
+
+Note: When using Rush, we recommend not to define project-specific .gitignore files (e.g. don't create **~/demo/lib1/.gitignore**), unless you have rules that are very unique to a particular project.  When you are managing a large number of NPM packages, copying+pasting boilerplate config files increases your maintenance cost, because these files inevitably get out of sync with each other.
+
+## Step 4
+Commit the "rush generate" files to Git:
+```
+$ cd ~/demo
+$ git add ./common/temp_modules/...
+$ git add ./common/npm-shrinkwrap.json
+$ git add ./common/package.json 
+```
