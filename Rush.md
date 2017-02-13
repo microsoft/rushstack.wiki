@@ -26,14 +26,14 @@ This brings a bunch of nice features:
 
 ## But what about...
 
-#### If I'm to building everything together, won't my installs be slow?
-Now if you've used NPM, you're probably thinking skeptically: That sounds great, but if "npm install" typically takes 3 minutes, and I have 20 projects in one repo, that's going to be like 60 minutes of waiting before I can start compiling anything!?  Nope.  Rush collects all your dependencies into a "common" folder and runs "npm install" exactly once, with essentially the same install time as a single project.
+#### Won't my installs be slow?
+If you've used NPM much, you're probably doing some math in your head: If "npm install" current takes 3 minutes, and you want me to put 20 projects in one repo, won't that multiply my install time to like 60 minutes!?  Nope.  Rush centralizes your dependencies in a "common" folder and runs "npm install" exactly once, with essentially the same install time as a single project.
 
 #### Will Rush make my project nonstandard?
-Nope:
-- Each project folder remains self-contained, and does not reference any files outside of itself.
-- Each project folder can still run "npm install" and "gulp" by itself, without the Rush tool.
-- As such, any project can be moved to a separate repo at any time, without any code changes.
+Not at all:
+- Each project folder remains self-contained
+- Each project folder can still build without Rush; just do "npm install" and "gulp" as usual
+- A project can be moved to a separate repo at any time, without any code changes; no commitment!
 
 ## Getting Started with Rush
 
