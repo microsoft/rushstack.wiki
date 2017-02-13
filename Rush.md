@@ -2,9 +2,9 @@
 <br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://aka.ms/rush
 
-**Rush** makes life easier for JavaScript developers who build and publish many [NPM packages](https://www.npmjs.com/) at once.  Most people don't start out like that.  They start by building a single web application, not a library.  Over time their application grows and grows, until one day you are sitting in front of a massive rat's nest of a project, and you need to share some code.  Time to refactor!  It's obvious that you must split this thing up into manageable libraries with well-defined purposes.  NPM packages are how you do that in JavaScript.  The convention seems to be "one GitHub repo for each package."  So you create 10 Git repos and give it a try...
+**Rush** makes life easier for JavaScript developers who build and publish many [NPM packages](https://www.npmjs.com/) at once.  Most people don't start out like that.  They start by building a single web application, not a library.  Over time their application grows and grows, until one day you are sitting in front of a monolithic rat's nest and realize you need to share some code with an unrelated project.  Time to refactor!  It's obvious that you must split this thing up into manageable libraries with well-defined purposes.  NPM packages are the way to do that in JavaScript.  Looking around, the convention seems to be "one GitHub repo for each package."  You create 10 Git repos and give it a try...
 
-Working with 10 repos is really painful!  There are just so many issues:
+...but working with 10 repos turns out to be painful!  There are just so many headaches:
 
 - **Tunnel vision**: If a colleague mostly does their work in repos 5 and 6, they will completely ignore pull requests from the other 8 repos.  Splitting into libraries was supposed to encourage reuse, but instead it's isolating each person in their own silo.
 - **Cascading publishing**: Suppose your application depends on **lib1**, which depends on **lib2**, which depends on **lib3**.  When you make a change to **lib3**, your change won't actually reach the application until each repo is updated/built/published in order:  **lib3** --> **lib2** --> **lib1** --> **application**.  When there are lots of changes in **lib3**, this quickly becomes tedious.  How will people even remember the right order to publish?
