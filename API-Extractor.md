@@ -1,6 +1,6 @@
 ![api-extractor](https://github.com/Microsoft/web-build-tools/blob/master/common/wiki-images/api-extractor-title.png)
 
-**API Extractor** helps you build better library packages using the TypeScript](https://www.typescriptlang.org/) language.  For example, suppose you are building a professional reusable NPM package called **awesome-widgets** that exports many TypeScript classes and interfaces.  Do any of the following problems sound familiar?
+**API Extractor** helps you build better library packages for the [TypeScript](https://www.typescriptlang.org/) language.  For example, suppose your company has created a reusable NPM package called **awesome-widgets** that exports many exciting TypeScript classes and interfaces.  See if any of the following problems sound familiar...
 
 - **Missing exports:** Your package exports an API function `AwesomeButton.draw()` that requires a parameter of type `DrawStyle`, but this enum isn't actually exported by your package.  Whoops!  Your consumers won't be able to call this API.
 
