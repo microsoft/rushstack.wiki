@@ -2,7 +2,7 @@
 <br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://aka.ms/rush
 
-**Rush** makes life easier for JavaScript developers who build and publish many [NPM packages](https://www.npmjs.com/) at once.  Most people don't start out like that.  They start by building a single web application, not a library.  Over time their application grows and grows, until one day need to share some code, and realize you are sitting in front of a monolithic rat's nest.  Time to refactor!  It's obvious that you must split this thing up into manageable libraries with well-defined purposes.  NPM packages are the way to do that in JavaScript.  Looking around, the convention seems to be "one GitHub repo for each package."  You create 10 Git repos and give it a try...
+**Rush** makes life easier for JavaScript developers who build and publish many [NPM packages](https://www.npmjs.com/) at once.  Most people don't start out like that.  They start by building a single web application, not a library.  Over time their application grows and grows, until one day need to share some code and realize you are sitting in front of a monolithic rat's nest.  Time to refactor!  It's obvious that you must split this thing up into manageable libraries with well-defined purposes.  NPM packages are the way to do that in JavaScript.  Looking around, the convention seems to be "one GitHub repo for each package."  You create 10 Git repos and give it a try...
 
 ...but working with 10 repos turns out to be painful!  There are just so many headaches:
 
