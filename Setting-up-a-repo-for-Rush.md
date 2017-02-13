@@ -16,8 +16,9 @@ $ gulp
 ## Step 1: Create rush.json
 The first step is to create a config file "**~/demo/rush.json**".  It should conform to [rush-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/rush/rush-lib/src/rush-schema.json).  It will look like this:
 
-```json
+```JavaScript
 {
+  // NOTE: Comments are allowed in Rush config files :-)
   "commonFolder": "common",
   "rushMinimumVersion": "1.5.1",
   "npmVersion": "4.0.5",
@@ -77,7 +78,24 @@ Besides **~/demo/common/package.json**, a number of other files will be created:
 | common/package.json         | **YES** | The common package definition. |
 | common/rush-link.json       | No  | Don't worry about this file.  It is created whenever you run "rush link", and read by later commands such as "rush build". |
 
-## Step 3: Set up .gitignore
+## Step 3: Verify that it builds
+Now, let's try building your project:
+```
+$ cd ~/demo
+$ rush link
+$ rush rebuild
+```
+
+If it worked, great! Proceed to Step 4.
+
+If something failed, you may need to investigate.  Important points to keep in mind:
+- **DO NOT USE NPM COMMANDS**.  While you are Rush-linked, you must NOT use commands like "**npm link**" or "**npm install**" inside a project folder.  (If you need to do that, first do "**rush unlink**".)
+- It is safe to run Gulp commands in any project folder (e.g. "**gulp clean**" or "**gulp build**").  You don't need to do "**rush rebuild**" every time.
+- If you edit any **package.json** files, you must run "**rush generate**" again.  Sorry!
+
+Once you get a successful "**rush rebuild**", proceed to Step 4.
+
+## Step 4: Set up .gitignore
 
 Based on the above, you might want to add something like this to your top-level **~/demo/.gitignore** file:
 ```
@@ -92,13 +110,47 @@ Based on the above, you might want to add something like this to your top-level 
 package-deps.json
 ```
 
-Note: When using Rush, we recommend not to define project-specific .gitignore files (e.g. don't create **~/demo/lib1/.gitignore**), unless you have rules that are very unique to a particular project.  When you are managing a large number of NPM packages, copying+pasting boilerplate config files increases your maintenance cost, because these files inevitably get out of sync with each other.
+Note: When using Rush, we recommend to avoid project-specific **.gitignore** files (e.g. don't create **~/demo/lib1/.gitignore**), except for certain rules that are very unique to a particular project.  When you are managing a large number of NPM packages, copying+pasting boilerplate into each project increases your maintenance costs whenever global changes are needed.
 
-## Step 4
-Commit the "rush generate" files to Git:
+## Step 5: Committing the output from "rush generate"
+Commit the "rush generate" files to Git.  Something like this:
 ```
 $ cd ~/demo
 $ git add ./common/temp_modules/...
 $ git add ./common/npm-shrinkwrap.json
 $ git add ./common/package.json 
+$ git commit -m "Hello, Rush!"
+```
+
+That's the basics!  For your daily workflow of **pull --> install --> build --> commit**, see [[Everyday Rush commands]].
+
+# Advanced configurations
+
+The  [rush-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/rush/rush-lib/src/rush-schema.json) defines some additional settings you can specify in **rush.json**.
+
+### Project folder depth
+
+Rush repositories can grow very big.  We currently build around 75 projects in the SPFx git repository at Microsoft.  When you have lots of projects (and maybe several repositories), it's very useful to impose a rigorous structure that makes it immediately obvious which folders contain buildable projects.  We suggest a convention like this:
+
+- In the repo, top-level folders are "category folders" (e.g. "**~/demo/libraries**")
+- Project folders are always nested under a category folder (e.g. "**~/demo/libraries/lib1**")
+- A project folder must always be at the second level (e.g. we forbid nesting such as "**~/demo/libraries/lib1/lib2**")
+- Cross-project files are always stored in the common folder (e.g. "**~/demo/common/docs**", "**~demo/common/scripts**", etc.)
+- There are no exceptions to these rules
+
+If we want to adopt this policy for our demo repo, we can move the projects into category folders like this:
+
+**~/demo/apps/application**
+**~/demo/libraries/lib1**
+**~/demo/libraries/lib2**
+
+...and then enforce that projects must be a the second level using these settings in **~/demo/rush.json**:
+
+```JavaScript
+  // The minimum folder depth for the projectFolder field.
+  // (The default value is 1, i.e. no slashes in the path name.)
+  "projectFolderMinDepth": 2,
+  // The maximum folder depth for the projectFolder field.
+  // (The default value is 2, i.e. a single slash in the path name.)
+  "projectFolderMaxDepth": 2,
 ```
