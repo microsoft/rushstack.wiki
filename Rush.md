@@ -1,11 +1,12 @@
 ![rush](https://github.com/Microsoft/web-build-tools/blob/master/common/wiki-images/rush-logo.png)
 
-A typical web project may consume hundreds of NPM packages, each developed
-independently by a random stranger somewhere on the internet.  Each project
-has its own Git repository, is conceptually self-contained, and tries to
-maintain an API contract conforming to [SemVer](http://semver.org/).  When
-there is a bug in one of these packages, a pull request is merged, the version
-is bumped, and a new release is published.  The new release then begins a
-slow propagation across the internet, as each downstream project upgrades
-and reacts to any incompatibilities that may arise in a delightful symphony
-of distributed collaboration.
+**Rush** makes life easier for JavaScript developers who build and publish many [NPM packages](https://www.npmjs.com/) at once.  Most people don't start out like that.  They start by building a single web application, not a library.  Over time the application grows and grows, until one day you are sitting in front of a massive rat's nest of poorly factored components, and the need arises to share some code.  Time to refactor!  It's obvious that you must split this thing up into manageable libraries with well-defined purposes.  NPM packages are how you do that in JavaScript.  The convention seems to be "one GitHub repo for each package."  So you create 10 Git repos and give it a try...
+
+It is a terrible experience!  The **"one repo per package"** works because public NPM packages are authored by random, uncoordinated strangers on the internet.  The more fundamental rule should be **"one git repo per team"**, or perhaps **"as few git repos as practically possible"**.  Otherwise you get these problems:
+
+- **Tunnel vision**: If a person works mostly on repos 5 and 6, they tend to completely ignore pull requests from all the other repos.  Splitting your code into libraries was supposed to encourage reuse, but instead it isolates each team in their own silo.
+- **Cascading publishing**: Suppose your application depends on **lib1**, which depends on **lib2**, which depends on **lib3**.  When you make a change to **lib3**, your change won't actually ship in the application until you update/build/publish each repo in a choreographed order:  **lib3** --> **lib2** --> **lib1** --> **application**.  If you are actively working on **lib3**, this quickly becomes tedious.
+- **Linking madness**: The workaround is to use [npm link](https://docs.npmjs.com/cli/link) to symlink your *application** directly to **lib3**.  But this goes through a global folder, so you can't easily build two branches of **lib3** on the same laptop.  Also, with 10+ libraries, it's easy to forget what is linked to what.
+- **Downstream victims**: When someone publishes a change to **lib3**, it can take a while before all downstream projects get updated to use it.  If a regression or break occurs, it will be found by the person who merely tried to run "npm update" in **lib1**, not the person who caused the problem in **lib3**.
+
+
