@@ -6,7 +6,7 @@
 
 - **Accidental exports:** You meant for your`DrawHelper` class to be kept internal, but one day you realize it's exported by your package.  Uh oh!  If any consumers are calling this API, they're going to complain when you remove it.  How do we avoid that in the future?
 
-- **Detecting minor/major versioning:** The [SemVer](http://semver.org/) standard defines any easy way to distinguish "patch", "minor", and "major" versions. This helps your consumers to understand the impact of updating.  When it's time for you to publish a new release, how do you know what kind of change it was?  For active projects, the API contract easily gets lost amidst all the implementation details.
+- **Detecting minor/major versioning:** The [SemVer](http://semver.org/) standard defines any easy way to distinguish "patch", "minor", and "major" versions. This helps your consumers to understand the impact of updating.  When it's time for you to publish a new release, how do you know if it was "patch" or "minor"?  For active projects, the API contract easily gets lost amidst all the implementation details.
 
 - **Accidental breaks:** Your consumers keep complaining that their code won't compile after supposedly "minor" updates of **awesome-widgets**.  Certain people just don't understand versioning!  To address this, you boldly propose that every pull request must be approved by an experienced dev on your team.  But that's unrealistic -- there are just so many PRs each day!  How to detect the changes that actually affect your API contract and flag them for review?  That would focus attention in the right place.
 
