@@ -40,6 +40,10 @@ Nope!  Rush works within the existing systems and standards.  It just does thing
 From your shell, install the tool like this:
 ```
 $ npm install @microsoft/rush
+```
+
+To see the command-line help, do this:
+```
 $ rush -h
 ```
 
