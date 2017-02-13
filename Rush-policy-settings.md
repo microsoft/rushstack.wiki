@@ -29,4 +29,49 @@ If we want to adopt this policy for our demo repo, we can move the projects into
 
 ## allowedEmailRegExps: Avoiding private e-mail addresses
 
+Git requires every commit to be accompanied by a name and e-mail address.  However, there is no validation of these fields, and their defaults are pulled from a global setting on your PC that's easy to forget about.  When using Git for work, people often accidentally commit using an unintended e-mail address that looks... less than professional.  If the repo is hosted on GitHub, these e-mail addresses immediately become queryable via the GitHub REST API, easy pickings for unscrupulous spammers.  The privacy settings for your GitHub account don't affect "git commit".
+
+Rush can help, though.  The "gitPolicy" setting in **rush.json** allows you to specify a list of acceptable e-mail patterns for a repository.  The patterns are regular expressions.  (Since they are inside a JSON string literal, note that backslashes must be double-escaped.)
+
+```JavaScript
+  "gitPolicy": {
+    // A list of regular expressions describing allowable e-mail patterns
+    // for Git commits.  They are case-insensitive anchored JavaScript RegExps.
+    // Example: ".*@example\\.com"
+    "allowedEmailRegExps": [
+      // Require GitHub scrubbed e-mails
+      "[^@]+@users\\.noreply\\.github\\.com"
+    ],
+
+    // An example valid e-mail address for "Mr. Example" that conforms to one
+    // of the allowedEmailRegExps.  Example: "mr-example@contoso.com"
+    "sampleEmail": "mrexample@users.noreply.github.com"
+  },
+```
+
+Whenever the developer runs "rush install", Rush will check that their e-mail address follows one of the patterns.  If not, it displays a warning like this:
+
+```
+$ rush install
+Rush Multi-Package Build Tool
+
+Checking Git policy for this repository.
+
+Hey there!  To keep things tidy, this repo asks you to submit your Git commmits
+using an e-mail like this pattern:
+
+    [^@]+@users\.noreply\.github\.com
+
+...but yours is configured like this:
+
+    Bob <bobbles@somewhere.sketchy.int>
+
+To fix it, you can use commands like this:
+
+    git config --local user.name "Mr. Example"
+    git config --local user.email "mrexample@users.noreply.github.com"
+
+Aborting, so you can go fix your settings.  (Or use --bypass-policy to skip.)
+```
+
 ## packageReviewFile: Approving new NPM dependencies
