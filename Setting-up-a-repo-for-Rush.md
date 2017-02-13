@@ -64,8 +64,8 @@ $ rush generate
 
 Besides **~/demo/common/package.json**, a number of other files will be created:
 
-| File                        | Add to Git? | What it is                      |
-| :-------------------------- | :---------- | ------------------------------- |
+| File(s)                     | Add to Git? | What it does                    |
+| :-------------------------- | :---------- | :------------------------------ |
 | common/node_modules/...     | No  | The installed packages.  This is a plain old "npm install" output, with no symlinks in this tree. |
 | common/npm-cache/...        | No  | Temporary files created if you specified **useLocalNpmCache=true** above. |
 | common/npm-local/...        | No  | Based on the **npmVersion** setting, Rush will install NPM in your home directory and create a symlink to it for each repo that requests it. |
