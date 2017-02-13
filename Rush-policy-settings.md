@@ -27,6 +27,6 @@ If we want to adopt this policy for our demo repo, we can move the projects into
   "projectFolderMaxDepth": 2,
 ```
 
-## allowedEmailRegExps: Keeping private e-mail addresses out of the GitHub history
+## allowedEmailRegExps: Avoiding private e-mail addresses
 
-## packageReviewFile: Requiring approval when new NPM dependencies are introduced
+## packageReviewFile: Approving new NPM dependencies
