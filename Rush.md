@@ -32,3 +32,6 @@ Nope:
 - As such, any project can be moved to a separate repo at any time, without any code changes.
 
 ## Getting Started with Rush
+
+- Converting a repo to use Rush
+- Everyday commands in a rushified repo
