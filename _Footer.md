@@ -1,1 +1,1 @@
-<sub>Copyright (c) Microsoft Corporation. All rights reserved.</sub>
+*Copyright (c) Microsoft Corporation. All rights reserved.*
