@@ -1,4 +1,4 @@
-The **web-build-tools** GitHub repo hosts several different projects from Microsoft.
+The **web-build-tools** repo hosts various open-source TypeScript build tools from Microsoft.
 
 ## [[API Extractor]]
 - @microsoft/api-extractor
