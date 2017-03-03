@@ -1,17 +1,29 @@
 ![api-extractor](https://github.com/Microsoft/web-build-tools/blob/master/common/wiki-images/api-extractor-title.png)
 
-**API Extractor** helps you build better [TypeScript](https://www.typescriptlang.org/) library packages.  Let's say your company has published an NPM package called "**awesome-widgets**" that exports many exciting classes and interfaces.  See if any of the following issues sound familiar...
+**API Extractor** helps you build better [TypeScript](https://www.typescriptlang.org/) library packages.  Let's say your company has published an NPM package called "**awesome-widgets**" that exports many exciting classes and interfaces.  As developers start to depend on your library, you're likely to encounter the following issues...
 
-- **Detecting minor/major versioning:** The [SemVer](http://semver.org/) standard defines any easy way to distinguish "patch", "minor", and "major" versions. This helps your consumers to understand the impact of updating.  When it's time for you to publish a new release, how do you know if it was "patch" or "minor"?  For active projects, the API contract easily gets lost amidst all the implementation details.
+- **Detecting minor/major versioning:** The [SemVer](http://semver.org/) standard provides a way to communicate the impact of upgrading to your consumers, via "patch", "minor", and "major" version increments.  But when it's time to publish a new release, how to determine what changed?  For an active project with many source files, it's often not obvious which changes affected the API contract.
 
-- **Accidental breaks:** Your API consumers keep reporting that their code won't compile after a supposedly "minor" update.  To address this, you boldly propose that every **awesome-widgets** pull request must be approved by an experienced dev on your team.  But that proves unrealistic -- nobody has time to look at every single PR!  What you really need is a way to detect PRs that change API contracts, and flag them for review.  That would focus attention in the right place... but how to do that?
+- **Accidental breaks:**  People keep reporting that their code won't compile after a supposedly "minor" update of your library.  To address this, you boldly propose that every **awesome-widgets** pull request must be approved by an experienced developer from your team.  But that proves unrealistic -- nobody has time to look at every single PR!  What you really need is a way to detect PRs that change API contracts, and flag them for review.  That would focus attention in the right place... but how to do that?
 
-- **Missing exports:** Suppose the **awesome-widgets** package exports an API function `AwesomeButton.draw()` that requires a parameter of type `DrawStyle`, but somehow you forgot to export this enum.  When your consumers try to use the API, they can't specify a drawing style.  How to avoid these mistakes?
+- **Missing exports:** Suppose the **awesome-widgets** package exports an API function `AwesomeButton.draw()` that requires a parameter of type `DrawStyle`, but somehow you forgot to export this enum.  When someone tries to call that function, they can't specify the drawing style.  How to avoid these oversights?
 
-- **Accidental exports:** You meant for your`DrawHelper` class to be kept internal, but one day you realize it's exported by your package.  When you try to remove it, you find out that people are now relying on it.  How do we avoid this in the future?
+- **Accidental exports:** You meant for your`DrawHelper` class to be kept internal, but one day you realize it's being exported by your package.  When you try to remove it, you learn that some consumers are now relying on it.  How do we avoid this in the future?
 
-- **Alpha/Beta graduation:**  You frequently release prototypes of new APIs that are not ready for prime time.  If you did a major SemVer bump every time you change them, the villagers would be after you with torches and pitchforks.  A better approach is to designate certain classes/members as "**alpha**" quality, then promote them to "**beta**" and finally to "**public**" when they're mature.  But how to indicate this to your consumers?  (And how to detect scoping mistakes?  A "public" function should never return a "beta" type.)
+- **Alpha/Beta graduation:**  You want to release previews of new APIs that are not ready for prime time yet.  If you did a major SemVer bump every time you change them, the villagers would be after you with torches and pitchforks.  A better approach is to designate certain classes/members as "**alpha**" quality, then promote them to "**beta**" and finally to "**public**" when they're mature.  But how to indicate this to your consumers?  (And how to detect scoping mistakes?  A "public" function should never return a "beta" result.)
 
 - **Online documentation:**  You have faithfully annotated each TypeScript member with nice [JSDoc](http://usejsdoc.org/) descriptions.  Now that your library is published, you should probably set up [a nicely formatted](https://dev.office.com/sharepoint/reference/spfx/sp-page-context/cultureinfo) API reference.  Which tool should we use to generate that?  (What!?  There aren't any good ones!?)
 
-**API Extractor** provides a generalized solution for all these needs.  It is invoked at build time by your toolchain and leverages the TypeScript compiler API to analyze your code.
+**API Extractor** provides an integrated, professional-quality solution for all these needs.  It is invoked at build time by your toolchain and leverages the TypeScript compiler engine to:
+
+- Detect a project's exported API surface
+- Capture the contracts in a concise report designed to facilitate review
+- Warn about common mistakes (e.g. missing exports, inconsistent visibility, etc)
+- Generate API documentation in portable format that's easy to integrate with your publishing pipeline
+
+# Getting Started
+
+Want to learn more?
+
+- [[API Extractor feature walkthrough]] - shows the everyday workflow for working with **API Extractor**
+- [[Enabling API Extractor for your project]] - step by step instructions for integrating **API Extractor** into your toolchain
