@@ -1,0 +1,210 @@
+
+## Example TypeScript project
+
+This example is based on a real-world NPM package **@microsoft/sp-core-library**.  Its entry point is *src/index.ts*:
+
+**src/index.ts**<br/>
+```TypeScript
+export { default as Log } from './log/Log';
+export { default as ILogHandler } from './log/ILogHandler';
+```
+
+These definitions come from three other source files (excerpted here for brevity):
+
+**log/Log.ts**<br/>
+```TypeScript
+import DefaultLogHandler from './DefaultLogHandler';
+import ILogHandler from './ILogHandler';
+
+/**
+ * The Log class provides static methods for logging messages at different levels (verbose,
+ * info, warning, error) and with context information. Context information helps identify
+ * which component generated the messages and makes the messages useful and filterable.
+ * @public
+ */
+export default class Log {
+  private static _logHandler: ILogHandler = new DefaultLogHandler();
+
+  /**
+   * Configures the logger with a different target.
+   * @internal
+   */
+  public static _initialize(logHandler: ILogHandler): void {
+    Log._logHandler = logHandler;
+  }
+
+  /**
+   * Logs a verbose message
+   * @param   source - the source from where the message is logged, e.g., the class name.
+   *          The source provides context information for the logged message.
+   *          If the source's length is more than 20, only the first 20 characters are kept.
+   * @param   message - the message to be logged
+   *          If the message's length is more than 100, only the first 100 characters are kept.
+   */
+  public static verbose(source: string, message: string, scope?: ServiceScope): void {
+    this._logHandler.verbose(source, message, scope);
+  }
+
+  . . .
+  public static info(source: string, message: string): void {
+    this._logHandler.info(source, message, scope);
+  }
+
+  . . .
+  public static warn(source: string, message: string): void {
+    this._logHandler.warn(source, message);
+  }
+
+  . . .
+  public static error(source: string, error: Error): void {
+    this._logHandler.error(source, error);
+  }
+}
+
+```
+
+**log/ILogHandler.ts**<br/>
+```TypeScript
+/**
+ * The redirectable implementation for the Log class.
+ * @alpha
+ */
+export interface ILogHandler {
+  verbose(source: string, message: string): void;
+  info   (source: string, message: string): void;
+  warn   (source: string, message: string): void;
+  error  (source: string, error: Error): void;
+}
+
+export default ILogHandler;
+```
+
+**log/DefaultLogHandler.ts**<br/>
+*(private in this example, so its impelementation is unimportant and left to your imagination.)*
+
+## The API File (*.api.ts)
+
+
+When we compile the above source files, **API Extractor** produces an "API file" output that looks like this:
+
+**sp-core-library.api.ts**<br/>
+```TypeScript
+// @alpha
+interface ILogHandler {
+  // (undocumented)
+  error(source: string, error: Error): void;
+  // (undocumented)
+  info(source: string, message: string): void;
+  // (undocumented)
+  verbose(source: string, message: string): void;
+  // (undocumented)
+  warn(source: string, message: string): void;
+}
+
+// @public
+class Log {
+  // @internal
+  public static _initialize(logHandler: ILogHandler): void;
+  public static error(source: string, error: Error): void;
+  public static info(source: string, message: string): void;
+  public static verbose(source: string, message: string): void;
+  public static warn(source: string, message: string): void;
+}
+```
+
+The API file is tracked by Git.  If a developer makes a change to the `Log` class on their local PC, they will see something like this when they rebuild using `gulp build`:
+
+```
+[17:01:21] Starting subtask 'api-extractor'...
+[17:01:28] [api-extractor] You have changed the Public API signature for this project.  Updating '..\..\common\reviews\api\sp-core-library.api.ts'
+[17:01:28] Finished subtask 'api-extractor' after 0.54 s
+```
+
+They should commit this change and include it in their PR.  If they forget to do this, the PR validation will build using `gulp --production`, which will fail when it encounters a difference:
+
+```
+[17:03:37] Starting subtask 'api-extractor'...
+[17:03:44] Warning - [api-extractor] You have changed the Public API signature for this project.  Please overwrite '../../common/reviews/api/sp-core-library.api.ts' with a copy of 'temp/sp-core-library.api.ts' and then request an API review. See the Git repository README.md for more info.
+[17:03:44] Finished subtask 'api-extractor' after 0.56 s
+```
+
+Whenever the API file changes, we can trigger a PR approval policy that requires signoff from a project stakeholder.  Since this can be annoying, the file is designed so that it captures only the important contractual information and no extraneous details.  From the perspective of a reviewer:
+
+- We care about changes to function signatures, but we don't want to be bothered about function bodies (i.e. every line of code)
+- We want to know about changes to exported files (e.g. `Log` and `ILogHandler`), but not private classes (e.g. `DefaultLogHandler`)
+- We care about *whether* people wrote documentation ("`// (undocumented)`" warning), but we don't need to konw every time a sentence changes
+- We care about the visibility of an item (`@internal`, `@alpha`, `@beta`, or `@public`), while ignoring other JSDoc tags
+- Generally we DO want to monitor `@internal` definitions because they affect first party consumers (but for certain classes this can be suppressed via the `@internalpreapproved` tag)
+
+Having this synopsis in one easy-to-review report is very powerful.  When we enable **API Extractor** for a project, it is often an enlightening moment.  ("What is THAT doing in there?!  These names are pretty confusing!  Why is none of this stuff documented?!" and so forth.)  We work with these source files every day, but without **API Extractor** it's easy for the big picture to go unnoticed.
+
+# API JSON File (*.api.json)
+
+For each project, **API Extractor** also outputs a JSON file that is used for generating online documentation.  Our online documentation [looks like this](https://dev.office.com/sharepoint/reference/spfx/sp-core-library/log).  It is produced by a pipeline:
+
+**api-extractor** --> *sp-core-library.api.json* --> **ts-spec-gen** --> *sp-core-library.md* --> **custom markdown template** --> *HTML output*
+
+(The [ts-spec-gen](https://github.com/Microsoft/ts-spec-gen) tool is also open source.)  However, this is just one possibility.  The JSON files have a simple format can be easily adapted to work with any popular templating system.  Here is an example excerpt for the `Log` class:
+
+```json
+{
+  "kind": "package",
+  "summary": [],
+  "remarks": [],
+  "exports": {
+    "Log": {
+      "kind": "class",
+      "extends": "",
+      "implements": "",
+      "typeParameters": [],
+      "deprecatedMessage": [],
+      "summary": [
+        {
+          "kind": "textDocElement",
+          "value": "The Log class provides static methods for logging messages at different levels (verbose, info, warning, error) and with context information. Context information helps identify which component generated the messages and makes the messages useful and filterable."
+        }
+      ],
+      "remarks": [],
+      "isBeta": false,
+      "members": {
+        "verbose": {
+          "kind": "method",
+          "signature": "public static verbose(source: string, message: string, scope?: ServiceScope): void;",
+          "accessModifier": "public",
+          "isOptional": false,
+          "isStatic": true,
+          "returnValue": {
+            "type": "void",
+            "description": []
+          },
+          "parameters": {
+            "source": {
+              "name": "source",
+              "description": [
+                {
+                  "kind": "textDocElement",
+                  "value": "the source from where the message is logged, e.g., the class name. The source provides context information for the logged message. If the source's length is more than 20, only the first 20 characters are kept."
+                }
+              ],
+              "isOptional": false,
+              "isSpread": false,
+              "type": "string"
+            }
+          },
+          "deprecatedMessage": [],
+          "summary": [
+            {
+              "kind": "textDocElement",
+              "value": "Logs a verbose message"
+            }
+          ],
+          "remarks": [],
+          "isBeta": false
+        },
+      }
+    }
+  }
+}
+```
+
+This file conforms to the JSON Schema [api-json-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/web-library-build/api-extractor/src/schemas/api-json-schema.json), which documents each field.
