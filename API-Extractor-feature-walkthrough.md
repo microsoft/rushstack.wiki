@@ -139,15 +139,15 @@ From the perspective of a reviewer:
 - We care about the visibility of an item (`@internal`, `@alpha`, `@beta`, or `@public`), while ignoring most other JSDoc tags
 - Generally we DO want to monitor `@internal` definitions because they affect first party consumers (but for certain classes this can be suppressed via the `@internalpreapproved` tag)
 
-Having this synopsis in one easy-to-review report is very powerful.  Turning on **API Extractor** for a project is often an enlightening moment.  ("What is THAT doing in there?!  These names are pretty confusing!  Why is none of this stuff documented?!" and so forth.)  We may work with the source files every day, but without **API Extractor** it's easy for the big picture to go unnoticed.
+Having this synopsis in one easy-to-review report is very powerful.  Turning on **API Extractor** for a project is often an enlightening moment.  ("What is THAT doing in there?!  These names are pretty confusing!  Why didn't anyone write documentation?!" and so forth.)  Although we may with these source files every day, it's easy to miss the big picture without a tool to visualize it.
 
 # API JSON File (*.api.json)
 
-For each project, **API Extractor** also outputs a JSON file that is used for generating online documentation.  Our online documentation [looks like this](https://dev.office.com/sharepoint/reference/spfx/sp-core-library/log).  It is produced by a pipeline:
+For each project, **API Extractor** also outputs a JSON file that is used to generate online documentation.  Our online documentation [looks like this](https://dev.office.com/sharepoint/reference/spfx/sp-core-library/log).  It is produced by a pipeline:
 
 **api-extractor** --> *sp-core-library.api.json* --> **ts-spec-gen** --> *sp-core-library.md* --> **custom markdown template** --> *HTML output*
 
-(The [ts-spec-gen](https://github.com/Microsoft/ts-spec-gen) tool is also open source.)  However, this is just one possibility.  The JSON files have a simple format can be easily adapted to work with any popular templating system.  Here is an example excerpt for the `Log` class:
+(The [ts-spec-gen](https://github.com/Microsoft/ts-spec-gen) tool is also open source.)  However, this is just one possibility.  The JSON files have a simple format can be easily adapted to work with any documentation templating system.  Here is an example excerpt for the `Log` class:
 
 ```json
 {
@@ -210,4 +210,6 @@ For each project, **API Extractor** also outputs a JSON file that is used for ge
 }
 ```
 
-This file conforms to the JSON Schema [api-json-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/web-library-build/api-extractor/src/schemas/api-json-schema.json), which documents each field.
+Complete documentation of this file format is provided in the JSON Schema [api-json-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/web-library-build/api-extractor/src/schemas/api-json-schema.json), which every API JSON file conforms to.
+
+The API JSON file does not need to be tracked by Git.  However, it should be included with your other outputs when publishing an NPM package, because **api-extractor** will use it to resolve `@inheritdoc` and `@link` references for projects that consume your library.
