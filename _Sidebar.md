@@ -7,7 +7,7 @@
 - [[Gulp Core Build]]
 
 - [[Rush]]
-  - [[Setting up a repo for Rush]]
-  - [[Everyday Rush commands]]
+  - [[Setting up a repo|Setting up a repo for Rush]]
+  - [[Everyday commands|Everyday Rush commands]]
 - Rush: Advanced Topics
-  - [[Rush policy settings]]
+  - [[Policy settings|Rush policy settings]]
