@@ -1,7 +1,7 @@
 
 ## Example TypeScript project
 
-This example is based on a real-world NPM package **@microsoft/sp-core-library**.  Its entry point is *src/index.ts*:
+This walkthrough is based on a real-world NPM package **@microsoft/sp-core-library**.  Its entry point is *src/index.ts*:
 
 **src/index.ts**<br/>
 ```TypeScript
@@ -84,8 +84,27 @@ export default ILogHandler;
 
 ## The API File (*.api.ts)
 
+When we compile the above source files, **API Extractor** produces an "API file" called **sp-core-library.api.ts**.  This file should be added to Git.  If a developer makes a change to the `Log` class on their local PC, they will see something like this when they rebuild locally using `gulp build`:
 
-When we compile the above source files, **API Extractor** produces an "API file" output that looks like this:
+```
+[17:01:21] Starting subtask 'api-extractor'...
+[17:01:28] [api-extractor] You have changed the Public API signature for this
+project.  Updating '..\..\common\reviews\api\sp-core-library.api.ts'
+[17:01:28] Finished subtask 'api-extractor' after 0.54 s
+```
+
+They should commit this change and include it in their PR.  If they forget to do this, the PR validation will fail because it is built using `gulp --production`, which does not automatically copy the file:
+
+```
+[17:03:37] Starting subtask 'api-extractor'...
+[17:03:44] Warning - [api-extractor] You have changed the Public API signature for
+this project.  Please overwrite '../../common/reviews/api/sp-core-library.api.ts'
+with a copy of 'temp/sp-core-library.api.ts' and then request an API review.
+See the Git repository README.md for more info.
+[17:03:44] Finished subtask 'api-extractor' after 0.56 s
+```
+
+This setup enables us to define a PR policy that requires approval from a project stakeholder whenever the API has changed.  Frivolous approvals can be annoying, so the API file is designed so that a diff only occurs when an important contract change has changed.  Here is the API file produced for our example above:
 
 **sp-core-library.api.ts**<br/>
 ```TypeScript
@@ -112,31 +131,15 @@ class Log {
 }
 ```
 
-The API file is tracked by Git.  If a developer makes a change to the `Log` class on their local PC, they will see something like this when they rebuild using `gulp build`:
-
-```
-[17:01:21] Starting subtask 'api-extractor'...
-[17:01:28] [api-extractor] You have changed the Public API signature for this project.  Updating '..\..\common\reviews\api\sp-core-library.api.ts'
-[17:01:28] Finished subtask 'api-extractor' after 0.54 s
-```
-
-They should commit this change and include it in their PR.  If they forget to do this, the PR validation will build using `gulp --production`, which will fail when it encounters a difference:
-
-```
-[17:03:37] Starting subtask 'api-extractor'...
-[17:03:44] Warning - [api-extractor] You have changed the Public API signature for this project.  Please overwrite '../../common/reviews/api/sp-core-library.api.ts' with a copy of 'temp/sp-core-library.api.ts' and then request an API review. See the Git repository README.md for more info.
-[17:03:44] Finished subtask 'api-extractor' after 0.56 s
-```
-
-Whenever the API file changes, we can trigger a PR approval policy that requires signoff from a project stakeholder.  Since this can be annoying, the file is designed so that it captures only the important contractual information and no extraneous details.  From the perspective of a reviewer:
+From the perspective of a reviewer:
 
 - We care about changes to function signatures, but we don't want to be bothered about function bodies (i.e. every line of code)
 - We want to know about changes to exported files (e.g. `Log` and `ILogHandler`), but not private classes (e.g. `DefaultLogHandler`)
-- We care about *whether* people wrote documentation ("`// (undocumented)`" warning), but we don't need to konw every time a sentence changes
-- We care about the visibility of an item (`@internal`, `@alpha`, `@beta`, or `@public`), while ignoring other JSDoc tags
+- We care about *whether* people wrote documentation ("`// (undocumented)`" warning), but we don't need to know every time a sentence changes
+- We care about the visibility of an item (`@internal`, `@alpha`, `@beta`, or `@public`), while ignoring most other JSDoc tags
 - Generally we DO want to monitor `@internal` definitions because they affect first party consumers (but for certain classes this can be suppressed via the `@internalpreapproved` tag)
 
-Having this synopsis in one easy-to-review report is very powerful.  When we enable **API Extractor** for a project, it is often an enlightening moment.  ("What is THAT doing in there?!  These names are pretty confusing!  Why is none of this stuff documented?!" and so forth.)  We work with these source files every day, but without **API Extractor** it's easy for the big picture to go unnoticed.
+Having this synopsis in one easy-to-review report is very powerful.  Turning on **API Extractor** for a project is often an enlightening moment.  ("What is THAT doing in there?!  These names are pretty confusing!  Why is none of this stuff documented?!" and so forth.)  We may work with the source files every day, but without **API Extractor** it's easy for the big picture to go unnoticed.
 
 # API JSON File (*.api.json)
 
