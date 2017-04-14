@@ -4,7 +4,7 @@
 
 **Rush** makes life easier for JavaScript developers who build and publish many [NPM packages](https://www.npmjs.com/) at once.  Most people don't start out like that.  They start by building a single web application, not a bunch of libraries.  Over time the application grows until one day you need to share some code and realize that you project is a big monolithic rat's nest.  Time to refactor!  It's obvious that you must split this thing up into manageable libraries.  NPM packages are the way to do that in JavaScript.  Looking around, the convention seems to be "one GitHub repo for each NPM package."  You create 10 Git repos and give it a try...
 
-...but working with 10 repos turns out to be a big pain!  There are just so many headaches:
+...but working with 10 Git repos turns out to be a big pain!  There are just so many headaches:
 
 - **Tunnel vision**: If a colleague mostly does their work in repos #5 and #6, they seem to completely ignore pull requests from the other 8 repos.  New repos spring into existence every day without you even knowing about it.
 - **Cascading publishing**: Propagating a fix from **lib3** down to your application project requires updating/building/publishing many Git repos in the right order:  **lib3** --> **lib2** --> **lib1** --> **application**.  When **lib3** has frequent churn, this becomes really tedious.  How will people even remember the right order to publish?
