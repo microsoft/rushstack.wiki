@@ -44,7 +44,13 @@ To take a look at the implicitly pinned dependencies, take a look at the `common
 
 # Pinned Versions
 
-You can also directly control pinned versions. This is particularly useful in certain cases where you want to control the version of an indirect dependency. Simply create a file called `common\evergreen.json` and list the files you wish to be pinned.
+You can also directly control pinned versions. This is particularly useful in certain cases where you want to control the version of an indirect dependency. Simply create a file called `common\evergreen.json` and list the files you wish to be pinned. For example:
+
+```json
+{
+  "css-loader": "1.2.3"
+}
+```
 
 For example, the `css-loader` package depends on `loader-utils` using a ~ range. In a patch version of `loader-utils`, a particular function which `css-loader` uses was deprecated. This resulted in lots of annoying error messages. We ended up indirectly pinning `loader-utils` to remove the error message while we waited for `css-loader` to be updated.
 
