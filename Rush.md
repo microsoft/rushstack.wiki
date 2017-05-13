@@ -2,60 +2,56 @@
 <br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; https://aka.ms/rush
 
-**Rush** makes life easier for JavaScript developers who build and publish many [NPM packages](https://www.npmjs.com/) at once.  Most people don't start out like that.  They start by building a single web application, not a bunch of libraries.  Over time the application grows until one day you need to share some code and realize that you project is a big monolithic rat's nest.  Time to refactor!  It's obvious that you must split this thing up into manageable libraries.  NPM packages are the way to do that in JavaScript.  Looking around, the convention seems to be "one GitHub repo for each NPM package."  You create 10 Git repos and give it a try...
+<!-- ------------------------------------------------------------------- -->
+<!-- Text below this line should stay in sync with Rush's README.md file -->
+<!-- ------------------------------------------------------------------- -->
 
-...but working with 10 Git repos turns out to be a big pain!  There are just so many headaches:
+**Rush** makes life easier for JavaScript developers who build and publish many NPM packages at once.  If you're looking to consolidate all your projects into a single repo, you came to the right place!  Rush is a fast, professional solution for managing this scenario.  It gives you:
 
-- **Tunnel vision**: If a colleague mostly does their work in repos #5 and #6, they seem to completely ignore pull requests from the other 8 repos.  New repos spring into existence every day without you even knowing about it.
-- **Cascading publishing**: Propagating a fix from **lib3** down to your application project requires updating/building/publishing many Git repos in the right order:  **lib3** --> **lib2** --> **lib1** --> **application**.  When **lib3** has frequent churn, this becomes really tedious.  How will people even remember the right order to publish?
-- **Downstream victims**: When Bob publishes a change to **lib3**, it can take a while before all downstream projects get upgraded to use it.  If there's a regression, it might be a week before Alice tries to run "npm update" in **lib1** and discovers the problem.  By then, maybe Bob has left for his backpacking trip across Europe.  Why should Alice shoulder the burden of fixing someone else's regression?
-- **Linking madness**: The workaround is to use [npm link](https://docs.npmjs.com/cli/link) to symlink your **application** directly to **lib3** for testing.  But NPM creates symlinks via a global folder, which causes trouble if you need to work with multiple branches of **lib3** on the same laptop.  Also, with 10+ libraries, it's hard to remember what is symlinked to what.
+- **A single NPM install:** In one step, Rush installs all the dependencies for all your projects into a common folder.  This is not just a "package.json" file at the root of your repo (which would set you up to accidentally `require()` libraries from the wrong project).  Instead, Rush uses symlinks to reconstruct an accurate  "node_modules" folder for each of your projects, without any of the limitations or glitches that plague other similar systems.
 
-### Rush to the rescue!
+- **Automatic local linking:** Inside a Rush repo, all your projects are automatically symlinked to each other. When you make a change, you can see the downstream effects without publishing anything, and without any "npm link" headaches.
 
-The **"one repo per package"** model makes sense for internet projects because they're self-contained and maintained by uncoordinated strangers.  Whereas in our example, everyone works at the same company, and the packages are part of an integrated architecture.  A better rule should be **"one Git repo per team"**, or perhaps **"as few Git repos as possible to get the job done"**.
+- **Fast builds:** Rush detects your dependency graph and builds your projects in the right order.  If two packages don't directly depend on each other, Rush parallelizes their build as separate NodeJS processes (and showing live console output in a [readable order](https://www.npmjs.com/package/@microsoft/stream-collator)).  In practice this multi-process approach can yield more significant gains than all those async functions in your single-threaded Gulpfile.
 
-If you're looking to consolidate many NPM packages into a common git repo, you came to the right place!  Rush is a fast, professional solution for managing this scenario.  We regularly build repos containing 70+ packages.  Rush gives you:
+- **Subset and incremental builds:** If you only plan to work with a few projects from your repo, `rush rebuild --to <project>` does a clean build of just your upstream dependencies.  After you make changes, `rush rebuild --from <project>` does a clean build of the affected downstream projects.  And if your toolchain is [package-deps-hash](https://www.npmjs.com/package/@microsoft/package-deps-hash) enabled, `rush build` delivers a powerful cross-project incremental build (that also supports subset builds).
 
-- **Automatic local linking:** In a Rush repo, all your projects are automatically symlinked to each other. You can immediately see the effects of a change without publishing anything at all.  From our example above, Bob cannot merge his fix to **lib3** without passing a PR build that includes all downstream projects such as Alice's **lib1**.
-- **Fast builds:** Rush automatically detects your dependency graph and builds your projects in the right order.  If two packages don't directly depend on each other, Rush parallelizes their build as separate NodeJS processes.  In practice this multi-process approach can yield more significant gains than all those async functions in your single-threaded Gulpfile.
-- **Subset and incremental builds:** If you only plan to work with a few projects from your repo, `rush rebuild --to <package>` can determine the subset of required dependencies and skip building everything else.  After making some changes, `rush build` can detect the incremental set of projects needed to get everything up to date again.
-- **Cyclic dependencies:** If you have hammers that build hammer factory factories, Rush supports this too.
-- **Bulk publishing:** When it's time to do a release, Rush can detect which packages have changes, automatically bump all the appropriate version numbers, and run "npm publish" in each folder.  If you like, configure your server to automatically run "rush publish" every day.
-- **Changelog tracking:** Whenever a PR is created, you can require developers to provide a major/minor/patch log entry for the affected projects.  During publishing, these changes will be automatically aggregated into a nicely formatted [CHANGELOG.md](https://github.com/Microsoft/web-build-tools/blob/master/web-library-build/CHANGELOG.md) file.
+- **Cyclic dependencies:** If you have hammers that build hammer factory factories, Rush supports packages that depend on older versions of themselves (indirectly or directly).
 
-### But what about...
+- **Bulk publishing:** When it's time to do a release, Rush can detect which packages have changes, automatically bump all the appropriate version numbers, and run "npm publish" in each folder.  If you like, configure your server to automatically run "rush publish" every hour.
 
-#### Won't my NPM installs be slow?
-You might be thinking: "Hmmm.. if my current install takes 3 minutes, and you want me to put 20 projects in one repo, won't that multiply my NPM install time to 60 minutes!?"  Nope.  Rush centralizes your dependencies in a "common" folder and runs "npm install" exactly once, with essentially the same install time as your original monolithic application.
+- **Changelog tracking:** Whenever a PR is created, you can require developers to provide a major/minor/patch log entry for the affected projects.  During publishing, these changes will be automatically aggregated into a nicely formatted [CHANGELOG.md](https://github.com/Microsoft/web-build-tools/blob/master/core-build/web-library-build/CHANGELOG.md) file.
 
-#### Will Rush make my tooling nonstandard?
-Nope!  Rush works within the existing systems and standards.  It just does things better and faster.
-- Each project folder remains self-contained (no blurring of package boundaries)
-- It's still possible to build any project without Rush; just do "npm install" and "gulp" as usual
-- A project can be moved to a separate repo at any time, without any code changes; no commitment!
+- **Enterprise policies:** Want to review new libraries before developers add them to package.json, but avoid hassling people about already approved cases?  Want to enforce that all your projects depend on the same library version numbers?  Are dorky personal e-mail addresses showing up in your company's Git history?  Rush can help maintain a consistent ecosystem when you've got many developers and many projects in the mix.
 
-# Getting Started
+- **Lots more!** Rush was created by the platform team for [Microsoft SharePoint](http://aka.ms/spfx).  We build hundreds of production NPM packages every day, from internal and public Git repositories, for third party SDKs and live services with millions of users.  If there's an important package management problem that needs solvin', it's likely to end up as a feature for Rush.
 
-From your shell, install the tool like this:
+# 3 Minute Demo
+
+See Rush in action!  From your shell, install the tool like this:
 ```
-$ npm install @microsoft/rush
+$ npm install -g @microsoft/rush
 ```
 
-To see the command-line help, do this:
+For command-line help, do this:
 ```
 $ rush -h
 ```
 
-If you want to see a quick example of Rush in action, try running these commands:  :-)
+To see Rush build some real projects, try running these commands:  :-)
 ```
 $ git clone https://github.com/Microsoft/web-build-tools
 $ cd web-build-tools
-$ rush install
-$ rush link
-$ rush rebuild -q
+$ rush install --bypass-policy
+$ rush rebuild
 ```
 
-Then take a look at these topics:
+<!-- ------------------------------------------------------------------- -->
+<!-- Text above this line should stay in sync with Rush's README.md file -->
+<!-- ------------------------------------------------------------------- -->
+
+# Getting Started
+
+Take a look at these topics:
 - [[Setting up a repo for Rush]]
 - [[Everyday Rush commands]]
