@@ -12,5 +12,6 @@
   - [[Everyday commands|Rush ~ Everyday commands]]
   - [[FAQ|Rush ~ FAQ]]
 - Rush: Advanced Topics
+  - [[Config file reference|Rush ~ Config file reference]]
   - [[Policy settings|Rush ~ Policy settings]]
   - [[Pinned versions|Rush ~ Pinned versions]]
