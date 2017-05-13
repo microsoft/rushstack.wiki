@@ -10,6 +10,7 @@
   - [[Why one big repo?|Rush ~ Why one big repo?]]
   - [[Setting up a repo|Rush ~ Setting up a repo]]
   - [[Everyday commands|Rush ~ Everyday commands]]
+  - [[FAQ|Rush ~ FAQ]]
 - Rush: Advanced Topics
-  - [[Policy settings|Rush policy settings]]
-  - [[Pinned Versions|Rush: Pinned Versions]]
+  - [[Policy settings|Rush ~ Policy settings]]
+  - [[Pinned versions|Rush ~ Pinned versions]]
