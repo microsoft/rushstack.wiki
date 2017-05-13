@@ -2,7 +2,7 @@ _JavaScript developers on the internet seem to work in lots of tiny GitHub repos
 
 Sure, if you're building little bricks, and you don't care too much about how they fit together.  But business software doesn't seem to go that way.  It's more like this:
 
-Most people start out by building a single web application, not a bunch of libraries.  (You *use* libraries of course, and often seem to get burned when they upgrade, but let's pretend that's an unrelated problem.)  Your application grows and snowballs.  Then one day you need to share some code with a different project, and you realize you've got a big rat's nest.  Time to refactor!
+Most people start out by building a single web application, not a bunch of libraries.  (You do *use* libraries of course, and frequently seem to get burned by upgrades, but let's pretend that's an unrelated problem.)  Anyway, your application grows and snowballs.  Then one day you need to share some code with a different project, and you realize you've got a big rat's nest.  Time to refactor!
 
 Clearly you must split this thing up into manageable components.  NPM packages are the way to do that in JavaScript.  Looking around, the convention seems to be "**one GitHub repo for each NPM package.**"  During a heroic week or two, you create 10 Git repos, split up your code, and give it a try...
 
