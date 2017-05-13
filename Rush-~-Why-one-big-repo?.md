@@ -20,9 +20,4 @@ The **"one repo per package"** model makes sense for internet projects because t
 
 [Lots](https://medium.com/@bebraw/the-case-for-monorepos-907c1361708a) [of](https://danluu.com/monorepo/) [people](http://blog.shippable.com/our-journey-to-microservices-and-a-mono-repository) who build large scale business software seem to end up with all their code in one big "monorepo".  JavaScript is just the last guy to join the party.
 
-The obvious big concern is BUILD TIMES.  JavaScript tools are relatively slow.  If one project takes 1 minute to build, and you have 75 projects, you could be looking at a ridiculous 75 minute build time.  It takes an industrial strength toolchain to cut that back down to something reasonable.  Rush is a big piece of our strategy.
-
-Lastly, think about this:  Whenever you change to a library, you must rebuild any production components that consume it.  For business software, your company will have to pay for this
-
-It's just a question of when.
-
+The obvious big concern is BUILD TIMES.  JavaScript tools are relatively slow.  If one project takes 1 minute to build, and you have 75 projects, you could be looking at a ridiculous 75 minute build time.  It takes an industrial strength toolchain to cut that back down to something reasonable.  Rush is a big part of our vision for that.
