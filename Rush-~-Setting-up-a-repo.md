@@ -1,6 +1,6 @@
 Let's suppose we have 3 project folders, like this:
 
-- **~/demo/application**:  your application, which depends on **lib1** and *lib2**
+- **~/demo/application**:  your application, which depends on **lib1** and **lib2**
 - **~/demo/lib1**: a library which depends on **lib2**
 - **~/demo/lib2**: another library
 
@@ -14,16 +14,14 @@ $ gulp
 ```
 
 ## Step 1: Create rush.json
-The first step is to create a config file "**~/demo/rush.json**".  It should conform to [rush-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/rush/rush-lib/src/rush-schema.json).  It will look like this:
+The first step is to create a config file "**~/demo/rush.json**".  It should conform to [rush-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/src/rush-schema.json).  Your config file would look like this:
 
 ```JavaScript
 {
-  // NOTE: Comments are allowed in Rush config files :-)
-  "commonFolder": "common",
-  "rushMinimumVersion": "1.5.1",
-  "npmVersion": "4.0.5",
+  // NOTE: Comments are allowed in all Rush config files :-)
+  "rushMinimumVersion": "2.5.0",
+  "npmVersion": "4.5.0",
   "nodeSupportedVersionRange": ">=6.9.0 <7.0.0",
-  "useLocalNpmCache": true,
 
   "projects": [
     {
@@ -46,81 +44,68 @@ Notes about options:
 
 | JSON Field                 | Notes                                                                 |
 | :------------------------- | :-------------------------------------------------------------------- |
-| commonFolder               | The folder under **~/demo** where cross-project state will be saved. Generally it is recommended to leave this as **~/demo/common/**. The Rush convention is that every top-level directory contain a buildable NPM package; the "common" folder is the only exception. |
 | rushMinimumVersion         | Specify your version of Rush here.  If developers have an old version, they will be asked to upgrade.  This ensures their Rush tool will support all the settings in your rush.json. |
 | npmVersion                 | Rush will install and use this specific version of NPM when building. This is needed to get deterministic results, since the NPM tool has unpredictable quirks depending on its version. |
 | nodeSupportedVersionRange  | This field tells developers which versions of the NodeJS engine to use for your repo, to minimize the time you waste with engine bugs.  We suggest to disallow NodeJS releases that are not [LTS](https://github.com/nodejs/LTS), since they frequently seem to have problems. |
-| useLocalNpmCache           | Set to "true" if you will be building multiple Git repos simultaneously on the same PC (e.g. for a Travis build).  This is a workaround for race conditions in NPM's global cache. |
-| packageName                | This must match the "name" field in the **package.json** file for your project. |
-| projectFolder              | The folder for your project, relative to the repo root.  Typically this is the same as packageName, but if you use scopes (e.g. "@microsoft/rush") you probably will not include the scope. |
+| packageName                | This must match the "name" field in the **package.json** file for the project. |
+| projectFolder              | The folder for the project, relative to the repo root.  Typically this is the same as packageName, but if you use scopes (e.g. "@microsoft/rush") you probably will not include the scope. |
 
 ## Step 2: Run the first "rush generate"
-
-The "**rush generate**" command is used to generate the common package, which in this example will be "**~demo/common/package.json**".  The common package is a fake configuration that requests the superset of every project's dependencies.  This is the magic that allows Rush to fetch everything via a single invocation of "npm install".
 
 From anywhere under **~/demo**, run this command:
 ```
 $ rush generate
 ```
 
-Besides **~/demo/common/package.json**, a number of other files will be created:
+The "**rush generate**" command is used to generate the common shrinkwrap file, which in this example will be "**~demo/common/config/rush/npm-shrinkwrap.json**".  Generally you need to add all files in this folder to Git.
 
-| File(s)                     | Add to Git? | What it does                    |
-| :-------------------------- | :---------- | :------------------------------ |
-| common/node_modules/...     | No  | The installed packages.  This is a plain old "npm install" output, with no symlinks in this tree. |
-| common/npm-cache/...        | No  | Temporary files created if you specified **useLocalNpmCache=true** above. |
-| common/npm-local/...        | No  | Based on the **npmVersion** setting, Rush will install NPM in your home directory and create a symlink to it for each repo that requests it. |
-| common/npm-tmp/...          | No  | Temporary files created if you specified **useLocalNpmCache=true** above. |
-| common/temp_modules/...     | **YES** | Synthetic projects referenced by **common/package.json**.  Despite the "temp" wording, you MUST remember to commit these to Git. (Soon we will eliminate this requirement.) |
-| common/rush-recycler/...    | No  | Used to speed up recursive deletes. |
-| common/last-install.flag    | No  | Don't worry about this file.  It tracks the timestampe of the last successful "rush install". |
-| common/npm-shrinkwrap.json  | **YES** | The NPM "[shrinkwrap](https://docs.npmjs.com/cli/shrinkwrap)" file. This ensures that if two developers pull the same checkpoint from Git, they will get the same results when they run "npm install." This is crucial to avoiding maddening issues with "I dunno -- it builds for me!". |
-| common/package.json         | **YES** | The common package definition. |
-| common/rush-link.json       | No  | Don't worry about this file.  It is created whenever you run "rush link", and read by later commands such as "rush build". |
+## Step 3: Update your .gitignore file
 
-## Step 3: Verify that it builds
-Now, let's try building your project:
-```
-$ cd ~/demo
-$ rush link
-$ rush rebuild
-```
+The npm will be used to install the "common package", which is a fake project that is never built; it is merely used to install all the dependencies.  It will go in **~demo/common/temp/** folder.  This entire folder should be ignored.  You can safely delete this folder; it will be regenerated whenever you run "**rush install**".
 
-If it worked, great! Proceed to Step 4.
+Make sure your [.gitignore](https://git-scm.com/docs/gitignore) file contains something equivalent to this:
 
-If something failed, you may need to investigate.  Important points to keep in mind:
-- **DO NOT USE NPM COMMANDS**.  While you are Rush-linked, you must NOT use commands like "**npm link**" or "**npm install**" inside a project folder.  (If you need to do that, first do "**rush unlink**".)
-- It is safe to run Gulp commands in any project folder (e.g. "**gulp clean**" or "**gulp build**").  You don't need to do "**rush rebuild**" every time.
-- If you edit any **package.json** files, you must run "**rush generate**" again.  Sorry!
+```sh
+# Ignore NPM package folders
+node_modules
 
-Once you get a successful "**rush rebuild**", proceed to Step 4.
-
-## Step 4: Set up .gitignore
-
-Based on the above, you might want to add something like this to your top-level **~/demo/.gitignore** file:
-```
-# Rush files
-/common/last-install.flag
-/common/local-npm
-/common/npm-cache
-/common/npm-local
-/common/npm-tmp
-/common/rush-link.json
-/common/rush-recycler
-package-deps.json
+# Ignore Rush temporary files
+/common/temp/** 
 ```
 
 Note: When using Rush, we recommend to avoid project-specific **.gitignore** files (e.g. don't create **~/demo/lib1/.gitignore**), except for certain rules that are very unique to a particular project.  When you are managing a large number of NPM packages, copying+pasting boilerplate into each project increases your maintenance costs whenever global changes are needed.
 
+## Step 4: Verify that it builds
+
+Now, let's try building your project:
+
+From anywhere under **~/demo**, run this command:
+```
+$ rush rebuild
+```
+
+If it worked, great! Proceed to Step 5.
+
+If something failed, you may need to investigate.  Important points to keep in mind:
+- **DO NOT USE NPM COMMANDS**.  While you are Rush-linked, you must NOT use commands like "**npm link**" or "**npm install**" inside a project folder.  (If you need to do that, first do "**rush unlink**".)
+- It is safe to run Gulp commands in any project folder (e.g. "**gulp clean**" or "**gulp build**").  You don't need to do "**rush rebuild**" every time.
+- If you edit any **package.json** files, you must run "**rush install**" afterwards.
+
+Once you get a successful "**rush rebuild**", proceed to the next step.
+
 ## Step 5: Committing the output from "rush generate"
-Commit the "rush generate" files to Git.  Something like this:
+Commit the generated files to Git.  Something like this:
+
 ```
 $ cd ~/demo
-$ git add ./common/temp_modules/...
-$ git add ./common/npm-shrinkwrap.json
-$ git add ./common/package.json 
+$ git add ./common/config/...
+$ git add ./.gitignore
 $ git commit -m "Hello, Rush!"
 ```
+
+(Recall that nothing under "**/common/temp**" should get committed.)
+
+## Next steps
 
 That's the basics!  To read about more advanced **rush.json** configurations, see [[Rush policy settings]].
 
