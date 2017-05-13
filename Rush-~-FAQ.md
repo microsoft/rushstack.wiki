@@ -1,3 +1,6 @@
+### All my projects in one big repo?  Is that a good idea?
+_Answered in [[this article|Rush ~ Why one big repo?]]._
+
 ### Won't my NPM installs be slow?
 You might be thinking: "Hmmm.. if my current install takes 3 minutes, and you want me to put 20 projects in one repo, won't that multiply my NPM install time to 60 minutes!?"  Nope.  Rush centralizes your dependencies in a "common" folder and runs "npm install" exactly once, with essentially the same install time as your original monolithic application.
 
