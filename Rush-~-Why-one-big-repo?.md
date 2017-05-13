@@ -1,4 +1,4 @@
-_Everyone on the internet seems to be creating tiny GitHub repos.  Shouldn't I do that?_
+_JavaScript developers on the internet seem to work in lots of tiny GitHub repos.  Shouldn't I do that?_
 
 Sure, if you're building little bricks, and you don't care too much about how they fit together.  But business software doesn't seem to go that way.  It's more like this:
 
