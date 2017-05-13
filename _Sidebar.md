@@ -1,8 +1,8 @@
 # web-build-tools
 
 - [[API Extractor]]
-  - [[Feature walkthrough|API Extractor feature walkthrough]]
-  - [[Enabling for your project|Enabling API Extractor for your project]]
+  - [[Feature walkthrough|API Extractor ~ Feature walkthrough]]
+  - [[Enabling for your project|API Extractor ~ Enabling for your project]]
 
 - [[Gulp Core Build]]
 
