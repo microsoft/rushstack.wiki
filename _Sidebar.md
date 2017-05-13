@@ -8,7 +8,7 @@
 
 - [[Rush]]
   - [[Why one big repo⁈|Rush ~ Why one big repo⁈]]
-  - [[Setting up a repo|Rush ~ Setting up a repo]]
+  - [[Setting up your repo|Rush ~ Setting up your repo]]
   - [[Everyday commands|Rush ~ Everyday commands]]
   - [[FAQ|Rush ~ FAQ]]
 - Rush: Advanced Topics
