@@ -8,7 +8,7 @@
 
 **Rush** makes life easier for JavaScript developers who build and publish many NPM packages at once.  If you're looking to consolidate all your projects into a single repo, you came to the right place!  Rush is a fast, professional solution for managing this scenario.  It gives you:
 
-- **A single NPM install:** In one step, Rush installs all the dependencies for all your projects into a common folder.  This is not just a "package.json" file at the root of your repo (which would set you up to accidentally `require()` libraries from the wrong project).  Instead, Rush uses symlinks to reconstruct an accurate  "node_modules" folder for each of your projects, without any of the limitations or glitches that plague other similar systems.
+- **A single NPM install:** In one step, Rush installs all the dependencies for all your projects into a common folder.  This is not just a "package.json" file at the root of your repo (which might set you up to accidentally `require()` a sibling's dependencies).  Instead, Rush uses symlinks to reconstruct an accurate "node_modules" folder for each project, without any of the limitations or glitches that seem to plague other approaches.
 
 - **Automatic local linking:** Inside a Rush repo, all your projects are automatically symlinked to each other. When you make a change, you can see the downstream effects without publishing anything, and without any "npm link" headaches.
 
@@ -16,7 +16,7 @@
 
 - **Subset and incremental builds:** If you only plan to work with a few projects from your repo, `rush rebuild --to <project>` does a clean build of just your upstream dependencies.  After you make changes, `rush rebuild --from <project>` does a clean build of the affected downstream projects.  And if your toolchain is [package-deps-hash](https://www.npmjs.com/package/@microsoft/package-deps-hash) enabled, `rush build` delivers a powerful cross-project incremental build (that also supports subset builds).
 
-- **Cyclic dependencies:** If you have hammers that build hammer factory factories, Rush supports packages that depend on older versions of themselves (indirectly or directly).
+- **Cyclic dependencies:** If you have hammers that build hammer factory factories, Rush has you covered.  When a package indirectly depends on an older version of itself, projects in the cycle use the last published version, whereas other projects still get the latest bits. 
 
 - **Bulk publishing:** When it's time to do a release, Rush can detect which packages have changes, automatically bump all the appropriate version numbers, and run "npm publish" in each folder.  If you like, configure your server to automatically run "rush publish" every hour.
 
