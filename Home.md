@@ -1,4 +1,4 @@
-## May 15, 2017 - Rush 3 released!
+# May 15, 2017 - Rush 3 released!
 
 _**This is a breaking change.  In order to upgrade, you must migrate your repo.**_  In the past, Rush updates have always been backwards compatible, but this time we're making a structural change that would be difficult to handle.  (We're planning a feature avoid this issue in the future, but it's not ready yet.)
 
@@ -35,7 +35,7 @@ When upgrading a repo to use Rush 3:
 8. If you have any tools that use **@microsoft/rush-lib**, you may need to update their code.
 
 
-## May 1, 2017 - API Extractor now supports symbol tables
+# May 1, 2017 - API Extractor now supports symbol tables
 
 If you have a bunch of static functions, **API Extractor** generally recommends to put them inside a class object like this:
 
