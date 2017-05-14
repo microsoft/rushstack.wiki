@@ -13,3 +13,6 @@ Nope!  Rush works within the existing systems and standards.  It just does thing
 - Each project folder remains self-contained (no blurring of package boundaries)
 - It's still possible to build any project without Rush; just do "npm install" and "gulp" as usual
 - A project can be moved to a separate repo at any time, without any code changes; no commitment!
+
+### Have you heard of Yarn or pnpm?
+Yes, we're very interested in these tools!  They both promise to make "npm install" go a lot faster.  **Yarn** is a faster implementation of NPM's wacky node_modules layout, whereas **pnpm** replaces it with a different layout that greatly simplifies the install algorithm.  Since Rush runs "npm install" behind the scenes, and both of these tools are drop-in replacements for "npm install", it would be pretty straightforward for Rush to support them.  Unfortunately both tools seem to be not quite production ready -- last we checked, neither is able to successfully install our production repositories.  :-(  As soon as that changes, we'll certainly jump on board.
