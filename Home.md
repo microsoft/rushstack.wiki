@@ -4,7 +4,7 @@ _**This is a breaking change.  In order to upgrade, you must migrate your repo.*
 
 ### What's new in Rush 3
 
-- **Streamlined workflow:**  Hurray!  You no longer need to run `rush generate` every time you modify a **package.json** file. Just run a simple `rush install`, and in most cases Rush will find what it needs in your existing shrinkwrap file.  You can even add new projects without running `rush generate`.  This a big time saver.
+- **Streamlined workflow:**  Hurray!  You no longer need to run `rush generate` every time you modify a **package.json** file. Just run a simple `rush install`, and in most cases Rush will find what it needs in your existing shrinkwrap file.  You can even add new projects without running `rush generate`.  The `rush link` command now skips if nothing has changed.  Taken together, this eliminates a lot of hassle from your everyday Rush experience.
 
 - **Simplified .gitignore**:  When setting a new repo, you no longer need to guess about which files to commit.  Every temporary file for Rush has been moved under **./common/temp**, so now a single .gitignore rule is all you need.
 
@@ -13,6 +13,8 @@ _**This is a breaking change.  In order to upgrade, you must migrate your repo.*
 - **Improved package approval**: The old "packageReviewFile" setting has been replace by two separate config files **browser-approved-packages.json** and **nonbrowser-approved-packages.json**.  (When the list was combined in a single file, people didn't realize there were two sections, so this solves that problem.)
 
 - **Shorter command line**: We renamed some Rush command-line verbs:  `rush check` is now `rush scan`, and `rush check-versions` is now just `rush check`.
+
+- **Infrastructure improvements**:  Better unit test coverage.  The change log data files were redesigned to support subset publishing (coming soon!).
 
 ## May 1, 2017 - api-extractor now supports symbol tables
 
