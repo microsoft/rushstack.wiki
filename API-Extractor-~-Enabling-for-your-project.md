@@ -21,11 +21,11 @@ The configuration settings in detail:
 | apiJsonFolder              | Where to write the \*.api.json output file, used to generate documentation. |
 | entry                      | The TypeScript entry point.  This should match the "main" and "entry" fields in your **package.json** file (except that "entry" identifies the source file, not the target files).  |
 
-That's it!  To see a working example, take a look at [conf/api-extractor.json for gulp-core-build](https://github.com/Microsoft/web-build-tools/blob/master/gulp-core-build/conf/api-extractor.json).
+That's it!  To see a working example, take a look at [config/api-extractor.json for gulp-core-build](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build/config/api-extractor.json).
 
 # If you use a custom tool chain...
 
-If you use some other approach for compiling your project, it's not difficult to adapt **api-extractor** by invoking its API.  Wherever your toolchain invokes the TypeScript compiler, you need to add some logic similar to what we do in [ApiExtractorTask.ts](https://github.com/Microsoft/web-build-tools/blob/master/gulp-core-build-typescript/src/ApiExtractorTask.ts).
+If you use some other approach for compiling your project, it's not difficult to adapt **api-extractor** by invoking its API.  Wherever your toolchain invokes the TypeScript compiler, you need to add some logic similar to what we do in [ApiExtractorTask.ts](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build-typescript/src/ApiExtractorTask.ts).
 
 In its simplest form, the API Extractor is executed like this:
 
@@ -72,4 +72,4 @@ apiJsonGenerator.writeJsonFile('../../some-project/dist/some-project.json', extr
 
 ```
 
-For runnable examples, take a look at the [unit tests for the generators](https://github.com/Microsoft/web-build-tools/blob/master/api-extractor/src/generators/test).
+For runnable examples, take a look at the [unit tests for the generators](https://github.com/Microsoft/web-build-tools/tree/master/libraries/api-extractor/src/generators/test).
