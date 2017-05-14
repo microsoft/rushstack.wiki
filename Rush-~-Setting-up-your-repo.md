@@ -4,7 +4,7 @@ Let's suppose we have 3 project folders, like this:
 - **~/demo/lib1**: a library which depends on **lib2**
 - **~/demo/lib2**: another library
 
-We'll assume that each of these libraries builds using [gulp](http://gulpjs.com/).  (In principle Rush can work with any build system, since it only looks at your package.json file, but it's untested.)  For example, you might compile your application by invoking these commands:
+We'll assume that each of these libraries builds using [gulp](http://gulpjs.com/).  (In principle Rush can work with any build system, since it only looks at your package.json file, but non-Gulp scenarios currently need some work. Feel free to open a GitHub issue.)  For example, you might compile your application by invoking these commands:
 
 ```
 $ cd ~/demo/application
