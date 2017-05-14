@@ -55,8 +55,8 @@ _(If you don't have a GitHub account set up, you can use `rush install --bypass-
 
 If someone already set up Rush for your repo, and you just need some instructions...
 - [[Everyday commands|Rush ~ Everyday commands]] - learn how to install packages, build your projects, and more.
-- [[Why one big repo⁈|Rush ~ Why one big repo⁈]] - the point of all this
-- [[FAQ|Rush-~-FAQ]] - Frequently Asked Questions
+- [[NEWS|Home]] - See what's happening with Rush and other **web-build-tools** projects
+- [[Rush FAQ|Rush-~-FAQ]] - Frequently Asked Questions
 
 If you're a repo maintainer who wants to adopt Rush...
 - [[Setting up your repo|Rush ~ Setting up your repo]] - set up Rush in just 6 steps
