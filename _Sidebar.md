@@ -10,6 +10,7 @@
   - [[Why one big repo⁈|Rush ~ Why one big repo⁈]]
   - [[Setting up your repo|Rush ~ Setting up your repo]]
   - [[Everyday commands|Rush ~ Everyday commands]]
+  - [[Other useful commands|Rush ~ Other useful commands]]
   - [[Enabling policies|Rush ~ Enabling policies]]
   - [[FAQ|Rush ~ FAQ]]
 - Rush: Advanced Topics
