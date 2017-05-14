@@ -25,5 +25,5 @@
 
 Interested?  Start here:
 
-- [[API Extractor feature walkthrough]] - shows the everyday workflow for working with **API Extractor**
-- [[Enabling API Extractor for your project]] - step by step instructions for integrating **API Extractor** into your toolchain
+- [[Feature walkthrough|API Extractor ~ Feature walkthrough]] - shows the everyday workflow for working with **API Extractor**
+- [[Enabling for your project|API Extractor ~ Enabling for your project]] - step by step instructions for integrating **API Extractor** into your toolchain
