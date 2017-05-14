@@ -1,7 +1,7 @@
 
 ## A couple caveats
 
-Before we get started, a couple important points:
+Before we get started, a couple important points to keep in mind:
 
 ### 1. Avoid certain commands in a Rush repo
 
