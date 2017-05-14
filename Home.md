@@ -1,10 +1,12 @@
 # May 15, 2017 - Rush 3 released!
 
-_**This is a breaking change.  In order to upgrade, you must migrate your repo.**_  In the past, Rush updates have always been backwards compatible, but this time we're making a structural change that would be difficult to handle.  (We're planning a feature avoid this issue in the future, but it's not ready yet.)
+_**This is a breaking change.  In order to upgrade, you must migrate your repo.**_  In the past, Rush upgrades have always been backwards compatible, but this time we made some structural changes that would be expensive to support.  (We're planning a future feature that will allow Rush to emulate old versions of itself, but it's not ready yet.)
+
+_NOTE: If your repo hasn't been upgraded yet, use `npm install -g @microsoft/rush@2.5.0` to install the previous release._
 
 ### What's new in Rush 3
 
-- **Streamlined workflow:**  Hurray!  You no longer need to run `rush generate` every time you modify a **package.json** file. Just run a simple `rush install`, and in most cases Rush will find what it needs in your existing shrinkwrap file.  You can even add new projects without running `rush generate`.  The `rush link` command now skips if nothing has changed.  Taken together, this eliminates a lot of hassle from your everyday Rush experience.
+- **Streamlined workflow:**  Hurray!  You no longer need to run `rush generate` every time you modify a **package.json** file. Just run a simple `rush install`, and in most cases Rush will find what it needs in your existing shrinkwrap file.  You can even add new projects.  Under this new model, _**you never need to run `rush generate` unless `rush install` explicitly tells you to**_.  This is a big change that eliminates a lot of hassle from your everyday Rush experience.
 
 - **Simplified .gitignore**:  When setting a new repo, you no longer need to guess about which files to commit.  Every temporary file for Rush has been moved under **./common/temp**, so now a single .gitignore rule is all you need.
 
@@ -14,7 +16,7 @@ _**This is a breaking change.  In order to upgrade, you must migrate your repo.*
 
 - **Shorter command line**: We renamed some Rush command-line verbs:  `rush check` is now `rush scan`, and `rush check-versions` is now just `rush check`.
 
-- **Infrastructure improvements**:  Better unit test coverage.  The change log data files were redesigned to support subset publishing (coming soon!).  More operations use the AsyncRecycleBin optimization.
+- **Infrastructure improvements**:  The `rush link` command now skips if nothing has changed.  The change log data files were redesigned to support subset publishing (coming soon!).  More operations use the AsyncRecycleBin optimization.  Better unit test coverage.
 
 ### Migration checklist
 
