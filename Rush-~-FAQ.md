@@ -1,5 +1,5 @@
 ### All my projects in one big repo?  Is that a good idea?
-_Answered in [[this article|Rush ~ Why one big repo?]]._
+_Answered in [[this article|Rush ~ Why one big repo⁈]]._
 
 ### Where do I send bug reports or feature requests?
 
