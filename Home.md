@@ -24,7 +24,7 @@ If you have a bunch of static functions, **api-extractor** generally recommends 
 export class Text {
   private constructor() { }
   public static format(text: string, ...values: any[]): string;
-  public static string wrapWords(text: string, column: number): string;
+  public static wrapWords(text: string, column: number): string;
 }
 ```
 
