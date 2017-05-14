@@ -8,12 +8,12 @@
 
 - [[Rush]]
   - [[Why one big repo⁈|Rush ~ Why one big repo⁈]]
-  - [[Setting up your repo|Rush ~ Setting up your repo]]
-  - [[Everyday commands|Rush ~ Everyday commands]]
+  - [[Everyday commands|Rush ~ Everyday commands]] ★
   - [[Other useful commands|Rush ~ Other useful commands]]
-  - [[Enabling policies|Rush ~ Enabling policies]]
   - [[FAQ|Rush ~ FAQ]]
 - Rush: Advanced Topics
-  - [[Config file reference|Rush ~ Config file reference]]
-  - [[Pinned versions|Rush ~ Pinned versions]]
+  - [[Setting up your repo|Rush ~ Setting up your repo]]
+  - [[Enabling policies|Rush ~ Enabling policies]]
   - [[Managing change logs|Rush ~ Managing change logs]]
+  - [[Pinned versions|Rush ~ Pinned versions]]
+  - [[Config file reference|Rush ~ Config file reference]]
