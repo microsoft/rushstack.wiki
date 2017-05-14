@@ -9,7 +9,7 @@ Rush installs all of your dependencies in a central folder, and then uses [symli
 
 **Do not use these NPM commands** because they will get confused by Rush's symlinks: `npm install`, `npm update`, `npm link`, `npm dedupe`, `npm prune`, etc.  (If you need to do that, first run `rush unlink` to delete the symlinks created by Rush.)
 
-If you use `git clean -dfx` to clean up your folder, be aware that it also handles symlinks poorly.  To avoid trouble, always run `rush unlink` before using `git clean -dfx`.   
+If you use `git clean -dfx` to clean up your folder, be aware that it handles symlinks poorly.  To avoid trouble, always run `rush unlink` before using `git clean -dfx`.   
 
 
 ### 2. If you suspect your install is corrupted...   
