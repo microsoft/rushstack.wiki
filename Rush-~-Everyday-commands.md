@@ -14,7 +14,7 @@ If you use `git clean -dfx` to clean up your folder, be aware that it handles sy
 
 ### 2. If you suspect your install is corrupted...   
 
-Rush's package management commands are "incremental", which means they save time by skipping steps that appear to be unnecessary.  Since Rush runs in automated environments, it has many safeguards to ensure these checks are accurate.  But when debugging and tinkering with packages, sometimes your node_modules folder can get into a bad state, causing strange errors.
+Rush's package management commands are "incremental", which means they save time by skipping steps that appear to be unnecessary.  Since Rush runs in automated environments, it has many safeguards to ensure these checks are accurate.  But when debugging and tinkering with packages, sometimes your NPM "node_modules" folder can get into a bad state, causing strange errors.
 
 If you suspect your install is corrupted, try running `rush install --full-clean`.  It will clean out your folders, force a full reinstall of your packages, and usually get you back into a good state.
 
@@ -44,7 +44,7 @@ $ gulp
 
 ## Updating a package.json file
 
-Let's say you need to add a new dependency on a library "**example-lib**".  Without Rush, you would do something like this:  `npm install --save example-lib`.  At this time, Rush doesn't have a simple command for this.  You will need to edit package.json manually, which means you need to determine the latest version of example-lib.
+Let's say you need to add a new dependency on a library "**example-lib**".  Without Rush, you would do something like this:  `npm install --save example-lib`.  Currently Rush doesn't have a handy command for this (it's in our backlog).  So for now, you will need to edit package.json manually, which means you need to determine the latest version of **example-lib**.
 
 A quick way to do that is to use a scratch NPM project:
 ```sh
@@ -54,7 +54,7 @@ $ npm init
 $ npm install --save example-lib
 ```
 
-Okay, let's say we open up **scratch/package.json** and find that NPM installed version **example-lib** version 1.2.3.  For our real Rush project, we open **my-project/package.json** and manually add the dependency (or devDependency).  It will look something like this:
+Okay, let's say we open up **scratch/package.json** and find that NPM installed **example-lib** version 1.2.3.  For our real Rush project, we open **my-project/package.json** and manually add the dependency (or devDependency).  It will look something like this:
 
 **my-project/package.json**
 ```json
