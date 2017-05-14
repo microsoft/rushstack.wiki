@@ -14,7 +14,31 @@ _**This is a breaking change.  In order to upgrade, you must migrate your repo.*
 
 - **Shorter command line**: We renamed some Rush command-line verbs:  `rush check` is now `rush scan`, and `rush check-versions` is now just `rush check`.
 
-- **Infrastructure improvements**:  Better unit test coverage.  The change log data files were redesigned to support subset publishing (coming soon!).
+- **Infrastructure improvements**:  Better unit test coverage.  The change log data files were redesigned to support subset publishing (coming soon!).  More operations use the AsyncRecycleBin optimization.
 
-## May 1, 2017 - api-extractor now supports symbol tables
+## May 1, 2017 - API Extractor now supports symbol tables
 
+If you have a bunch of static functions, **api-extractor** generally recommends to put them inside a class object.
+
+``typescript
+export class Text {
+  private constructor() { }
+  public static format(text: string, ...values: any[]): string;
+  public static string wrapWords(text: string, column: number): string;
+}
+``
+
+Although TypeScript supports a `namespace` keyword, classes have several advantages:
+- Ability to define properties with getters/setters
+- Members are marked as const, whereas `export function` is [a function pointer](http://www.typescriptlang.org/play/#src=export%20namespace%20Text%20%7B%0D%0A%20%20export%20function%20format(text%3A%20string%2C%20...values%3A%20any%5B%5D)%3A%20string%20%7B%0D%0A%20%20%20%20return%20''%3B%0D%0A%20%20%7D%0D%0A%7D%0D%0A%0D%0AText.format%20%3D%20undefined%3B%20%2F%2F%20%3C--%20not%20an%20error%3F!%0D%0A).
+
+However, for a table of string constants, this can be inefficient because `webpack`'s optimizer always bundles all the class members, even if most of them are unused.  To support this scenario, API Extractor now recognizes this syntax for simple tables of constants:
+
+``typescript
+export namespace PathConstants {
+  export const nodeModulesFolder: string = 'node_modules';
+  export const packageJsonFilename: string = 'package.json';
+  export const MAXIMUM_FOLDERS: number = 3; 
+}
+``
+The generated API documentation will include the values of the constants.  Pretty handy!
