@@ -2,7 +2,7 @@
 
 _**This is a breaking change.  In order to upgrade, you must migrate your repo.**_  In the past, Rush upgrades have always been backwards compatible, but this time we made some structural changes that would be expensive to support.  (We're planning a future feature that will allow Rush to emulate old versions of itself, but it's not ready yet.)
 
-_NOTE: If your repo hasn't been upgraded yet, use `npm install -g @microsoft/rush@2.5.0` to install the previous release._
+_NOTE: If your repo hasn't been upgraded yet, you can use `npm install -g @microsoft/rush@2.5.0` to install the old version._
 
 ### What's new in Rush 3
 
