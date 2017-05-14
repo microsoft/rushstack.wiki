@@ -108,8 +108,7 @@ After working with Rush, maybe you want to get back to a clean state, e.g. so yo
 # Remove all the symlinks created by Rush:
 $ rush unlink
 
-# Remove all the temporary files created by Rush, including
-# deleting all the NPM packages that were installed in your
-# common folder:
+# Remove all the temporary files created by Rush, including deleting all
+# the NPM packages that were installed in your common folder:
 $ rm -Rf ./common/temp/
 ```
