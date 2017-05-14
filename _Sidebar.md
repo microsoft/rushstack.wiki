@@ -2,21 +2,21 @@
 [[NEWS|Home]]
 
 [[API Extractor]]<br/>
-• [[Feature walkthrough|API Extractor ~ Feature walkthrough]]<br/>
-• [[Enabling for your project|API Extractor ~ Enabling for your project]]
+◾ [[Feature walkthrough|API Extractor ~ Feature walkthrough]]<br/>
+◾ [[Enabling for your project|API Extractor ~ Enabling for your project]]
 
 
 [[Gulp Core Build]]
 
 [[Rush]]<br/>
-• [[Why one big repo⁈|Rush ~ Why one big repo⁈]]<br/>
-• [[Everyday commands|Rush ~ Everyday commands]] ★<br/>
-• [[Other useful commands|Rush ~ Other useful commands]]<br/>
-• [[FAQ|Rush ~ FAQ]]
+◾ [[Why one big repo⁈|Rush ~ Why one big repo⁈]]<br/>
+◾ [[Everyday commands|Rush ~ Everyday commands]] ★<br/>
+◾ [[Other useful commands|Rush ~ Other useful commands]]<br/>
+◾ [[FAQ|Rush ~ FAQ]]
 
 Rush: Advanced Topics<br/>
-• [[Setting up your repo|Rush ~ Setting up your repo]]<br/>
-• [[Enabling policies|Rush ~ Enabling policies]]<br/>
-• [[Managing change logs|Rush ~ Managing change logs]]<br/>
-• [[Pinned versions|Rush ~ Pinned versions]]<br/>
-• [[Config file reference|Rush ~ Config file reference]]
+◾ [[Setting up your repo|Rush ~ Setting up your repo]]<br/>
+◾ [[Enabling policies|Rush ~ Enabling policies]]<br/>
+◾ [[Managing change logs|Rush ~ Managing change logs]]<br/>
+◾ [[Pinned versions|Rush ~ Pinned versions]]<br/>
+◾ [[Config file reference|Rush ~ Config file reference]]
