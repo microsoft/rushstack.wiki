@@ -1,4 +1,5 @@
 # web-build-tools
+- [[NEWS|Home]]
 
 - [[API Extractor]]
   - [[Feature walkthrough|API Extractor ~ Feature walkthrough]]
