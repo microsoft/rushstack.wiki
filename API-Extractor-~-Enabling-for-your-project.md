@@ -21,7 +21,7 @@ The configuration settings in detail:
 | apiJsonFolder              | Where to write the \*.api.json output file, used to generate documentation. |
 | entry                      | The TypeScript entry point.  This should match the "main" and "entry" fields in your **package.json** file (except that "entry" identifies the source file, not the target files).  |
 
-That's it!  To see a working example, take a look at [config/api-extractor.json for gulp-core-build](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build/config/api-extractor.json).
+That's it!  To see a working example, take a look at [config/api-extractor.json](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build/config/api-extractor.json) for **gulp-core-build**.
 
 # If you use a custom tool chain...
 
