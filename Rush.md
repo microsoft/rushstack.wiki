@@ -59,5 +59,5 @@ If someone already set up Rush for your repo, and you just need some instruction
 - [[FAQ|Rush-~-FAQ]] - Frequently Asked Questions
 
 If you're a repo maintainer who wants to adopt Rush...
-- [[Setting up your repo|Rush ~ Setting up your repo]] - set up Rush in 5 steps
+- [[Setting up your repo|Rush ~ Setting up your repo]] - set up Rush in just 6 steps
 - [Issues](https://github.com/Microsoft/web-build-tools/issues) - found a bug? report it here
