@@ -35,7 +35,7 @@ When upgrading a repo to use Rush 3:
 8. If you have any tools that use **@microsoft/rush-lib**, you may need to update their code.
 
 
-# May 1, 2017 - API Extractor now supports symbol tables
+# May 1, 2017 - API Extractor now supports tables of constants
 
 If you have a bunch of static functions, **API Extractor** generally recommends to put them inside a class object like this:
 
