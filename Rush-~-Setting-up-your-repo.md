@@ -107,26 +107,28 @@ $ git commit -m "Hello, Rush!"
 
 ## Step 6: Enabling automated builds
 
-When you set up a PR build definition for continuous integration, the automated script can run essentially the same commands that a developer invokes manually.  But there are some additional options that you may find useful.  A typical script might look something like this pseudo-code:
+When you set up a PR build definition for continuous integration, the automated script can run essentially the same commands that a developer invokes manually.  But there are some additional options that you may find useful.  A typical script might be more like this sequence:
 
 ```sh
 # Fetch the master branch
-git fetch origin master:refs/remotes/origin/master -a
+$ git fetch origin master:refs/remotes/origin/master -a
 
-# (optional) Fail if the developer didn't create a required change log
-rush change -v
+# (optional) Fail if the developer didn't create a required change log.
+# By "fail", we mean that the script will stop because Rush returned
+# a nonzero exit code.
+$ rush change -v
 
 # (optional) Fail if the developer introduced an inconsistent version
-rush check
+$ rush check
 
 # Install NPM packages in the common folder, but don't automatically do "rush link"
-rush install --no-link
+$ rush install --no-link
 
 # Run "rush link" explicitly, so your CI system can measure it as a separate step
-rush link
+$ rush link
 
 # Do a full clean production build, showing detailed logs in realtime
-rush rebuild --verbose --production
+$ rush rebuild --verbose --production
 ```
 
 Your script will also need to install the right version of the Rush tool somehow.  We maintain a script [InstallRushOnlyIfNeeded.js](https://github.com/Microsoft/web-build-tools/blob/master/common/scripts/InstallRushOnlyIfNeeded.js) that you might find useful.
