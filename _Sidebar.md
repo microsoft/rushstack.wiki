@@ -1,21 +1,22 @@
 # web-build-tools
 [[NEWS|Home]]
 
-[[API Extractor]]
-  - [[Feature walkthrough|API Extractor ~ Feature walkthrough]]
-  - [[Enabling for your project|API Extractor ~ Enabling for your project]]
+[[API Extractor]]<br/>
+• [[Feature walkthrough|API Extractor ~ Feature walkthrough]]<br/>
+• [[Enabling for your project|API Extractor ~ Enabling for your project]]
+
 
 [[Gulp Core Build]]
 
-[[Rush]]
-  - [[Why one big repo⁈|Rush ~ Why one big repo⁈]]
-  - [[Everyday commands|Rush ~ Everyday commands]] ★
-  - [[Other useful commands|Rush ~ Other useful commands]]
-  - [[FAQ|Rush ~ FAQ]]
+[[Rush]]<br/>
+• [[Why one big repo⁈|Rush ~ Why one big repo⁈]]<br/>
+• [[Everyday commands|Rush ~ Everyday commands]] ★<br/>
+• [[Other useful commands|Rush ~ Other useful commands]]<br/>
+• [[FAQ|Rush ~ FAQ]]
 
-Rush: Advanced Topics
-  - [[Setting up your repo|Rush ~ Setting up your repo]]
-  - [[Enabling policies|Rush ~ Enabling policies]]
-  - [[Managing change logs|Rush ~ Managing change logs]]
-  - [[Pinned versions|Rush ~ Pinned versions]]
-  - [[Config file reference|Rush ~ Config file reference]]
+Rush: Advanced Topics<br/>
+• [[Setting up your repo|Rush ~ Setting up your repo]]<br/>
+• [[Enabling policies|Rush ~ Enabling policies]]<br/>
+• [[Managing change logs|Rush ~ Managing change logs]]<br/>
+• [[Pinned versions|Rush ~ Pinned versions]]<br/>
+• [[Config file reference|Rush ~ Config file reference]]
