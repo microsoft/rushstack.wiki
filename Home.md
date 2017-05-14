@@ -16,6 +16,25 @@ _**This is a breaking change.  In order to upgrade, you must migrate your repo.*
 
 - **Infrastructure improvements**:  Better unit test coverage.  The change log data files were redesigned to support subset publishing (coming soon!).  More operations use the AsyncRecycleBin optimization.
 
+### Migration checklist
+
+When upgrading a repo to use Rush 3:
+1. Delete "common/package.json" and "common/temp_modules/..." and remove them from Git
+2. Move your "npm-shrinkwrap.json" and (if needed) ".npmrc" files into the "common/config/rush" folder.
+3. If you have a "pinnedVersions.json" file, rename it to "pinned-versions.json" and move under "common/config/rush" as well.
+4. Delete the "commonFolder" and "useLocalNpmCache" settings from your **rush.json** file.
+5. **If you use the "packageReviewFile" feature:** Split the review file into "browser-approved-packages.json" and "nonbrowser-approved-packages.json" files, and move them to "common/config/rush".  In rush.json, delete the "packageReviewFile" setting, and move your "reviewCategories" into an "approvedPackagesPolicy" block like this:
+```json
+  "approvedPackagesPolicy": {
+    "reviewCategories": [ "first-party", "third-party", "prototype" ],
+    "ignoredNpmScopes": [ "@types" ]
+  },
+```
+6. Delete extraneous .gitignore rules from the old Rush; see [[Setting up your repo|Rush ~ Setting up your repo]] for a .gitignore example.
+7. Rush "rush generate" again
+8. If you have any tools that use **@microsoft/rush-lib**, you may need to update their code.
+
+
 ## May 1, 2017 - API Extractor now supports symbol tables
 
 If you have a bunch of static functions, **API Extractor** generally recommends to put them inside a class object like this:
