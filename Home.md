@@ -20,13 +20,13 @@ _**This is a breaking change.  In order to upgrade, you must migrate your repo.*
 
 If you have a bunch of static functions, **api-extractor** generally recommends to put them inside a class object.
 
-``typescript
+```typescript
 export class Text {
   private constructor() { }
   public static format(text: string, ...values: any[]): string;
   public static string wrapWords(text: string, column: number): string;
 }
-``
+```
 
 Although TypeScript supports a `namespace` keyword, classes have several advantages:
 - Ability to define properties with getters/setters
@@ -34,11 +34,11 @@ Although TypeScript supports a `namespace` keyword, classes have several advanta
 
 However, for a table of string constants, this can be inefficient because `webpack`'s optimizer always bundles all the class members, even if most of them are unused.  To support this scenario, API Extractor now recognizes this syntax for simple tables of constants:
 
-``typescript
+```typescript
 export namespace PathConstants {
   export const nodeModulesFolder: string = 'node_modules';
   export const packageJsonFilename: string = 'package.json';
   export const MAXIMUM_FOLDERS: number = 3; 
 }
-``
+```
 The generated API documentation will include the values of the constants.  Pretty handy!
