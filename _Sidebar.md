@@ -15,3 +15,4 @@
   - [[Config file reference|Rush ~ Config file reference]]
   - [[Policy settings|Rush ~ Policy settings]]
   - [[Pinned versions|Rush ~ Pinned versions]]
+  - [[Managing change logs|Rush ~ Managing change logs]]
