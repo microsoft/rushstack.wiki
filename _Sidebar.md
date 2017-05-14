@@ -13,6 +13,6 @@
   - [[FAQ|Rush ~ FAQ]]
 - Rush: Advanced Topics
   - [[Config file reference|Rush ~ Config file reference]]
-  - [[Policy settings|Rush ~ Policy settings]]
+  - [[Enabling policies|Rush ~ Enabling policies]]
   - [[Pinned versions|Rush ~ Pinned versions]]
   - [[Managing change logs|Rush ~ Managing change logs]]
