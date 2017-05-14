@@ -52,11 +52,11 @@ $ rush rebuild
 
 # Getting Started
 
-If you want to build an already Rush-ified repository, start here:
+If someone already set up Rush for your repo, and you just need some instructions...
 - [[Everyday commands|Rush ~ Everyday commands]] - learn how to install packages, build your projects, and more.
 - [[Why one big repo⁈|Rush ~ Why one big repo⁈]] - the point of all this
 - [[FAQ|Rush-~-FAQ]] - Frequently Asked Questions
 
-If you're trying to convert an existing repository to use Rush:
+If you're a repo maintainer who wants to adopt Rush...
 - [[Setting up your repo|Rush ~ Setting up your repo]] - set up Rush in 5 steps
 - [Issues](https://github.com/Microsoft/web-build-tools/issues) - found a bug? report it here
