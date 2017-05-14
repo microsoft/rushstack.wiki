@@ -44,7 +44,7 @@ $ gulp
 
 ## Updating a package.json file
 
-Let's say you need to add a new dependency on a library "example-lib".  Without Rush, you would do something like this:  `npm install --save example-lib`.  At this time, Rush doesn't have a simple command for this.  You will need to edit package.json manually, which means you need to determine the latest version of example-lib.
+Let's say you need to add a new dependency on a library "**example-lib**".  Without Rush, you would do something like this:  `npm install --save example-lib`.  At this time, Rush doesn't have a simple command for this.  You will need to edit package.json manually, which means you need to determine the latest version of example-lib.
 
 A quick way to do that is to use a scratch NPM project:
 ```sh
