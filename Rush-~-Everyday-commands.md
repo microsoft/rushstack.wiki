@@ -16,7 +16,7 @@ If you use `git clean -dfx` to clean up your folder, be aware that it handles sy
 
 Rush's package management commands are "incremental", which means they save time by skipping steps that appear to be unnecessary.  Since Rush runs in automated environments, it has many safeguards to ensure these checks are accurate.  But when debugging and tinkering with packages, sometimes your node_modules folder can get into a bad state, causing strange errors.
 
-If you suspect your install is corrupted, try running `rush install --full-clean`.  It will clean out your folders and force a full reinstall of your packages.
+If you suspect your install is corrupted, try running `rush install --full-clean`.  It will clean out your folders, force a full reinstall of your packages, and usually get you back into a good state.
 
 
 ## Typical pull -> install -> build
