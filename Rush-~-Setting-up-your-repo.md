@@ -105,8 +105,36 @@ $ git commit -m "Hello, Rush!"
 
 (Recall that nothing under "**/common/temp**" should get committed.)
 
+## Step 6: Enabling automated builds
+
+When you set up a PR build definition for continuous integration, the automated script can run essentially the same commands that a developer invokes manually.  But there are some additional options that you may find useful.  A typical script might look something like this pseudo-code:
+
+```sh
+# Fetch the master branch
+git fetch origin master:refs/remotes/origin/master -a
+
+# (optional) Fail if the developer didn't create a required change log
+rush change -v
+
+# (optional) Fail if the developer introduced an inconsistent version
+rush check
+
+# Install NPM packages in the common folder, but don't automatically do "rush link"
+rush install --no-link
+
+# Run "rush link" explicitly, so your CI system can measure it as a separate step
+rush link
+
+# Do a full clean production build, showing detailed logs in realtime
+rush rebuild --verbose --production
+```
+
+Your script will also need to install the right version of the Rush tool somehow.  We maintain a script [InstallRushOnlyIfNeeded.js](https://github.com/Microsoft/web-build-tools/blob/master/common/scripts/InstallRushOnlyIfNeeded.js) that you might find useful.
+
+For a simple real world example, take a look at the [Travis script](https://github.com/Microsoft/web-build-tools/blob/master/.travis.yml) for **web-build-tools**.
+
 ## Next steps
 
-That's the basics!  To read about more advanced **rush.json** configurations, see [[Rush policy settings]].
+That's the basics!  For your daily workflow of **pull --> install --> build --> commit**, see [[Everyday commands|Rush ~ Everyday commands]].
 
-For your daily workflow of **pull --> install --> build --> commit**, see [[Everyday Rush commands]].
+For some advanced features you can enable, see [[Enabling policies|Rush ~ Enabling policies]].
