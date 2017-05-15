@@ -92,6 +92,14 @@ $ git commit -m "Ran 'rush generate'"
 
 ```
 
+## Upgrading to newer versions of your NPM packages
+
+Rush maintains a principle that "builds should be deterministic".  We would never want two different people to run `rush install` and get different results.  That leads to frustrating problems ("I dunno man, works fine on my PC!").  This is implemented using NPM's [shrinkwrap feature](https://docs.npmjs.com/cli/shrinkwrap).
+
+When you run `rush generate`, it deletes all the packages from your common folder, and does a clean reinstall.  If your package.json file contains [SemVer](http://semver.org/) patterns (e.g. `"some-library": "^1.2.3"` or `"another-lib": ">=1.2.3 <2.0.0"`), then `rush generate` will upgrade you to the latest SemVer-compatible version.  This will show up in your pull request as a big diff for the file **common/config/rush/npm-shrinkwrap.json**.  We recommend you review these diffs, because they often help you to spot mistakes.
+
+Rush does not yet have an integrated equivalent of `npm update` or [npm-check-updates](https://www.npmjs.com/package/npm-check-updates), so you if you want to update the SemVer patterns across all your package.json files, you'll need to use an external tool.  We do provide a command `rush check` that you can use to enforce consistent versions across all your projects, or just see a report of what's different.
+
 ## Faster ways to build
 
 - **If you're only working on a few projects**: Let's say your Git repo contains 50 projects, but you really only work on the **widget** and and **widget-demo** projects.  You can ask Rush to build only those two projects, and the libraries they depend on:  `rush rebuild --to widget --to widget-demo`
