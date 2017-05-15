@@ -2,7 +2,7 @@ The  [rush-schema.json](https://github.com/Microsoft/web-build-tools/blob/master
 
 ## projectFolderMinDepth: Controlling folder size
 
-Rush repositories can grow very big.  We currently build around 75 projects in the SPFx git repository at Microsoft.  When you have lots of projects (and maybe several repositories), it's very useful to impose a rigorous structure that makes it immediately obvious which folders contain buildable projects.  We suggest a convention like this:
+Rush repositories can grow very big.  When you have lots of projects (and maybe several repositories), it's very useful to impose a standard structure that makes it immediately obvious which folders contain buildable projects.  We suggest a convention like this:
 
 - In the repo, top-level folders are "category folders" (e.g. "**~/demo/libraries**")
 - Project folders are always nested under a category folder (e.g. "**~/demo/libraries/lib1**")
@@ -29,7 +29,7 @@ If we want to adopt this policy for our demo repo, we can move the projects into
 
 ## allowedEmailRegExps: Avoiding private e-mail addresses
 
-Git requires every commit to be accompanied by a name and e-mail address.  However, there is no validation of these fields, and their defaults are pulled from a global setting on your PC that's easy to forget about.  When using Git for work, people often accidentally commit using an unintended e-mail address that looks... less than professional.  If the repo is hosted on GitHub, these e-mail addresses immediately become queryable via the GitHub REST API, easy pickings for unscrupulous spammers.  The privacy settings for your GitHub account don't affect "git commit".
+Git requires every commit to be accompanied by a name and e-mail address.  However, there is no validation of these fields, and their defaults are pulled from a global setting on your PC that's easy to forget about.  When using Git for work, people often accidentally commit using an unintended e-mail address that looks... not so professional.  If the repo is hosted on GitHub, these e-mail addresses immediately become queryable via the GitHub REST API, easy pickings for unscrupulous spammers.  (The privacy settings for your GitHub account don't affect "git commit".)
 
 Rush can help, though.  The "gitPolicy" setting in **rush.json** allows you to specify a list of acceptable e-mail patterns for a repository.  The patterns are regular expressions.  (Since they are inside a JSON string literal, note that backslashes must be double-escaped.)
 
@@ -74,27 +74,27 @@ To fix it, you can use commands like this:
 Aborting, so you can go fix your settings.  (Or use --bypass-policy to skip.)
 ```
 
-## packageReviewFile: Approving new NPM dependencies
+## approvedPackagesPolicy: Reviewing new NPM dependencies
 
-Are there certain people on your team who constantly find interesting new libraries and add them to your package.json?  This can quickly get out of hand, especially in environments that require legal or security reviews for new dependencies.  The **packageReviewFile** feature allows you to detect when new NPM dependencies are introduced.
+Are there certain people on your team who constantly find exciting new libraries and add them to your package.json?  This can quickly get out of hand, especially in environments that require legal or security reviews for external code.  The **approvedPackagesPolicy** feature allows you to detect when new NPM dependencies are introduced.
 
-Since different levels of scrutiny are often required (e.g. for a shipping product, versus an intern project, versus an internal library), we define "review categories".  This allows us to approve a package once for an entire category of projects, while still being alerted when the dependency is used somewhere else.
+Since different levels of scrutiny are often required (e.g. for a shipping product, versus an intern project, versus an internal library), we distinguish "review categories".  This allows us to approve a package once for an entire category of projects, while still being alerted when the dependency is used somewhere else.
 
-Continuing the example scenario from [[Setting up a repo for Rush]], here's how we would update **rush.json** to define some review categories for "published" versus "internal" projects:
+Continuing the example scenario from [[Setting up your repo|Rush ~ Setting up your repo]], here's how we would update **rush.json** to define some review categories for "published" versus "internal" projects:
 
 ```JavaScript
 {
-  "commonFolder": "common",
-  "npmVersion": "4.0.5",
-  "rushMinimumVersion": "1.5.1",
+  "rushMinimumVersion": "2.5.0",
+  "npmVersion": "4.5.0",
   "nodeSupportedVersionRange": ">=6.9.0 <7.0.0",
-  "useLocalNpmCache": true,
 
-  // These categories are used for the "reviewCategory" setting below.
-  "reviewCategories": [ "published", "internal" ],
-  // Where to put the the package review file.
-  "packageReviewFile": "common/package-dependencies.json",
-
+  "approvedPackagesPolicy": {
+    "reviewCategories": [ "published", "internal" ],
+    // We don't need to review @types packages, because we can assume
+    // the untyped package should already have been approved
+    "ignoredNpmScopes": [ "@types" ]
+  },
+  
   "projects": [
     {
       "packageName": "application",
@@ -115,23 +115,16 @@ Continuing the example scenario from [[Setting up a repo for Rush]], here's how 
 }
 ```
 
-NOTE: Currently, the **packageReviewFile** file is not automatically created.
-You will need to create the file manually by pasting some text like this:
+When you run `rush install`, it will create two files that report your dependencies.  These files should be added to Git and can be configured so that changes require approval:
 
-**~/demo/common/package-dependencies.json**:
-```JavaScript
-{
-  "nonBrowserPackages": [],
-  "browserPackages": []
-}
-```
+- **~/demo/common/rush/config/browser-approved-packages.json**:  Packages approved for usage in a web browser.  This is generally the stricter of the two types, so by default all new packages are added to this file.  For web browser dependencies, the review discussion typically focuses on:  _How big is the minified code?_  _What's the license?_  _Are there security issues?_
+- **~/demo/common/rush/config/nonbrowser-approved-packages.json**:  Packages approved for usage everywhere *except* in a web browser. This review discussion typically focuses on:  _How much clutter will it pull into our node_modules folder?_  _Do we already have an equivalent package?_  _Is there any real code in there, or is it a just a flimsy wrapper for another package?_
 
-After setting up this file, run "rush generate" to populate it.  The file will get rewritten with content like this:
+After running `rush install`, the **browser-approved-packages.json** file will look like this.
 
 ```JavaScript
-// DO NOT ADD COMMENTS IN THIS FILE.  They will be lost when the Rush tool resaves it.
 {
-  "nonBrowserPackages": [
+  "packages": [
     {
       "name": "@microsoft/gulp-core-build",
       "allowedCategories": [ "internal" ]
@@ -144,15 +137,14 @@ After setting up this file, run "rush generate" to populate it.  The file will g
       "name": "gulp",
       "allowedCategories": [ "internal", "published" ]
     }
-  ],
-  "browserPackages": []
+  ]
 }
 ```
 
 For example, this file is showing that the external dependency **@microsoft/gulp-core-build** was found in the package.json file for an "internal" project (let's say **~/demo/lib1**) but not any "public" project (such as **~/demo/application**).
 
-In addition to the categories, note that the above file is separated into "nonBrowserPackages" (for NodeJS development) and "browserPackages" (for use in a web page).  This provides an additional granularity, since the requirements are so different for those two environments.  Rush has no way to detect whether an NPM package is for the browser or not; to use this feature, you must manually move it to the other section and then run "rush generate" again.
+Rush has no way to detect whether an NPM package is for the browser or not.  Since these are all non-browser files, you must manually move them to the other file **browser-approved-packages.json**.
 
 #### How approvals work
 
-Whenever "rush generate" is run, the state of this file will be broadened to match the current contents of package.json.  This file must be committed to Git.  When the developer creates a pull request, the PR diff can be used e.g. to trigger a special signoff.
+Whenever "rush install" is run, the content in these files will be broadened to match the current contents of package.json.  This file should be committed to Git.  When the developer creates a pull request, the PR diff can be used e.g. to trigger a special approval.
