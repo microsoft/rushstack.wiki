@@ -1,8 +1,8 @@
-_JavaScript developers on the internet seem to work in lots of tiny GitHub repos.  Shouldn't I do that?_
+_Open source NPM packages seem to be developed in lots of small GitHub repos.  Shouldn't I do that?_
 
-Sure, if you're building little bricks, and you don't care too much about how they fit together.  But business software doesn't seem to go that way.  It's more like this:
+Sure, if you're building isolated components, and it's not too important how they fit together.  But business software doesn't seem to work that way.  It's more like this:
 
-Most people start out by building a single web application, not a bunch of libraries.  (You do *use* libraries of course, and frequently seem to get burned by upgrades, but let's pretend that's an unrelated problem.)  Anyway, your application grows and snowballs.  Then one day you need to share some code with a different project, and you realize you've got a big rat's nest.  Time to refactor!
+Most people start out by building a single web application, not a bunch of libraries.  After your application ships, it keeps growing in size.  Then one day you need to share some code with a different project, and you realize you've got a big rat's nest.  Time to refactor!
 
 Clearly you must split this thing up into manageable components.  NPM packages are the way to do that in JavaScript.  Looking around, the convention seems to be "**one GitHub repo for each NPM package.**"  During a heroic week or two, you create 10 Git repos, split up your code, and give it a try...
 
@@ -16,8 +16,10 @@ Clearly you must split this thing up into manageable components.  NPM packages a
 
 - **Linking madness**: The workaround is to use [npm link](https://docs.npmjs.com/cli/link) to symlink your **application** directly to **lib3** for testing.  But NPM creates symlinks via a global folder, which causes trouble if you need to work with multiple branches of **lib3** on the same laptop.  And with 10+ libraries, it's hard to remember what is symlinked to what.
 
-The **"one repo per package"** model makes sense for isolated projects that are maintained by uncoordinated strangers.  (Also, let's be honest, a lot of those projects are rarely touched.)  Whereas in our example, everyone works at the same company, and the packages are part of an integrated architecture.  Code gets churned a lot, and a lot of the work seems to involve relationships between multiple packages.  You start to advocate **"one Git repo per team"**, or even better **"as few Git repos as possible to get the job done"**.
+The **"one repo per package"** model makes sense for isolated projects that are maintained by uncoordinated strangers.  (Also, let's be honest, most of those libraries get updated fairly infrequently, which makes the problem easier.)  Whereas in our example, everyone works at the same company, and the "libraries" act more like components of an integrated architecture.  Code gets churned a lot, and a change in one place can easily break another part of the system.  Building multiple projects together lets you run all the unit tests for every change, which moves responsibility for fixes where it belongs:  To the person who originally introduced the change.  
+
+The emergent principle becomes **"one Git repo per team"**, or even better **"as few Git repos as possible to get the job done"**.
 
 [Lots](https://danluu.com/monorepo/) [of](https://medium.com/@bebraw/the-case-for-monorepos-907c1361708a) [people](http://blog.shippable.com/our-journey-to-microservices-and-a-mono-repository) who build large scale business software seem to end up with all their code in one big "monorepo".  JavaScript is just the last guy to join the party.
 
-The obvious big concern is BUILD TIMES.  JavaScript tools are slower than compiled languages.  If one project takes 1 minute to build, and you have 75 projects, you could be looking at a ridiculous 75 minute build time.  It takes an industrial strength toolchain to cut that back down to something reasonable.  Rush is a big part of how we tackle that problem at Microsoft.
+The big concern with this strategy is obviously _**build times**_.  JavaScript tools are slower than compiled languages.  If one project takes 1 minute to build, and you have 75 projects, in theory you could be looking at a ridiculous 75 minute build time.  It seems intimidating, but with an industrial strength toolchain you can scale very far before build times become an issue.  Most of our roadmap for Rush and **gulp-core-build** is focused on build times, and we're optimistic that there's still plenty of room for optimizations.  With subset/incremental builds, you can in theory avoid rebuilding everything unless a change really does affect everything -- and for that kind of change, it's hard to argue that finding breaks early isn't worth the price of waiting for a longer build.
