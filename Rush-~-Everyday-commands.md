@@ -94,7 +94,7 @@ $ git commit -m "Ran 'rush generate'"
 
 ## Upgrading to newer versions of your NPM packages
 
-Rush maintains a principle that "builds should be deterministic".  We would never want two different people to run `rush install` and get different results.  That leads to frustrating problems ("I dunno man, works fine on my PC!").  Rush uses NPM's [shrinkwrap feature](https://docs.npmjs.com/cli/shrinkwrap) to ensure installs are deterministic; as of [NPM 4](https://github.com/nodejs/node/blob/master/deps/npm/CHANGELOG.md#no-more-partial-shrinkwraps-breaking) shrinkwraps are pretty reliable.
+Rush maintains a principle that "builds should be deterministic."  We would never want two different people to run `rush install` and get different results.  That leads to frustrating problems (_"I dunno man, works fine on my PC!"_ or even worse _"What? I swear that everything built fine when I merged my PR!"_)  Rush uses NPM's [shrinkwrap feature](https://docs.npmjs.com/cli/shrinkwrap) to ensure installs are deterministic, and with [NPM 4](https://github.com/nodejs/node/blob/master/deps/npm/CHANGELOG.md#no-more-partial-shrinkwraps-breaking) it's now very reliable.
 
 When you run `rush generate`, it deletes all the packages from your common folder and does a clean NPM install.  If your package.json file contains [SemVer](http://semver.org/) patterns (e.g. `"some-library": "^1.2.3"` or `"another-lib": ">=1.2.3 <2.0.0"`), then `rush generate` will upgrade you to the latest SemVer-compatible version.  This will show up in your pull request as a big diff for the file **common/config/rush/npm-shrinkwrap.json**.  We recommend you review these diffs, because they often help you to spot mistakes.
 
