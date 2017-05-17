@@ -77,6 +77,31 @@ Note: When using Rush, we recommend to avoid project-specific **.gitignore** fil
 
 ## Step 4: Verify that it builds
 
+Rush will use the `scripts` section of your `package.json` to determine which scripts to run during a build. You should create both `clean` and `test` script. If your project does not have any tests, Rush will fallback to the `build` script. For example:
+
+```json
+{
+  ...
+  "scripts": {
+    "clean": "gulp clean",
+    "test": "gulp test"
+  }
+   ...
+}
+```
+
+There are a few things to keep in mind when filling out these scripts:
+
+* If you specify a single-word command like "gulp" or "make", Rush will look for the program in the `common\temp\node_modules\.bin` folder. If it can't find it, Rush will default to whatever is on the Path.
+
+* If you want a script to perform a no-op, simply enter a blank quote (e.g. "")
+
+* Rush always runs "clean" before "test"
+
+* If the command returns a non-zero error code, Rush will assume there was a failure and will block downstream builds.
+
+* If the command writes to standard error, Rush will assume something bad occurred, but (unless you are using `--production`) will continue building downstream projects. These will be reported at the end of the build.
+
 Now, let's try building your project:
 
 From anywhere under **~/demo**, run this command:
