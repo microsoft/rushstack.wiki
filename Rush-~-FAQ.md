@@ -22,7 +22,7 @@ Yes, we're very interested in these tools!  They both promise to make "npm insta
 
 ### After installing Rush, why am I stilling see the old version?
 
-This problem isn't specific to Rush, but we hear about it a lot because Rush is one of the first tools you install.  The symptoms look like this:
+This problem isn't specific to Rush, but we hear about it a lot because Rush is one of the first tools people need to invoke when starting work in a repo.  The symptoms look like this:
 
 ```
 $ npm install -g @microsoft/rush
@@ -35,7 +35,7 @@ $ rush
 Rush Multi-Package Build Tool 2.5.0 - http://aka.ms/rush
 ```
 
-NPM seems to say that it installed version 3.0.1, but the Rush tool is version 2.5.0.  What's going on here?!
+NPM seems to say that it is installing version 3.0.1, but when we execute the command, it shows Rush version 2.5.0.  What's going on here?!
 
 The problem is that when you type commands like "gulp" or "rush", they are found in your system PATH, which can be pointing to folders from previous installs of NodeJS or NPM.
 
