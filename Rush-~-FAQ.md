@@ -42,6 +42,6 @@ The problem is that when you type commands like "gulp" or "rush", they are found
 The fix:
 1. Run `npm ls -g --depth 0` to figure out where your NPM packages are being installed.
 2. Run the `set` command, and examine your PATH environment variable.
-3. Make sure that the folder from step #1 appears first in your PATH, before any other NPM or NodeJS folders.
-4. Remove any obsolete folders from your PATH, e.g. from an old install of NPM, NodeJS, nodist, nvm-windows, etc.
+3. Make sure that no other NPM or NodeJS folders appear in your PATH before the folder from #1
+4. Delete any obsolete folders from your PATH, e.g. from an old install of NPM, NodeJS, nodist, nvm-windows, etc.
 5. If you previously installed one of these engines, most likely you have a bunch of deadwood NPM packages left behind somewhere.  It's a good idea to track them down and delete them.
