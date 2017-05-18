@@ -44,4 +44,12 @@ The fix:
 2. Run the `set` command, and examine your PATH environment variable.
 3. Make sure that no other NPM or NodeJS folders appear in your PATH before the folder from #1
 4. Delete any obsolete folders from your PATH, e.g. from an old install of NPM, NodeJS, nodist, nvm-windows, etc.
-5. If you previously installed one of these engines, most likely you have a bunch of deadwood NPM packages left behind somewhere.  It's a good idea to track them down and delete them.
+5. If you previously used one of these alternative engines, most likely you have a bunch of deadwood NPM packages left behind on your disk somewhere.  It's a good idea to track them down and delete them.
+
+Some places to look:
+```
+C:\Program Files\nodejs
+C:\Program Files (x86)\nodist
+%APPDATA%\npm
+%APPDATA%\nvm
+```
