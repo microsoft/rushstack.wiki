@@ -1,5 +1,9 @@
 ![api-extractor](https://github.com/Microsoft/web-build-tools/blob/master/common/wiki-images/api-extractor-title.png)
 
+<!-- ---------------------------------------------------------------------------- -->
+<!-- Text below this line should stay in sync with api-extractor's README.md file -->
+<!-- ---------------------------------------------------------------------------- -->
+
 **API Extractor** helps you build better [TypeScript](https://www.typescriptlang.org/) library packages.  Suppose for example that your company has published an NPM package called "**awesome-widgets**" that exports many classes and interfaces.  As developers start to depend on your library, you may encounter issues such as...
 
 - **Determining versions:** The [SemVer](http://semver.org/) standard uses version numbers to communicate the impact of upgrading to your consumers.  But when it's time to publish a new release, how to determine whether it should be a "major", "minor", or "patch" version?  For an active project with many source files, it's often not obvious how the API contract has changed.
@@ -20,6 +24,10 @@
 - Capture the contracts in a concise report designed to facilitate review
 - Warn about common mistakes (e.g. missing exports, inconsistent visibility, etc)
 - Generate API documentation in portable format that's easy to integrate with your publishing pipeline
+
+<!-- ---------------------------------------------------------------------------- -->
+<!-- Text above this line should stay in sync with api-extractor's README.md file -->
+<!-- ---------------------------------------------------------------------------- -->
 
 # Getting Started
 
