@@ -53,3 +53,15 @@ C:\Program Files (x86)\nodist
 %APPDATA%\npm
 %APPDATA%\nvm
 ```
+
+### The "npm install" step is reporting network errors -- what to do?
+
+If you install packages from a custom NPM registry (e.g. a private server for your company or a caching proxy), then your project maintainer will instruct you to add special configuration settings in your .npmrc file.  If these settings are incorrect, "npm install" may report confusing errors that seem to indicate a network failure.  It's important to understand that the NPM tool looks for ".npmrc" files multiple locations (and ignores other locations).
+
+Without Rush, NPM looks for ".npmrc" in these two places, *and merges their contents*:
+- in the same folder as your package.json (useful for storing project-specific settings in Git)
+- in your user home directory (your authentication token goes here)
+
+When Rush invokes "npm install", it looks for ".npmrc" in these two places:
+- "./common/config/rush/.npmrc" (which gets copied to "./common/temp/.npmrc" during install)
+- in your user home directory
