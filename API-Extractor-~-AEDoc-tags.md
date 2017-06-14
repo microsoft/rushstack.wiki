@@ -30,7 +30,7 @@ abstract class BaseWidget {
 Key goals of the AEDoc syntax:
 
 * **Inspired by JSDoc** - but designed for TypeScript
-* * **Conservative** - we aim for ["one obvious way"](https://en.wikipedia.org/wiki/Zen_of_Python) versus [many equivalent notations](http://usejsdoc.org/tags-inline-link.html) for the same thing
+* **Conservative** - we aim for ["one obvious way"](https://en.wikipedia.org/wiki/Zen_of_Python) versus [many equivalent notations](http://usejsdoc.org/tags-inline-link.html) for the same thing
 * **Strict** - unsupported or misspelled tags are reported, not silently ignored
 * **Errors for easily fixable issues** - e.g. a misspelled tag 
 * **Warnings for nontrivial issues** - warnings are emitted in the API File so they can be tracked in Git, e.g. for missing documentation, unsupported type, etc
