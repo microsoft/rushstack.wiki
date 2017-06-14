@@ -80,7 +80,7 @@ export default ILogHandler;
 ```
 
 **log/DefaultLogHandler.ts**<br/>
-*(private in this example, so its impelementation is unimportant and left to your imagination.)*
+*(private in this example, so its implementation is unimportant and left to your imagination.)*
 
 ## The API File (*.api.ts)
 
@@ -136,7 +136,7 @@ From the perspective of a reviewer:
 - We care about changes to function signatures, but we don't want to be bothered about function bodies (i.e. every line of code)
 - We want to know about changes to exported files (e.g. `Log` and `ILogHandler`), but not private classes (e.g. `DefaultLogHandler`)
 - We care about *whether* people wrote documentation ("`// (undocumented)`" warning), but we don't need to know every time a sentence changes
-- We care about the visibility of an item (`@internal`, `@alpha`, `@beta`, or `@public`), while ignoring most other JSDoc tags
+- We care about the release status of an item (`@internal`, `@alpha`, `@beta`, or `@public`), while ignoring most other JSDoc tags
 - Generally we DO want to monitor `@internal` definitions because they affect first party consumers (but for certain classes this can be suppressed via the `@internalpreapproved` tag)
 
 Having this synopsis in one easy-to-review report is very powerful.  Turning on **API Extractor** for a project is often an enlightening moment.  ("What is THAT doing in there?!  These names are pretty confusing!  Why didn't anyone write documentation?!" and so forth.)  Although we may with these source files every day, it's easy to miss the big picture without a tool to visualize it.

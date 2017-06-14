@@ -52,19 +52,51 @@ Certain tags such as `{@inheritdoc}` contain references to other API items.
 - For internal references, use:  `exportName.memberName` <br/>Example: `{@inheritdoc BaseWidget.draw}`<br/> The "`.memberName`" is optional and included e.g. if the API item is a member of a class or interface.
 
 - For external references, use:  `@scopeName/packageName:exportName.memberName` <br/>Example: `{@inheritdoc @microsoft/widget-lib:BaseWidget.draw}` <br/> The "`@scopeName/`" and "`.memberName`" are optional.  The "`@scopeName/`" is used for [scoped NPM packages](https://docs.npmjs.com/misc/scope).
-  
+
+## AEDoc Release tags
+
+The four release tags are:  `@internal`, `@alpha`, `@beta`, `@public`.  They are applied to API items such as classes, member functions, enums, etc.  **API Extractor** classifies each exported API item individually, according to its intended level of support: 
+
+- **internal**: Indicates that an API item is meant only for usage by other NPM packages from the same maintainer.  Third parties should never use "internal" APIs.  (To emphasize this, their names are prefixed by underscores.)
+- **alpha**: Indicates that an API item is eventually intended to be public, but currently is in an early stage of development.  Third parties should not use "alpha" APIs.  
+- **beta**: Indicates that an API item has been released in an experimental state.  Third parties are encouraged to try it and provide feedback.  However, a "beta" API should NOT be used in production. 
+- **public**:  Indicates that an API item has been officially released.  It is part of the supported contract (e.g. SemVer) for a package.  
+
+> NOTE: TypeScript's `public`/`protected`/`private` keywords are unrelated to the AEDoc release tags.  For example, a member function will typically have the "`public`" TypeScript keyword regardless of whether it is classified as `@public` or `@internal` in the AEDoc comment.
+
+When an API is first introduced, it typically starts as **alpha**.  As the design matures, it graduates from **alpha** --> **beta** --> **public**.  The **internal** designation is mainly used for plumbing problems, and usually never graduates.  (There is also a `@deprecated` tag, but it is an option that can be combined with any of the above tags.)
+
+The release tag applies recursively to members of a container.  For example, if a class is marked as `@beta`, then all of its members automatically have this status; you do NOT need add the `@beta` tag to each member function.  However, you could add `@internal` to one of the functions, to classify it differently from the containing class.
+
+Lastly, note that certain logical rules apply:  An `@public` function's return value cannot be an `@beta` type.  An `@public` class cannot inherit from an `@beta` base class, and so forth...
+ 
 ## AEDoc Tags
 
+Here is a full listing of all currently supported AEDoc tags.
+
 ### @alpha
+
+A release tag indicating that an API item is eventually intended to be public, but not yet ready for usage by third parties.  See [AEDoc Release tags](#aedoc-release-tags).
+
 ### @beta
+
+A release tag indicating that an API item has been released in an experimental state, and should not be used in production.  See [AEDoc Release tags](#aedoc-release-tags).
+
 ### @betadocumentation
 ### @deprecated
 ### {@inheritdoc}
 ### @internal
+
+A release tag indicating that an API item is not meant for usage by third parties.  See [AEDoc Release tags](#aedoc-release-tags).
+
+### @internalremarks
 ### {@link}
 ### @param
 ### @preapproved
 ### @public
+
+A release tag indicating that an API item has been officially released.  See [AEDoc Release tags](#aedoc-release-tags).
+
 ### @readonly
 ### @returns
 ### @remarks
