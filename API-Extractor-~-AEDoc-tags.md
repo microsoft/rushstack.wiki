@@ -8,9 +8,9 @@ Key goals of our "AEDoc" syntax:
 * **Inspired by JSDoc** - but designed for TypeScript
 * **NPM aware** - Supports documenting many NPM packages, allows cross-references between packages
 * **Simplified syntax** - we aim for ["one obvious way"](https://en.wikipedia.org/wiki/Zen_of_Python) versus [many equivalent notations](http://usejsdoc.org/tags-inline-link.html) for the same thing
-* **Precise parsing** - Unsupported, misspelled, or malformed tags are not silently ignored.  (We shouldn't be sloppy about content that's going on your public web site!)
-* **Errors vs warnings** - Easily fixable issues (e.g. a misspelled tag) break your build, whereas deeper issues (e.g. missing documentation, unsupported types) are emitted as trackable warnings in your API file
-* **Back-end agnostic** - AEDoc does not ambiguously pass through HTML or Markdown codes inside comments; its syntax is suitable for publishing in multiple formats (e.g. HTML, Markdown, PDF, or a proprietary system)
+* **Precise parsing** - Unsupported, misspelled, or malformed tags are not silently ignored.  We shouldn't be sloppy about inputs that will end up on your public web site!
+* **Errors vs warnings** - Easily fixable issues (e.g. a misspelled tag) break the build, but deeper issues (e.g. missing documentation, unsupported types) are emitted as trackable warnings in your API file
+* **Back-end agnostic** - AEDoc does not ambiguously "pass through" HTML or Markdown codes inside comments; its syntax is strictly defined and suitable for publishing to multiple formats (e.g. HTML, Markdown, PDF, or a proprietary system)
 
 
 ## AEDoc comment structure
