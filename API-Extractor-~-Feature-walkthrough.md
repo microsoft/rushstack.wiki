@@ -136,10 +136,10 @@ From the perspective of a reviewer:
 - We care about changes to function signatures, but we don't want to be bothered about function bodies (i.e. every line of code)
 - We want to know about changes to exported files (e.g. `Log` and `ILogHandler`), but not private classes (e.g. `DefaultLogHandler`)
 - We care about *whether* people wrote documentation ("`// (undocumented)`" warning), but we don't need to know every time a sentence changes
-- We care about the release status of an item (`@internal`, `@alpha`, `@beta`, or `@public`), while ignoring most other JSDoc tags
+- We care about the release status of an item (`@internal`, `@alpha`, `@beta`, or `@public`), while ignoring most other AEDoc tags
 - Generally we DO want to monitor `@internal` definitions because they affect first party consumers (but for certain classes this can be suppressed via the `@internalpreapproved` tag)
 
-Having this synopsis in one easy-to-review report is very powerful.  Turning on **API Extractor** for a project is often an enlightening moment.  ("What is THAT doing in there?!  These names are pretty confusing!  Why didn't anyone write documentation?!" and so forth.)  Although we may with these source files every day, it's easy to miss the big picture without a tool to visualize it.
+Having this synopsis in one easy-to-review report is very powerful.  Turning on **API Extractor** for a project is often an enlightening moment.  ("What is THAT doing in there?!  These names are pretty confusing!  Why didn't anyone write documentation?!" and so forth.)  Although we may work with these source files every day, it's easy to miss the big picture without a tool to visualize it.
 
 # API JSON File (*.api.json)
 
@@ -212,4 +212,4 @@ For each project, **API Extractor** also outputs a JSON file that is used to gen
 
 Complete documentation of this file format is provided in the JSON Schema [api-json-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/web-library-build/api-extractor/src/schemas/api-json-schema.json), which every API JSON file conforms to.
 
-The API JSON file does not need to be tracked by Git.  However, it should be included with your other outputs when publishing an NPM package, because **api-extractor** will use it to resolve `@inheritdoc` and `@link` references for projects that consume your library.
+The API JSON file does not need to be tracked by Git.  However, it should be included with your other outputs when publishing an NPM package, because **api-extractor** will use it to resolve `{@inheritdoc}` and `{@link}` references for projects that consume your library.

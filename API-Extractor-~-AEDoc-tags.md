@@ -1,16 +1,16 @@
 
-### What's wrong with JSDoc?
+### Why not JSDoc?
 
-The [JSDoc](http://usejsdoc.org/) standard is designed around the needs of JavaScript, not TypeScript.  The vast majority of JSDoc tags (e.g. `@abstract`, `@constructor`, `@class`, `@constant`, `@enum`, etc) convey information that is redundant for a statically typed language.  To support open standards, **API Extractor** initially attempted to support a proper subset of JSDoc.  When confusion arose regarding which tags people were expected to use, we started reporting warnings for the unnecessary tags.  We also had to invent new tags to handle problems outside the scope of JSDoc, such as API graduation, NPM package references, and advanced documentation issues.  Today, although **API Extractor's** "AEDoc" syntax attempts to follow JSDoc as much as possible, there were enough differences to give it a different name.
+The [JSDoc](http://usejsdoc.org/) standard is a great starting point for TypeScript documentation, however it's designed around the needs of JavaScript, not TypeScript.  The vast majority of JSDoc tags (e.g. `@abstract`, `@constructor`, `@class`, `@constant`, `@enum`, etc) turn out to be redundant for a statically typed language.  To be as standard as possible, **API Extractor** initially attempted to implement a proper subset of JSDoc.  There was some confusion about which tags people were supposed to use, so we started reporting warnings for the inappropriate tags.  We also invented some new tags to handle problems outside the scope of JSDoc, such as API graduation, NPM package references, and certain documentation generator requirements.  Today, although **API Extractor's** "AEDoc" syntax still attempts to follow JSDoc as much as possible, there are enough differences that it made sense to give it a different name.
 
-Key goals of our "AEDoc" syntax:
+Key goals of the "AEDoc" syntax:
 
-* **Inspired by JSDoc** - but designed for TypeScript
-* **NPM aware** - Supports documenting many NPM packages, allows cross-references between packages
+* **Based on JSDoc** - but designed for TypeScript
+* **NPM aware** - understands NPM package boundaries, allows cross-references between packages
 * **Simplified syntax** - we aim for ["one obvious way"](https://en.wikipedia.org/wiki/Zen_of_Python) versus [many equivalent notations](http://usejsdoc.org/tags-inline-link.html) for the same thing
-* **Precise parsing** - Unsupported, misspelled, or malformed tags are not silently ignored.  We shouldn't be sloppy about inputs that will end up on your public web site!
-* **Errors vs warnings** - Easily fixable issues (e.g. a misspelled tag) break the build, but deeper issues (e.g. missing documentation, unsupported types) are emitted as trackable warnings in your API file
-* **Back-end agnostic** - AEDoc does not ambiguously "pass through" HTML or Markdown codes inside comments; its syntax is strictly defined and suitable for publishing to multiple formats (e.g. HTML, Markdown, PDF, or a proprietary system)
+* **Precise parsing** - Unsupported, misspelled, or malformed tags are not silently ignored by our tooling.  This content is published on your web site, so we should handle it with care!
+* **Errors vs warnings** - Easily fixable issues (e.g. a misspelled tag) are reported as errors, but deeper issues (e.g. missing documentation, unsupported types) are emitted as trackable warnings in your API file
+* **Back-end agnostic** - AEDoc does not informally "pass through" HTML or Markdown codes; the API JSON files use a rich text element stream that is suitable for producing consistent results in multiple formats (e.g. HTML, Markdown, PDF, or a proprietary system)
 
 
 ## AEDoc comment structure
@@ -42,7 +42,7 @@ abstract class BaseWidget {
   }
 
   // NOTE: API Extractor considers your property getter and setter functions to be
-  // a single API item.  Do not write any documentation for the setter.   
+  // a single API item.  Don't write any documentation for the setter.   
   public set title(value: string) {
     ...
   } 
@@ -56,7 +56,7 @@ The preamble of your comment is referred to as the "summary block".  It should c
 
 #### Inline tags
 
-Certain "[inline tags](http://usejsdoc.org/about-block-inline-tags.html)" accept parameters and must always be enclosed in curly braces ("`{`" and "`}`").  See [`{@link}`](#link) and [`{@inheritdoc}`](#inheritdoc) for examples.  Non-inline tags are called "**block tags**" and should never have curly braces.
+A few "[inline tags](http://usejsdoc.org/about-block-inline-tags.html)" accept parameters and must always be enclosed in curly braces ("`{`" and "`}`").  See [`{@link}`](#link) and [`{@inheritdoc}`](#inheritdoc) for examples.  Non-inline tags are called "**block tags**" and never have curly braces.
 
 #### API item references
 
@@ -78,9 +78,9 @@ The four release tags are:  `@internal`, `@alpha`, `@beta`, `@public`.  They are
 
 > NOTE: TypeScript's `public`/`protected`/`private` keywords are unrelated to the AEDoc release tags.  For example, a member function will typically have the "`public`" TypeScript keyword regardless of whether it is classified as `@public` or `@internal` in the AEDoc comment.
 
-When an API is first introduced, it typically starts as **alpha**.  As the design matures, it graduates from **alpha** --> **beta** --> **public**.  The **internal** designation is typically used to solve plumbing problems, and usually stays internal forever.  (There is also a `@deprecated` tag, but it is an option that can be combined with any of the above tags.)
+When an API is first introduced, it typically starts as **alpha**.  As the design matures, it graduates from **alpha** --> **beta** --> **public**.  The **internal** designation is mostly used to solve plumbing problems, and usually isn't on any road map to becoming public.  (There is also a `@deprecated` tag, but it is an option that can be combined with any of the above tags.)
 
-The release tag applies recursively to members of a container.  For example, if a class is marked as `@beta`, then all of its members automatically have this status; you do NOT need add the `@beta` tag to each member function.  However, you could add `@internal` to one of the functions, to classify it differently from the containing class.
+The release tag applies recursively to members of a container.  For example, if a class is marked as `@beta`, then all of its members automatically have this status; you DON'T need add the `@beta` tag to each member function.  However, you could add `@internal` to one of the functions, to classify it differently from the containing class.
 
 Lastly, note that certain logical rules apply.  For example, a `@public` function should not return a `@beta` type.  A `@beta` class should not inherit from an `@internal` base class.  etc.
 
@@ -117,7 +117,7 @@ class Widget {
 
 ### @deprecated
 
-Indicates that an API item is no longer supported and may be removed in a future release.  The `@deprecated` tag must be followed by a sentence describing the recommended alternative (this is optional in JSDoc, but not AEDoc).  The `@deprecated` tag may be combined with any release tag (`@internal`, `@alpha`, `@beta`, or `@public`).  It recursively applies to members of the container, e.g. if a class is deprecated, then so are all of its members.
+Indicates that an API item is no longer supported and may be removed in a future release.  The `@deprecated` tag is followed by a sentence describing the recommended alternative (this is optional in JSDoc, but required in AEDoc).  The `@deprecated` tag can be combined with any release tag (`@internal`, `@alpha`, `@beta`, or `@public`).  It recursively applies to members of the container, e.g. if a class is deprecated, then so are all of its members.
 
 Example:
 ```javascript
@@ -136,7 +136,7 @@ class BaseWidget {
 Syntax:
 * `{@inheritdoc API_ITEM_REFERENCE}`
 
-Reuses the documentation from another API item, specified using the [API item reference](#api-item-references) notation.  For example, suppose that a class `BaseWidget` implements the interface `IWidget`.  Since it has all the same members as `IWidget`, we should not have to copy+paste the documentation.  The `{@inheritdoc}` tag solves this problem.  It also allows you to reuse documentation from any arbitrary API item, even in a different package.  Unlike JSDoc, AEDoc copies only the [summary block](#summary-block), `@remarks`, and any relevant `@param` or `@returns` descriptions.  **API Extractor** does NOT copy other metadata such as `@readonly`,  API release tags, etc.  A warning is reported if the source is marked as `@deprecated` (since you probably want to copy that documentation before the deprecated gets removed).    
+Reuses the documentation from another API item, specified using the [API item reference](#api-item-references) notation.  For example, suppose that a class `BaseWidget` implements the interface `IWidget`.  Since it has all the same members as `IWidget`, we should not have to copy+paste the documentation.  The `{@inheritdoc}` tag solves this problem.  It also allows you to reuse documentation from any arbitrary API item, even in a different package.  Unlike JSDoc, AEDoc copies only the [summary block](#summary-block), `@remarks`, and any relevant `@param` or `@returns` descriptions.  **API Extractor** does NOT copy other metadata such as `@readonly`,  API release tags, etc.  A warning is reported if the source is marked as `@deprecated` (since you probably want to copy that documentation before the deprecated definition goes away).
 
 Example:
 ```javascript
@@ -227,7 +227,7 @@ Syntax:
 
 Provides documentation for a function parameter.
 
-> NOTE: Unlike JSDoc, the hyphen after the parameter name is NOT optional, and type information must NOT be specified in curly braces.  **API Extractor** relies on the TypeScript compiler to determine type information.
+> NOTE: JSDoc also includes type information in curly braces, but AEDoc gets this information from the compiler.  Also note that the hyphen delimiter is not optional.
 
 Example:
 ```javascript
@@ -247,7 +247,7 @@ class BaseWidget implements IWidget {
 
 ### @preapproved
 
-When an API is marked as `@internal`, this does not prevent its signature from being emitted in the API files (**\*.api.ts**).  This is because an approval policy is often interested in internal APIs.  (Is it a breaking change?  Why do we keep adding more junk to that "`InternalUtilities`" class? etc.)  However, if it is not useful to review a particular API item, it can be marked as `@preapproved`.  This prevents it from being emitted in the API file, and thus exempts it from any approval policies.
+When an API is marked as `@internal`, this does not prevent its signature from being emitted in the API files (**\*.api.ts**).  This is because an review policy is often interested in internal APIs.  (Is it a breaking change?  Why do we keep adding more junk to that "`InternalUtilities`" class? etc.)  However, if it is not useful to review a particular API item, it can be marked as `@preapproved`.  This prevents it from being emitted in the API file, and thus exempts it from any review policies.
 
 Example:
 ```javascript
@@ -267,9 +267,9 @@ A release tag indicating that an API item has been officially released.  See [Re
 
 ### @readonly
 
-> Unlike JSDoc, AEDoc generally does NOT require you to document read-only definitions.
+> AEDoc generally does NOT require you to indicate read-only definitions.
 
-The TypeScript language already determines whether a definition is read-only or not.  The AEDoc `@readonly` tag used in special situations where a property is not technically read-only, but we want it to appear read-only in the documentation. 
+The TypeScript language already tells us whether a definition is read-only or not.  The AEDoc `@readonly` tag is only used in special situations where a property is not technically read-only, but we want it to appear as read-only in the documentation. 
 
 Example:
 ```javascript
@@ -319,9 +319,9 @@ interface IWidget {
 
 ### @remarks
 
-When showing a list of API items (e.g. class members), an API reference web site typically includes brief summaries.  When you navigate to the detail page for an API item, it shows in-depth content.
+When listing a table of API items (e.g. members of a class), an API reference web site typically shows only brief summaries.  Then, when you navigate to the detail page for an API item, you see in-depth content.
 
-The `@remarks` tag separates your [summary block](#summary-block) from additional remarks.  On a detail page, these remarks will be displayed after the summary block.
+The `@remarks` tag delinates where your [summary block](#summary-block) ends and these additional remarks begin.  On a detail page, the remarks will be displayed after the summary block.
 
 AEDoc example:
 ```javascript
@@ -339,15 +339,15 @@ class BaseWidget {
 }
 ```
 
-NOTE: JSDoc takes a different approach, using an optional [`@summary` tag](http://usejsdoc.org/tags-summary.html) to provide \*alternative\* content.  We found that approach leads to duplication, and has unclear behavior when the summary is omitted.  Note how in this example, the author ended up duplicating the string "Draws the widget on the screen":
+NOTE: JSDoc has a different approach.  It uses an optional [`@summary` tag](http://usejsdoc.org/tags-summary.html) to provide \*alternative\* content.  We found that this leads to duplication, and the behavior is less clear when a summary is omitted.  Note how in this example, the author ended up duplicating the text "Draws the widget on the screen":
 
-JSDoc example:  *NOT SUPPORTED BY API EXTRACTOR!*
+JSDoc example:  *(NOT SUPPORTED BY API EXTRACTOR)*
 ```javascript
 class BaseWidget {
   /**
    * Draws the widget on the screen.
    * This method should be called whenever the widget content has been updated.
-   * @summary Draws the widget on the screen. <-- NOT SUPPORTED BY API EXTRACTOR!
+   * @summary Draws the widget on the screen. <-- (NOT SUPPORTED BY API EXTRACTOR)
    */
   public draw(): void {
     ...
