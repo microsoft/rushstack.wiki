@@ -15,7 +15,7 @@ Key goals of our "AEDoc" syntax:
 
 ## AEDoc comment structure
 
-Here's some sample TypeScript code that illustrates some AEDoc tags:
+Here's some sample TypeScript code that illustrates how AEDoc markup looks:
 
 ```javascript
 /**
