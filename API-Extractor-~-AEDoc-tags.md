@@ -1,21 +1,21 @@
 
-### Why not use JSDoc?
+### What's wrong with JSDoc?
 
-The [JSDoc](http://usejsdoc.org/) standard is designed around the needs of JavaScript, which is a different programming language from TypeScript.  The vast majority of JSDoc tags (e.g. `@abstract`, `@constructor`, `@class`, `@constant`, `@enum`, etc) convey information that is redundant when you have a type system.  To be as standard as possible, **API Extractor** originally adopted a relevant subset of JSDoc tags.  People were unsure which tags they were supposed to write, so we issued warnings for tags that weren't part of the supported subset.  We also had to invent new tags to handle problems outside the scope of JSDoc, such as API graduation and advanced documentation generation.  In the end, although **API Extractor's** "AEDoc" syntax attempts to follow JSDoc as much as possible, there were enough differences that it needed its own name.
+The [JSDoc](http://usejsdoc.org/) standard is designed around the needs of JavaScript, not TypeScript.  The vast majority of JSDoc tags (e.g. `@abstract`, `@constructor`, `@class`, `@constant`, `@enum`, etc) convey information that is redundant for a statically typed language.  To support open standards, **API Extractor** initially attempted to support a proper subset of JSDoc.  When confusion arose regarding which tags people were expected to use, we started reporting warnings for the unnecessary tags.  We also had to invent new tags to handle problems outside the scope of JSDoc, such as API graduation, NPM package references, and advanced documentation issues.  Today, although **API Extractor's** "AEDoc" syntax attempts to follow JSDoc as much as possible, there were enough differences to give it a different name.
 
 Key goals of our "AEDoc" syntax:
 
 * **Inspired by JSDoc** - but designed for TypeScript
-* **Conservative** - we aim for ["one obvious way"](https://en.wikipedia.org/wiki/Zen_of_Python) versus [many equivalent notations](http://usejsdoc.org/tags-inline-link.html) for the same thing
-* **Strict** - unsupported or misspelled tags are reported, not silently ignored
-* **Errors for easily fixable issues** - e.g. a misspelled tag 
-* **Warnings for nontrivial issues** - warnings are emitted in the API File so they can be tracked in Git, e.g. for missing documentation, unsupported type, etc
-* **Back-end agnostic** - AEDoc does not ambiguously pass through HTML or Markdown codes inside comments; its syntax is suitable for publishing in multiple formats (e.g. HTML, Markdown, PDF, or a proprietary system)   
-* **NPM aware** - API Extractor supports documenting a collection of NPM packages, with cross-references between packages
+* **NPM aware** - Supports documenting many NPM packages, allows cross-references between packages
+* **Simplified syntax** - we aim for ["one obvious way"](https://en.wikipedia.org/wiki/Zen_of_Python) versus [many equivalent notations](http://usejsdoc.org/tags-inline-link.html) for the same thing
+* **Precise parsing** - Unsupported, misspelled, or malformed tags are not silently ignored.  (We shouldn't be sloppy about content that's going on your public web site!)
+* **Errors vs warnings** - Easily fixable issues (e.g. a misspelled tag) break your build, whereas deeper issues (e.g. missing documentation, unsupported types) are emitted as trackable warnings in your API file
+* **Back-end agnostic** - AEDoc does not ambiguously pass through HTML or Markdown codes inside comments; its syntax is suitable for publishing in multiple formats (e.g. HTML, Markdown, PDF, or a proprietary system)
+
 
 ## AEDoc comment structure
 
-Here's some sample AEDoc comments:
+Here's some sample TypeScript code that illustrates some AEDoc tags:
 
 ```javascript
 /**
@@ -50,23 +50,24 @@ abstract class BaseWidget {
 
 ```
 
-### Summary block
+#### Summary block
 
-The preamble of a comment is referred to as the "summary block".  It should contain a short synopsis of your API item.  (JSDoc's `@summary` tag is not supported, [see here](#remarks) for details.)  **API Extractor** reports an error if your summary is too long; additional content should be moved to the optional `@remarks` section.  If the summary is missing or extremely short, the API item is flagged as "**undocumented**".
+The preamble of your comment is referred to as the "summary block".  It should contain a short synopsis of your API item.  **API Extractor** reports an error if your summary is too long; additional content should be moved to the optional [`@remarks` section](#remarks).  If the summary is missing or extremely short, the API item will be marked as "**undocumented**" in your API file (**\*.api.ts**).
 
-### Inline tags
+#### Inline tags
 
-Certain "[inline tags](http://usejsdoc.org/about-block-inline-tags.html)" accept parameters and must always be enclosed in curly braces ("`{`" and "`}`").  All other tags are called "**block tags**" and should never have curly braces.
+Certain "[inline tags](http://usejsdoc.org/about-block-inline-tags.html)" accept parameters and must always be enclosed in curly braces ("`{`" and "`}`").  See [`{@link}`](#link) and [`{@inheritdoc}`](#inheritdoc) for examples.  Non-inline tags are called "**block tags**" and should never have curly braces.
 
-### API item references
+#### API item references
 
-Certain tags such as `{@inheritdoc}` contain references to other API items.  
+Certain tags such as `{@inheritdoc}` contain references to other API items.  There are two versions of the notation:
 
-- For internal references, use:  `exportName.memberName` <br/>Example: `{@inheritdoc BaseWidget.draw}`<br/> The "`.memberName`" is optional and included e.g. if the API item is a member of a class or interface.
+- For **internal references**, use:  `exportName.memberName` <br/>Example: `{@inheritdoc BaseWidget.draw}`<br/> The "`.memberName`" is optional and included e.g. if the API item is a member of a class or interface.
 
-- For external references, use:  `@scopeName/packageName:exportName.memberName` <br/>Example: `{@inheritdoc @microsoft/widget-lib:BaseWidget.draw}` <br/> The "`@scopeName/`" and "`.memberName`" are optional.  The "`@scopeName/`" is used for [scoped NPM packages](https://docs.npmjs.com/misc/scope).  The external package must be installed in your *node_modules* folder, and must include an `*.api.json` file generated by **API Extractor**.
+- For **external references**, use:  `@scopeName/packageName:exportName.memberName` <br/>Example: `{@inheritdoc @microsoft/widget-lib:BaseWidget.draw}` <br/> The "`@scopeName/`" and "`.memberName`" are optional.  The "`@scopeName/`" is used for [scoped NPM packages](https://docs.npmjs.com/misc/scope).  The external package must be installed in your *node_modules* folder, and must include an `*.api.json` file generated by **API Extractor**.
 
-## AEDoc Release tags
+
+## Release tags
 
 The four release tags are:  `@internal`, `@alpha`, `@beta`, `@public`.  They are applied to API items such as classes, member functions, enums, etc.  **API Extractor** classifies each exported API item individually, according to its intended level of support: 
 
@@ -77,23 +78,24 @@ The four release tags are:  `@internal`, `@alpha`, `@beta`, `@public`.  They are
 
 > NOTE: TypeScript's `public`/`protected`/`private` keywords are unrelated to the AEDoc release tags.  For example, a member function will typically have the "`public`" TypeScript keyword regardless of whether it is classified as `@public` or `@internal` in the AEDoc comment.
 
-When an API is first introduced, it typically starts as **alpha**.  As the design matures, it graduates from **alpha** --> **beta** --> **public**.  The **internal** designation is mainly used for plumbing problems, and usually never graduates.  (There is also a `@deprecated` tag, but it is an option that can be combined with any of the above tags.)
+When an API is first introduced, it typically starts as **alpha**.  As the design matures, it graduates from **alpha** --> **beta** --> **public**.  The **internal** designation is typically used to solve plumbing problems, and usually stays internal forever.  (There is also a `@deprecated` tag, but it is an option that can be combined with any of the above tags.)
 
 The release tag applies recursively to members of a container.  For example, if a class is marked as `@beta`, then all of its members automatically have this status; you do NOT need add the `@beta` tag to each member function.  However, you could add `@internal` to one of the functions, to classify it differently from the containing class.
 
-Lastly, note that certain logical rules apply:  An `@public` function's return value cannot be an `@beta` type.  An `@public` class cannot inherit from an `@beta` base class, and so forth...
- 
-## AEDoc Tags
+Lastly, note that certain logical rules apply.  For example, a `@public` function should not return a `@beta` type.  A `@beta` class should not inherit from an `@internal` base class.  etc.
 
-Here is a full listing of all currently supported AEDoc tags.
+ 
+## AEDoc tags
+
+Here is a full listing of all currently supported AEDoc tags:
 
 ### @alpha
 
-A release tag indicating that an API item is eventually intended to be public, but not yet ready for usage by third parties.  See [AEDoc Release tags](#aedoc-release-tags).
+A release tag indicating that an API item is eventually intended to be public, but is not yet ready for usage by third parties.  See [Release tags](#release-tags).
 
 ### @beta
 
-A release tag indicating that an API item has been released in an experimental state, and should not be used in production.  See [AEDoc Release tags](#aedoc-release-tags).
+A release tag indicating that an API item has been released in an experimental state, and should not be used in production.  See [Release tags](#release-tags).
 
 ### @betadocumentation
 
@@ -168,7 +170,7 @@ class BaseWidget {
 
 ### @internal
 
-A release tag indicating that an API item is not meant for usage by third parties.  See [AEDoc Release tags](#aedoc-release-tags).
+A release tag indicating that an API item is not meant for usage by third parties.  See [Release tags](#release-tags).
 
 ### @internalremarks
 
@@ -258,7 +260,7 @@ enum _LogTokens {
 
 ### @public
 
-A release tag indicating that an API item has been officially released.  See [AEDoc Release tags](#aedoc-release-tags).
+A release tag indicating that an API item has been officially released.  See [Release tags](#release-tags).
 
 ### @readonly
 
