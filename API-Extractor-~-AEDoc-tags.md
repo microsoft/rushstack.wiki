@@ -1,7 +1,7 @@
 
 ### Why not JSDoc?
 
-The [JSDoc](http://usejsdoc.org/) standard is a great starting point for TypeScript documentation, however it's designed around the needs of JavaScript, not TypeScript.  The vast majority of JSDoc tags (e.g. `@abstract`, `@constructor`, `@class`, `@constant`, `@enum`, etc) turn out to be redundant for a statically typed language.  To be as standard as possible, **API Extractor** initially attempted to implement a proper subset of JSDoc.  There was some confusion about which tags people were supposed to use, so we started reporting warnings for the inappropriate tags.  We also invented some new tags to handle problems outside the scope of JSDoc, such as API graduation, NPM package references, and certain documentation generator requirements.  Today, although **API Extractor's** "AEDoc" syntax still attempts to follow JSDoc as much as possible, there are enough differences that it made sense to give it a different name.
+[JSDoc](http://usejsdoc.org/) is a great starting point for documenting your code, however it's designed around the needs of JavaScript, not TypeScript.  The vast majority of JSDoc tags (e.g. `@abstract`, `@constructor`, `@class`, `@constant`, `@enum`, etc) turn out to be redundant for a statically typed language.  To support community conventions, **API Extractor** initially attempted to implement a proper subset of JSDoc.  There was some confusion about which tags people were supposed to use, so we started reporting warnings for the inappropriate tags.  We also invented some new tags to handle problems outside the scope of JSDoc, such as API graduation, NPM package references, and certain documentation generator requirements.  Today, although **API Extractor's** "AEDoc" syntax still attempts to follow JSDoc as much as possible, there are enough differences that it made sense to give it a different name.
 
 Key goals of the "AEDoc" syntax:
 
@@ -71,7 +71,7 @@ Certain tags such as `{@inheritdoc}` contain references to other API items.  The
 
 The four release tags are:  `@internal`, `@alpha`, `@beta`, `@public`.  They are applied to API items such as classes, member functions, enums, etc.  **API Extractor** classifies each exported API item individually, according to its intended level of support: 
 
-- **internal**: Indicates that an API item is meant only for usage by other NPM packages from the same maintainer.  Third parties should never use "internal" APIs.  (To emphasize this, their names are prefixed by underscores.)
+- **internal**: Indicates that an API item is meant only for usage by other NPM packages from the same maintainer.  Third parties should never use "internal" APIs.  To emphasize this, underscore prefixes should be used for items with an (explicit) `@internal` tag.
 - **alpha**: Indicates that an API item is eventually intended to be public, but currently is in an early stage of development.  Third parties should not use "alpha" APIs.  
 - **beta**: Indicates that an API item has been released in an experimental state.  Third parties are encouraged to try it and provide feedback.  However, a "beta" API should NOT be used in production. 
 - **public**:  Indicates that an API item has been officially released.  It is part of the supported contract (e.g. SemVer) for a package.  
@@ -80,9 +80,11 @@ The four release tags are:  `@internal`, `@alpha`, `@beta`, `@public`.  They are
 
 When an API is first introduced, it typically starts as **alpha**.  As the design matures, it graduates from **alpha** --> **beta** --> **public**.  The **internal** designation is mostly used to solve plumbing problems, and usually isn't on any road map to becoming public.  (There is also a `@deprecated` tag, but it is an option that can be combined with any of the above tags.)
 
-The release tag applies recursively to members of a container.  For example, if a class is marked as `@beta`, then all of its members automatically have this status; you DON'T need add the `@beta` tag to each member function.  However, you could add `@internal` to one of the functions, to classify it differently from the containing class.
+The release tag applies recursively to members of a container (e.g. class or interface).  For example, if a class is marked as `@beta`, then all of its members automatically have this status; you DON'T need add the `@beta` tag to each member function.  However, you could add `@internal` to a member function to give it a different release status.
 
-Lastly, note that certain logical rules apply.  For example, a `@public` function should not return a `@beta` type.  A `@beta` class should not inherit from an `@internal` base class.  etc.
+> NOTE:  If a container (e.g. a class or interface) has an `@internal` tag, then an underscore prefix should be added to its name, but its members do NOT need underscores.  Whereas e.g. if `@internal` is applied to a member function of a `@beta` class, then the internal function SHOULD have an underscore prefix.
+
+Lastly, note that certain logical rules apply.  For example, a `@public` function should not return a `@beta` type.  A `@beta` class should not inherit from an `@internal` base class.  etc.  **API Extractor** does not currently validate these rules, but it will soon.
 
  
 ## AEDoc tags
