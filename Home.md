@@ -9,7 +9,7 @@ You will now see a warning:
 - If a definition was NOT marked as `@internal` but DOES have an underscore prefix
 - If you use the `@summary` tag, which is not necessary for AEDoc
 
-Lastly, constructors no longer require documentation.  Instead of flagging them as "(undocumented)", a generic summary will be generated:  "Creates a new instance of the ____ class"
+Lastly, constructors no longer require documentation.  Instead of flagging them as `(undocumented)`, a generic summary will be generated:  *"Creates a new instance of the ____ class"*
 
 
 # May 15, 2017 - Rush 3 released!
