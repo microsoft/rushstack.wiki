@@ -1,3 +1,17 @@
+# June 20, 2017 - API Extractor now detects some common mistakes
+
+The 2.2.0 release of **API Extractor** introduces some new warnings that may require some minor migration work when you upgrade.  In the past certain conventions were [[documented|API Extractor ~ AEDoc tags]] but easy to overlook in a review.  With this update, the tool catches some important mistakes and reports them as warnings.
+
+You will now see a warning:
+
+- If you forget to add a release tag for a package export
+- If a definition is marked as `@internal` but is missing the underscore prefix
+- If a definition was NOT marked as `@internal` but DOES have an underscore prefix
+- If you use the `@summary` tag, which is not necessary for AEDoc
+
+Lastly, constructors no longer require documentation.  Instead of flagging them as "(undocumented)", a generic summary will be generated:  "Creates a new instance of the ____ class"
+
+
 # May 15, 2017 - Rush 3 released!
 
 _**This is a breaking change.  In order to upgrade, you must migrate your repo.**_  In the past, Rush upgrades have always been backwards compatible, but this time we made some structural changes that would be expensive to support.  (We're planning a future feature that will allow Rush to emulate old versions of itself, but it's not ready yet.)
