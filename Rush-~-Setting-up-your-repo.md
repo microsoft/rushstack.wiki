@@ -14,7 +14,7 @@ $ gulp
 ```
 
 ## Step 1: Create rush.json
-The first step is to create a config file "**~/demo/rush.json**".  It should conform to [rush-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/src/rush-schema.json).  Your config file would look like this:
+The first step is to create a config file "**~/demo/rush.json**".  It should conform to [rush.schema.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/src/rush.schema.json).  Your config file would look like this:
 
 ```JavaScript
 {
