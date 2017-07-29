@@ -1,6 +1,6 @@
 # July 25, 2017 - You can now use TypeScript 2.4!
 
-Hurray, **@microsoft/gulp-core-build-typescript** version 3.3.0 upgraded our compiler from TypeScript 2.4.2!  As usual, this impacted the tslint and API Extractor tasks as well.
+Hurray! **@microsoft/gulp-core-build-typescript** version 3.3.0 upgraded our compiler to TypeScript 2.4.2!  As usual, this impacted the TSLint and API Extractor tasks as well.
 
 The official compiler release notes are here:
 - [What's new in TypeScript 2.3 and 2.4](https://github.com/Microsoft/TypeScript/wiki/What%27s-new-in-TypeScript)
@@ -14,8 +14,8 @@ compiler changes:
 - Overall the compiler is much more accurate at comparing types, which found some real bugs in our code.
 - We saw at least one race condition behave differently due to the new compiler output.
 
-tslint changes:
-- The **no-use-before-declare** rule is now more accurate, so you may need to rearrange some package exports.  For certain cyclic references, a cast is required.
+TSLint changes:
+- The **no-use-before-declare** rule is now more accurate, so you may need to rearrange some members and types.  For certain cyclic references, a tslint exception is required.
 - The **no-unused-expression** rule is more thorough, which causes warnings for unit tests that use the cute syntax like "`expect(a[0], a[1]).to.be.equal('Title');`".  Don't do that; use `assert()` instead.
 - The **member-ordering** rule is now more strict.
 - The **no-shadowed-variable** rule now catches a bunch of stuff that it missed before.  In particular, lots of local variables now conflict with imported package names, and need to be renamed to something different.
