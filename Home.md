@@ -1,3 +1,31 @@
+# July 25, 2017 - You can now use TypeScript 2.4!
+
+Hurray, **@microsoft/gulp-core-build-typescript** version 3.3.0 upgraded our compiler from TypeScript 2.4.2!  As usual, this impacted the tslint and API Extractor tasks as well.
+
+The official compiler release notes are here:
+- [What's new in TypeScript 2.3 and 2.4](https://github.com/Microsoft/TypeScript/wiki/What%27s-new-in-TypeScript)
+- [Breaking changes in TypeScript 2.3 and 2.4](https://github.com/Microsoft/TypeScript/wiki/Breaking-Changes#typescript-24)
+
+And here's a punch list of issues that we encountered while migrating our own projects, and how we're handling them.
+
+compiler changes:
+- The `Map` constructor from **@types/es6-collections** no longer works with literals.  For example, `new Map([['a', 1], ['b', 2]]);` requires a clunky typecast.  We're going to solve this by migrating to the compiler's **lib.es2015.collection.d.ts** for our collection typings.
+- The compiler is much more paranoid about "[weak types](https://blogs.msdn.microsoft.com/typescript/2017/06/27/announcing-typescript-2-4/)", i.e. interfaces whose properties are all optional, and therefore compatible with anything.  We hit this in a number of places.
+- Overall the compiler is much more accurate at comparing types, which found some real bugs in our code.
+- We saw at least one race condition behave differently due to the new compiler output.
+
+tslint changes:
+- The **no-use-before-declare** rule is now more accurate, so you may need to rearrange some package exports.  For certain cyclic references, a cast is required.
+- The **no-unused-expression** rule is more thorough, which causes warnings for unit tests that use the cute syntax like "`expect(a[0], a[1]).to.be.equal('Title');`".  Don't do that; use `assert()` instead.
+- The **member-ordering** rule is now more strict.
+- The **no-shadowed-variable** rule now catches a bunch of stuff that it missed before.  In particular, lots of local variables now conflict with imported package names, and need to be renamed to something different.
+
+Some additional issues when upgrading **@types/react** from 0.14.46 to 15.0.38:
+- `void` is no longer allowed in component props or state types. That had to change in many places.
+- **office-ui-fabric-react** has not yet been upgraded to TS 2.4, so it also hasn't gotten the new React typings. This means that there are some props inheritance issues that required typecasts
+
+Overall TypeScript 2.4 is a pretty nice improvement that brings a lot of interesting new features.  Have fun!
+
 # June 20, 2017 - API Extractor now detects some common mistakes
 
 The 2.2.0 release of **API Extractor** introduces some new warnings that may require some minor migration work when you upgrade.  In the past certain conventions were [[documented|API Extractor ~ AEDoc tags]] but easy to overlook in a review.  With this update, the tool catches some important mistakes and reports them as warnings.
