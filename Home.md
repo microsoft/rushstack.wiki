@@ -1,21 +1,25 @@
 # July 25, 2017 - You can now use TypeScript 2.4!
 
-Hurray! **@microsoft/gulp-core-build-typescript** version 3.3.0 upgraded our compiler to TypeScript 2.4.2!  As usual, this impacted the TSLint and API Extractor tasks as well.
+Hurray, **@microsoft/gulp-core-build-typescript** version 3.3.0 finally upgraded our compiler to TypeScript 2.4.2!  Big thanks to [@iclanton](https://github.com/iclanton) for getting this implemented and migrating everything!
 
-The official compiler release notes are here:
+We were stuck on 2.2.2 for quite awhile, and many people asked about this.  We tend to procrastinate compiler migrations internally because our repo is pretty big.  (It always takes about a week of work to get our projects upgraded.)  We recognize that people with smaller code bases like to use the latest compiler.  We're working on a **gulp-core-build** backlog item that will make it easier to switch between supported compiler versions.  This will allow migrations to happen piecemeal, and allow early adopters to stay more current.
+
+(BTW it is already technically possible to swap out the compiler using [`TypeScriptConfiguration.setTypescriptCompiler()`](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build-typescript/src/TypeScriptConfiguration.ts) in your Gulpfile.  However, we cannot provide support for people who do that.  There's too much potential for migration noise, buggy releases, and compiler API incompatibilities for the tslint and API Extractor tasks.)
+
+The official TypeScript release notes are here:
 - [What's new in TypeScript 2.3 and 2.4](https://github.com/Microsoft/TypeScript/wiki/What%27s-new-in-TypeScript)
 - [Breaking changes in TypeScript 2.3 and 2.4](https://github.com/Microsoft/TypeScript/wiki/Breaking-Changes#typescript-24)
 
-And here's a punch list of issues that we encountered while migrating our own projects, and how we're handling them.
+Here's a summary of the main issues that we encountered while migrating our own projects this time:
 
-compiler changes:
+Compiler changes:
 - The `Map` constructor from **@types/es6-collections** no longer works with literals.  For example, `new Map([['a', 1], ['b', 2]]);` requires a clunky typecast.  We're going to solve this by migrating to the compiler's **lib.es2015.collection.d.ts** for our collection typings.
 - The compiler is much more paranoid about "[weak types](https://blogs.msdn.microsoft.com/typescript/2017/06/27/announcing-typescript-2-4/)", i.e. interfaces whose properties are all optional, and therefore compatible with anything.  We hit this in a number of places.
 - Overall the compiler is much more accurate at comparing types, which found some real bugs in our code.
 - We saw at least one race condition behave differently due to the new compiler output.
 
-TSLint changes:
-- The **no-use-before-declare** rule is now more accurate, so you may need to rearrange some members and types.  For certain cyclic references, a tslint exception is required.
+tslint changes:
+- The **no-use-before-declare** rule is now more accurate, so you may need to rearrange some package exports.  For certain cyclic references, a cast is required.
 - The **no-unused-expression** rule is more thorough, which causes warnings for unit tests that use the cute syntax like "`expect(a[0], a[1]).to.be.equal('Title');`".  Don't do that; use `assert()` instead.
 - The **member-ordering** rule is now more strict.
 - The **no-shadowed-variable** rule now catches a bunch of stuff that it missed before.  In particular, lots of local variables now conflict with imported package names, and need to be renamed to something different.
