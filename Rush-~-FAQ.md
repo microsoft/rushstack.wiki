@@ -18,7 +18,7 @@ Nope!  Rush works within the existing systems and standards.  It just does thing
 
 ### Have you heard of Yarn or pnpm?
 
-Yes, we're very interested in these tools!  They both promise to make "npm install" go a lot faster.  **Yarn** is a faster implementation of NPM's wacky node_modules layout, whereas **[pnpm](https://pnpm.js.org/)** replaces it with a different layout that greatly simplifies the install algorithm.  Since Rush runs `npm install` behind the scenes, and both of these tools are drop-in replacements for`npm install`, it would be pretty straightforward for Rush to support them.  Unfortunately both tools seem to be not quite production ready -- last we checked, neither is able to successfully install our production repositories.  :-(  As soon as that changes, we'll certainly jump on board.
+Yes, we're very interested in these tools!  They both promise to make "npm install" go a lot faster.  **Yarn** is a faster implementation of NPM's wacky node_modules layout, whereas **[pnpm](https://github.com/pnpm/pnpm)** replaces it with a different layout that greatly simplifies the install algorithm.  Since Rush runs `npm install` behind the scenes, and both of these tools are drop-in replacements for`npm install`, it would be pretty straightforward for Rush to support them.  Unfortunately both tools seem to be not quite production ready -- last we checked, neither is able to successfully install our production repositories.  :-(  As soon as that changes, we'll certainly jump on board.
 
 ### After installing Rush, why am I stilling see the old version?
 
