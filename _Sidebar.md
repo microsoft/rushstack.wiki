@@ -21,3 +21,5 @@ Rush: Advanced Topics<br/>
 ◾ [[Managing change logs|Rush ~ Managing change logs]]<br/>
 ◾ [[Pinned versions|Rush ~ Pinned versions]]<br/>
 ◾ [[Config file reference|Rush ~ Config file reference]]
+
+[API Reference (new!)](https://microsoft.github.io/web-build-tools/api/)
