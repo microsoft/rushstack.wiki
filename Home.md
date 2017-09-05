@@ -5,7 +5,7 @@ Rush 3.0.15 changes some behavior in the temp modules folder to be compatible wi
 ERROR: Failed to parse package.json for : Invalid version: "file:projects/.tgz"
 ```
 
-This is due to your shrinkwrap file needing to be updated. **To fix the issue, simply run `rush generate` and checkin the changes to the shrinkwrap file.** Alternately, you could change all the "file:projects/{PROJECT_NAME}" references in the shrinkwrap to "file:/{PROJECT_NAME}.tgz".
+This is due to your shrinkwrap file needing a small update for Rush 3.0.15. **To fix the issue, run `rush generate` and checkin the changes to the shrinkwrap file.** (Alternately, you could change all the "file:projects/{PROJECT_NAME}" references in the shrinkwrap to "file:/{PROJECT_NAME}.tgz".)
 
 
 # July 25, 2017 - You can now use TypeScript 2.4!
