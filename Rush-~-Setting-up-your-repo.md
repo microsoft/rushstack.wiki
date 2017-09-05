@@ -30,7 +30,8 @@ The first step is to create a config file "**~/demo/rush.json**".  It should con
     },
     {
       "packageName": "lib1",
-      "projectFolder": "lib1"
+      "projectFolder": "lib1",
+      "shouldPublish": true
     },
     {
       "packageName": "lib2",
@@ -49,6 +50,7 @@ Notes about options:
 | nodeSupportedVersionRange  | This field tells developers which versions of the NodeJS engine to use for your repo, to minimize the time you waste with engine bugs.  We suggest to disallow NodeJS releases that are not [LTS](https://github.com/nodejs/LTS), since they frequently seem to have problems. |
 | packageName                | This must match the "name" field in the **package.json** file for the project. |
 | projectFolder              | The folder for the project, relative to the repo root.  Typically this is the same as packageName, but if you use scopes (e.g. "@microsoft/rush") you probably will not include the scope. |
+| shouldPublish              | If true, then this package will be published when running "rush publish", and changes will be detected for it when running "rush change". |
 
 ## Step 2: Run the first "rush generate"
 
