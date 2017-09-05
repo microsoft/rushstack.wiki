@@ -1,3 +1,13 @@
+# September 5, 2017 - Changes requiring action in Rush 3.0.15
+
+Rush 3.0.15 changes some behavior in the temp modules folder to be compatible with [NPM 5](https://github.com/npm/npm/pull/15900) and [PNPM](https://github.com/pnpm/pnpm/issues/772). You will likely see the following error during installation:
+```
+ERROR: Failed to parse package.json for : Invalid version: "file:projects/.tgz"
+```
+
+This is due to your shrinkwrap file needing to be updated. **To fix the issue, simply run `rush generate` and checkin the changes to the shrinkwrap file.** Alternately, you could change all the "file:projects/{PROJECT_NAME}" references in the shrinkwrap to "file:/{PROJECT_NAME}.tgz".
+
+
 # July 25, 2017 - You can now use TypeScript 2.4!
 
 Hurray, **@microsoft/gulp-core-build-typescript** version 3.3.0 finally upgraded our compiler to TypeScript 2.4.2!  Big thanks to [@iclanton](https://github.com/iclanton) for getting this implemented and migrating everything!
