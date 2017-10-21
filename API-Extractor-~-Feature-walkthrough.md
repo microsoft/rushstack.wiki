@@ -82,9 +82,9 @@ export default ILogHandler;
 **log/DefaultLogHandler.ts**<br/>
 *(private in this example, so its implementation is unimportant and left to your imagination.)*
 
-## The API File (*.api.ts)
+## The API Review File (*.api.ts)
 
-When we compile the above source files, **API Extractor** produces an "API file" called **sp-core-library.api.ts**.  This file should be added to Git.  If a developer makes a change to the `Log` class on their local PC, they will see something like this when they rebuild locally using `gulp build`:
+When we compile the above source files, **API Extractor** produces an "API review file" called **sp-core-library.api.ts**.  This file should be added to Git.  If a developer makes a change to the `Log` class on their local PC, they will see something like this when they rebuild locally using `gulp build`:
 
 ```
 [17:01:21] Starting subtask 'api-extractor'...
@@ -93,7 +93,7 @@ project.  Updating '..\..\common\reviews\api\sp-core-library.api.ts'
 [17:01:28] Finished subtask 'api-extractor' after 0.54 s
 ```
 
-They should commit this change and include it in their PR.  If they forget to do this, the PR validation will fail because it is built using `gulp --production`, which does not automatically copy the file:
+They should commit this change and include it in their PR.  If they forget to do this, the PR validation will fail because it is built using `gulp --ship`, which does not automatically copy the file:
 
 ```
 [17:03:37] Starting subtask 'api-extractor'...
@@ -141,13 +141,11 @@ From the perspective of a reviewer:
 
 Having this synopsis in one easy-to-review report is very powerful.  Turning on **API Extractor** for a project is often an enlightening moment.  ("What is THAT doing in there?!  These names are pretty confusing!  Why didn't anyone write documentation?!" and so forth.)  Although we may work with these source files every day, it's easy to miss the big picture without a tool to visualize it.
 
-# API JSON File (*.api.json)
+# The API JSON File (*.api.json)
 
-For each project, **API Extractor** also outputs a JSON file that is used to generate online documentation.  Our online documentation [looks like this](https://dev.office.com/sharepoint/reference/spfx/sp-core-library/log).  It is produced by a pipeline:
+For each project, **API Extractor** also outputs a JSON file that can be used to generate online documentation using the [[api-documenter tool|API-Extractor-~-Rendering-API-docs]].  For example, our **sp-core-library** gets rendered [like this](https://docs.microsoft.com/en-us/javascript/api/sp-core-library).
 
-**api-extractor** --> *sp-core-library.api.json* --> **ts-spec-gen** --> *sp-core-library.md* --> **custom markdown template** --> *HTML output*
-
-(The [ts-spec-gen](https://github.com/Microsoft/ts-spec-gen) tool is also open source.)  However, this is just one possibility.  The JSON files have a simple format can be easily adapted to work with any documentation templating system.  Here is an example excerpt for the `Log` class:
+However, this is just one possibility.  The API JSON files have a simple format can be easily adapted to work with any documentation templating system.  Here is an example excerpt for the `Log` class:
 
 ```json
 {
