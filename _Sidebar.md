@@ -4,8 +4,8 @@
 [[API Extractor]]<br/>
 ◾ [[Feature walkthrough|API Extractor ~ Feature walkthrough]]<br/>
 ◾ [[AEDoc tags|API Extractor ~ AEDoc tags]] ★<br/>
-◾ [[Enabling for your project|API Extractor ~ Enabling for your project]]
-
+◾ [[Enabling for your project|API Extractor ~ Enabling for your project]]<br/>
+◾ [[Rendering API docs|API-Extractor-~-Rendering-API-docs]]
 
 [[Gulp Core Build]]
 
