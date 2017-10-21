@@ -11,12 +11,12 @@ Suppose you simply want to publish API documentation on your GitHub web site, as
     npm install -g @microsoft/api-documenter
     ```
 
-2. Execute API Extractor on your packages to produce a collection of API JSON files (as described [[[here|API Extractor ~ Enabling for your project]])
+2. Execute API Extractor on your packages to produce a collection of API JSON files (as described [[here|API Extractor ~ Enabling for your project]])
 
 3. Copy your *.api.json files into an input folder, for example:
 
-  - `C:\MyDocs\input\`      <-- *.api.json inputs go here
-  - `C:\MyDocs\markdown\`   <-- *.md output files will go here
+   - `C:\MyDocs\input\`      <-- *.api.json inputs go here
+   - `C:\MyDocs\markdown\`   <-- *.md output files will go here
 
 4. Invoke the api-documenter tool like this:
   
