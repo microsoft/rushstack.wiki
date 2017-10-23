@@ -1,8 +1,125 @@
-# If you use gulp-core-build...
+There are three easy ways to set up your project to use API Extractor.
+
+# 1. Using the command-line
+
+The simplest method is to run the command-line tool.  Install it like this:
+
+```
+npm install -g @microsoft/api-extractor
+```
+
+Next, create a config file `api-extractor.json` for your project. Here's a simple example `api-extractor.json` file:
+
+```json
+{
+  "$schema": "https://dev.office.com/json-schemas/api-extractor/api-extractor.schema.json",
+  "compiler" : {
+    "configType": "tsconfig",
+    "rootFolder": "."
+  },
+  "project": {
+    "entryPointSourceFile": "src/index.ts"
+  }
+}
+```
+
+More information about this file format:
+
+- [api-extractor.schema.json](https://github.com/Microsoft/web-build-tools/blob/master/libraries/api-extractor/src/extractor/api-extractor.schema.json) - the JSON schema
+
+- [IExtractorConfig.ts](https://github.com/Microsoft/web-build-tools/blob/master/libraries/api-extractor/src/extractor/IExtractorConfig.ts) - TypeScript interfaces for the JSON schema
+
+- [api-extractor-defaults.json](https://github.com/Microsoft/web-build-tools/blob/master/libraries/api-extractor/src/extractor/api-extractor-defaults.json) - the default values
+
+Finally, invoke the api-extractor tool in your project folder, like this:
+
+```
+C:\> cd my-project
+C:\my-project> api-extractor run
+```
+
+If the config file is not in your project root folder, you can specify it's location using the `--config` option.  For a non-production build, you should also include the `--local` option. For example:  
+
+```
+C:\> cd my-project
+C:\my-project> api-extractor run --config .\config\api-extractor.json --local
+```
+
+For more information about command-line options, try `api-extractor run -h`.
+
+
+# 2. Using a NodeJS build script
+
+If your TypeScript project is compiled using a system of build scripts, you can also invoke **API Extractor** using the [library API](https://microsoft.github.io/web-build-tools/api/api-extractor.html).  It accepts the same configuration structure as the `api-extractor.json`.  Here's a basic example:
+
+```typescript
+import { Extractor, IExtractorConfig, IExtractorOptions } from '@microsoft/api-extractor';
+
+const config: IExtractorConfig = {
+  compiler: {
+    configType: 'tsconfig',
+    rootFolder: process.cwd()
+  },
+  project: {
+    entryPointSourceFile: 'src/index.ts'
+  }
+};
+
+const options: IExtractorOptions = {
+  localBuild: process.argv.indexOf('--ship') < 0
+}
+
+const extractor: Extractor = new Extractor(config, options);
+extractor.analyzeProject();
+```
+
+Unlike the command-line, the library API also enables you to provide an already initialized TypeScript compiler state at runtime, via the [IExtractorOptions interface]().  This allows you to reuse the exact same configuration that your build scripts provided to the **typescript** engine.  It is also faster, because it avoids invoking the compiler analysis a second time on the same input files.
+
+Here's how to provide the `ts.Program` compiler state:
+
+```typescript
+import * as ts from 'typescript';
+import { JsonFile } from '@microsoft/node-core-library';
+import { Extractor, IExtractorConfig, IExtractorOptions } from '@microsoft/api-extractor';
+
+const tsconfig: {} = JsonFile.load('tsconfig.json');
+
+const parsedCommandLine: ts.ParsedCommandLine = ts.parseJsonConfigFileContent(
+  tsconfig, ts.sys, process.cwd());
+
+const program: ts.Program = ts.createProgram(parsedCommandLine.fileNames,
+  parsedCommandLine.options);
+
+const config: IExtractorConfig = {
+  compiler: {
+    configType: 'runtime',
+    rootFolder: process.cwd()
+  },
+  project: {
+    entryPointSourceFile: 'src/index.ts'
+  }
+};
+
+const options: IExtractorOptions = {
+  localBuild: process.argv.indexOf('--ship') < 0,
+  compilerProgram: program,
+  customLogger: {
+    logVerbose: (message: string) => { /* don't log verbose messages */ }
+  }
+}
+
+const extractor: Extractor = new Extractor(config, options);
+extractor.analyzeProject();
+```
+
+For a real world example, take a look at [ApiExtractorTask.ts](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build-typescript/src/ApiExtractorTask.ts) from **gulp-core-build**.
+
+
+# 3. If you use gulp-core-build...
 
 **API Extractor** is already integrated into Microsoft's **gulp-core-build** toolchain.  To enable it, you simply add config file to your project, like this:
 
-**conf/api-extractor.json**<br/>
+**config/api-extractor.json**<br/>
 ```json
 {
   "enabled": true,
@@ -21,55 +138,4 @@ The configuration settings in detail:
 | apiJsonFolder              | Where to write the \*.api.json output file, used to generate documentation. |
 | entry                      | The TypeScript entry point.  This should match the "main" and "entry" fields in your **package.json** file (except that "entry" identifies the source file, not the target files).  |
 
-That's it!  To see a working example, take a look at [config/api-extractor.json](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build/config/api-extractor.json) for **gulp-core-build**.
-
-# If you use a custom tool chain...
-
-If you use some other approach for compiling your project, it's not difficult to adapt **api-extractor** by invoking its API.  Wherever your toolchain invokes the TypeScript compiler, you need to add some logic similar to what we do in [ApiExtractorTask.ts](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build-typescript/src/ApiExtractorTask.ts).
-
-In its simplest form, the API Extractor is executed like this:
-
-```TypeScript
-import { Extractor,
-  IExtractorOptions,
-  IExtractorAnalyzeOptions,
-  ApiFileGenerator,
-  ApiJsonGenerator } from '@microsoft/api-extractor';
-
-// Set up your TypeScript compiler options
-const compilerOptions: ts.CompilerOptions = {
-  target: ts.ScriptTarget.ES5,
-  module: ts.ModuleKind.CommonJS,
-  moduleResolution: ts.ModuleResolutionKind.NodeJs,
-  experimentalDecorators: true,
-  jsx: ts.JsxEmit.React,
-  // Wherever your package.json file is:
-  rootDir: '../../some-project',
-  typeRoots: ['./'] // We need to ignore @types in these tests
-};
-
-// Create the extractor object
-const extractor: Extractor = new Extractor({
-  compilerOptions: compilerOptions
-});
-
-// Invoke the compiler engine to perform semantic analysis, and then
-// build up the API Extractor data set:
-extractor.analyze({
-  // The entry point for your project
-  entryPointFile: '../../some-project/src/index.ts',
-  // Any other implicitly included files, e.g. typings/tsd.d.ts is sometimes needed here
-  otherFiles: []
-});
-
-// Write the API file output
-const apiFileGenerator: ApiFileGenerator = new ApiFileGenerator();
-apiFileGenerator.writeApiFile('../../some-project/lib/some-project.api.ts', extractor);
-
-// Write the API JSON file output
-const apiJsonGenerator: ApiJsonGenerator = new ApiJsonGenerator();
-apiJsonGenerator.writeJsonFile('../../some-project/dist/some-project.json', extractor);
-
-```
-
-For runnable examples, take a look at the [unit tests for the generators](https://github.com/Microsoft/web-build-tools/tree/master/libraries/api-extractor/src/generators/test).
+That's it!  To see an example config file, take a look at [config/api-extractor.json](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build/config/api-extractor.json) for **gulp-core-build** itself.
