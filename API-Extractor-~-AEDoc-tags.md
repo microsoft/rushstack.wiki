@@ -358,35 +358,3 @@ class BaseWidget {
   ...
 }
 ```
-
-
-### @see
-
-Defines a list of related resources to be displayed at the bottom of an API reference page. 
-
-Example:
-```javascript
-class BaseWidget {
-
-  /**
-   * Draws the widget on the screen.
-   * @see
-   * {@link http://www.mathsisfun.com/calculus/derivatives-introduction.html | Intro to derivatives}
-   * {@link @microsoft/widget-lib:Widget}
-   */
-  public draw(): void {
-    ...
-  }
-  ...
-}
-
-```
-
-On the API reference web site, the links might be displayed like this:
-
-> **BaseWidget.draw()**
-> Draws the widget on the screen.
-> 
-> **See also:**
-> [Intro to derivatives](#)
-> [Widget class](#) 
