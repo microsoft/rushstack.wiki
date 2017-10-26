@@ -208,6 +208,6 @@ However, this is just one possibility.  The API JSON files have a simple format 
 }
 ```
 
-Complete documentation of this file format is provided in the JSON Schema [api-json-schema.json](https://raw.githubusercontent.com/Microsoft/web-build-tools/master/libraries/api-extractor/src/schemas/api-json-schema.json), which every API JSON file conforms to.
+Complete documentation of this file format is provided in the JSON Schema [api-json-schema.json](https://raw.githubusercontent.com/Microsoft/web-build-tools/master/apps/api-extractor/src/schemas/api-json-schema.json), which every API JSON file conforms to.
 
 The API JSON file does not need to be tracked by Git.  However, it should be included with your other outputs when publishing an NPM package, because **api-extractor** will use it to resolve `{@inheritdoc}` and `{@link}` references for projects that consume your library.

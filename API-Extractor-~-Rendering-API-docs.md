@@ -48,6 +48,6 @@ For more advanced scenarios, you can customize the **api-documenter** tool itsel
 
 If your company uses a proprietary pipeline like this, you can use the **api-documenter** as a code sample.  The code is in this folder:
 
-   [web-build-tools/libraries/api-documenter](https://github.com/Microsoft/web-build-tools/tree/master/libraries/api-documenter)
+   [web-build-tools/apps/api-documenter](https://github.com/Microsoft/web-build-tools/tree/master/apps/api-documenter)
 
 We have found that the requirements for advanced scenarios can vary wildly (e.g. HTML output, or YAML files, or special navigation menu layouts, etc).  Rather than trying to invent an elaborate system of templates and config files to anticipate every potential need, we have instead designed the **api-documenter** source code to be as simple and readable as possible.  It is published under an MIT license.  Feel free to fork it and hack it up however you like.  If your changes are general improvements, please open a pull request and contribute them back to the mainline project.
