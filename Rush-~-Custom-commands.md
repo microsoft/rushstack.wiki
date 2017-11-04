@@ -71,6 +71,8 @@ Your custom definitions will appear in Rush's command-line help for `rush import
 ```
 Rush Multi-Package Build Tool 4.0.0 - http://aka.ms/rush
 
+Found configuration in /Users/ianc/Code/web-build-tools/rush.json
+
 usage: rush import-strings [-h] [-p COUNT] [-t PROJECT1] [-f PROJECT2] [-v]
                            [--locale {en-us,fr-fr,es-es,zh-cn}] [-s]
                            
@@ -81,14 +83,14 @@ into each project.
 Optional arguments:
   -h, --help            Show this help message and exit.
   -p COUNT, --parallelism COUNT
-                        Change limit the number of simultaneous builds. This 
-                        value defaults to the number of CPU cores
+                        Limit the number of simultaneous executions. This 
+                        value defaults to the number of CPU cores.
   -t PROJECT1, --to PROJECT1
-                        Build the specified project and all of its 
+                        Run command in the specified project and all of its 
                         dependencies
   -f PROJECT2, --from PROJECT2
-                        Build all projects that directly or indirectly depend 
-                        on the specified project
+                        Run command in all projects that directly or 
+                        indirectly depend on the specified project
   -v, --verbose         Display the logs during the build, rather than just 
                         displaying the build status summary
   --locale {en-us,fr-fr,es-es,zh-cn}
@@ -97,7 +99,6 @@ Optional arguments:
                         builds.
   -s, --ship            Perform a production build, including minification 
                         and localization steps
-
 ```
 
 But how to implement them?  The commands correspond to script names in your **package.json** file.  Suppose it looks like this:
