@@ -15,10 +15,10 @@ We’re excited to announce Rush version 4!  The new features are detailed below
 Prior to Rush 4, when you ran "**rush rebuild**", it would do the following for each project:
 
 #### Old Rush 3 Behavior
-1. Execute the `clean` script from **package.json**
-2. Execute the `test` script from **package.json** (or if `test` is not found, use the `build` script instead); the `--color` option was always appended to the script
+1. Execute the `"clean"` script from **package.json**
+2. Execute the `"test"` script from **package.json** (or if `"test"` is not found, use the `"build"` script instead); the `--color` option was always appended to the script
 
-   If the Rush command line included the options --vso, --npm, --ship, or --minimal, they were also appended to the “test” (or “build”) script.
+   If the Rush command line included the options `--vso`, `--npm`, `--ship`, or `--minimal`, they were also appended to the `"test"` (or `"build"`) script.
 
 #### New Rush 4 Behavior
 
@@ -26,7 +26,7 @@ Prior to Rush 4, when you ran "**rush rebuild**", it would do the following for 
 
    The options `--vso`, `--npm`, `--ship`, and `--minimal` are no longer built-in to Rush.  However, we have a new feature that allows repo maintainers to define their own options.  This is much more flexible!  ([See here](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-Custom-commands) for detailed documentation.)
 
-To minimize the migration pain, we’ve provided a [legacy-command-line.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/etc/examples/legacy-command-line.json) sample that shows how to restore these options.  However, if you had `clean` or `test` scripts in your **package.json** files, you will still need to merge their implementation into your `build` script (e.g. defining a `--no-clean` or `--no-test option`).
+To minimize the migration pain, we’ve provided a [legacy-command-line.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/etc/examples/legacy-command-line.json) sample that shows how to restore these options.  However, if you had `"clean"` or `"test"` scripts in your **package.json** files, you will still need to merge their implementation into your `"build"` script (e.g. by defining a `--no-clean` or `--no-test option`).
 
 Also, since Rush invokes your scripts in parallel and needs to collate their output, the **colors** and **chalk** libraries by default won’t show colors, which is annoying.  We recommend for your build scripts to show colors by default, and then use a `--no-color` option for cases such as Travis logs.  Since **colors** and **chalk** look at the `argv` variable, you can add something like this to the top of your Gulpfile:
 
