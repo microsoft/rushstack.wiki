@@ -1,12 +1,8 @@
-Starting with Rush 4, if your tool chain has special modes or features, you can expose these as custom options or commands for the Rush tool.
+Starting with Rush 4, if your toolchain has special modes or features, you can expose these as custom options or commands for the Rush tool.
 
 ## Defining custom commands and options
 
-These are defined in the config file here:
-
-  **common/config/rush/command-line.json**
-
-Your config file should conform to the [command-line.schema.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/src/schemas/command-line.schema.json).  Consider this sample:
+These are defined in the config file here **common/config/rush/command-line.json** file.  Your config file should conform to the [command-line.schema.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/src/schemas/command-line.schema.json) schema.  Consider this sample:
 
 ```json
 {
@@ -62,7 +58,7 @@ Your config file should conform to the [command-line.schema.json](https://github
 }
 ```
 
-You can define your own "commands" that are similar to Rush's built-in command verbs (e.g. `rush build`, `rush check`, etc).  By default, your commands are not parallelized -- they run one at a time.  You can set `"parallelized": true` to change this.  Custom commands normally run for every project in your **rush.json** file, however the `--to` and `--from` command-line parameters can be used select subsets similar to how `rush rebuild` works.
+You can define your own "commands" that are similar to Rush's built-in command verbs (e.g. `rush build`, `rush check`, etc).  By default, your commands are not parallelized -- they run one at a time.  You can set `"parallelized": true` to change this.  Custom commands normally run for every project in your **rush.json** file, however the `--to` and `--from` command-line parameters can be used to select subsets of projects similar to how `rush rebuild` works.
 
 You can also define your own command-line "options".  An option can be associated with one or more commands via the `associatedCommands` list.  You can even add your options to Rush's own built-in commands.  Above we add the `--ship` option to `rush build` and `rush rebuild` in addition to `rush import-strings`.
 
@@ -120,16 +116,16 @@ But how to implement them?  The commands correspond to script names in your **pa
 }
 ```
 
-If we run `rush import-strings --locale fr-fr`, then Rush will try to invoke the "import-strings" script like this:
+If we run `rush import-strings --locale fr-fr`, then Rush will read the "import-strings" script body and execute it like this:
 
 ```
 ./node_modules/.bin/loc-importer --locale fr-fr
 ```
 
-Since this enum has a default value, if we run `rush import-strings`, then **loc-importer** is invoked like this:
+(Rush directly executes it using your shell; it does not rely on `npm run`.)  Since this enum has a default value, if we run `rush import-strings`, then **loc-importer** is executed like this:
 
 ```
 ./node_modules/.bin/loc-importer --locale en-us
 ```
 
-In other words, Rush's custom options are simply appended to the NPM script's command line.  This means you will run into trouble if you try to use script bodies such as `rimraf ./lib && rimraf ./temp` which won't support these options, or want them to be inserted in between commands.  This is by design:  If you want to provide command-line options for your developers, the NPM tool is inherently going to be a poor experience, because it has no way to check for mistakes or show command-line help.  In the future, we intend for Rush to act as a drop-in replacement for `npm run`, leveraging Rush's command-line validation and documentation model to provide a better experience.  In any case, you need to move your `rimraf` commands into a script that understands Rush's options.  For a large repo with many projects, this is a good practice in general.
+In other words, Rush's custom options are simply appended to the **package.json** script body.  This means you will run into trouble if you try to use script bodies such as `rimraf ./lib && rimraf ./temp` which don't support these options, or need them to be inserted inside the string.  This is by design:  If you want to provide command-line options for your developers, the NPM tool is inherently going to be a poor experience, because it has no way to check for mistakes or display command-line help.  In the future, we intend for Rush to act as a drop-in replacement for `npm run`, leveraging Rush's command-line validation and documentation model to provide a better experience.  In any case, you need to move your `rimraf` commands into a script that understands Rush's options.  For a large repo with many projects, this is a good practice in general.
