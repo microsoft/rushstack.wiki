@@ -13,6 +13,7 @@
 ◾ [[Why one big repo⁈|Rush ~ Why one big repo⁈]]<br/>
 ◾ [[Everyday commands|Rush ~ Everyday commands]] ★<br/>
 ◾ [[Other useful commands|Rush ~ Other useful commands]]<br/>
+◾ [[Custom commands|Rush ~ Custom commands]]<br/>
 ◾ [[FAQ|Rush ~ FAQ]]
 
 Rush: Advanced Topics<br/>
