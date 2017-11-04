@@ -6,48 +6,41 @@ These are defined in the config file here:
 
   **common/config/rush/command-line.json**
 
-Your config file should conform to the [command-line.schema.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/src/data/command-line-configuration.schema.json).  Consider this sample:
+Your config file should conform to the [command-line.schema.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/src/schemas/command-line.schema.json).  Consider this sample:
 
 ```json
 {
+  "$schema": "https://dev.office.com/json-schemas/rush/command-line.schema.json",
   "customCommands": [
     {
-      "name": "check-copyright",
-      "summary": "Ensure that all files have a copyright header",
-      "documentation": "Ensures that all TS files have a copyright header"
+      "name": "import-strings",
+      "summary": "Imports translated strings into each project.",
+      "documentation": "Requests translated strings from the translation service and imports them into each project.",
+      "parallelized": true
     }
   ],
 
   "customOptions": {
-    "--profile": {
+    "--locale": {
       "optionType": "enum",
-      "description": "Changes the build profile, affecting the build output",
-      "associatedCommands": [ "build", "rebuild" ],
+      "description": "Selects a single instead of the default locale (en-us) for non-ship builds or all locales for ship builds.",
+      "associatedCommands": [ "build", "rebuild", "import-strings" ],
       "enumValues": [
         {
-          "name": "vso",
-          "description": "For running on CI servers"
+          "name": "en-us",
+          "description": "US English"
         },
         {
-          "name": "npm",
-          "description": "For publishing to an NPM registry"
-        }
-      ]
-    },
-
-    "--color": {
-      "optionType": "enum",
-      "description": "Enable or disable colors in the build log, defaults to 'true'",
-      "associatedCommands": [ "build", "rebuild" ],
-      "defaultValue": "true",
-      "enumValues": [
-        {
-          "name": "true",
-          "description": "Displays colors in the build log"
+          "name": "fr-fr",
+          "description": "French (France)"
         },
         {
-          "name": "false",
-          "description": "Disables all colors in build log, useful for CI builds"
+          "name": "es-es",
+          "description": "Spanish (Spain)"
+        },
+        {
+          "name": "zh-cn",
+          "description": "Chinese (China)"
         }
       ]
     },
@@ -55,7 +48,7 @@ Your config file should conform to the [command-line.schema.json](https://github
     "--ship": {
       "optionType": "flag",
       "description": "Perform a production build, including minification and localization steps",
-      "associatedCommands": [ "build", "rebuild" ],
+      "associatedCommands": [ "build", "rebuild", "import-strings" ],
       "shortName": "-s"
     },
 
@@ -71,16 +64,44 @@ Your config file should conform to the [command-line.schema.json](https://github
 
 You can define your own "commands" that are similar to Rush's built-in command verbs (e.g. `rush build`, `rush check`, etc).  By default, your commands are not parallelized -- they run one at a time.  You can set `"parallelized": true` to change this.  Custom commands normally run for every project in your **rush.json** file, however the `--to` and `--from` command-line parameters can be used select subsets similar to how `rush rebuild` works.
 
-You can also define your own command-line "options".  An option can be associated with one or more commands via the `associatedCommands` list.  You can even add your options to Rush's own built-in commands.  Above we add the `--ship` option to the `rush build`.
+You can also define your own command-line "options".  An option can be associated with one or more commands via the `associatedCommands` list.  You can even add your options to Rush's own built-in commands.  Above we add the `--ship` option to `rush build` and `rush rebuild` in addition to `rush import-strings`.
 
-Currently we support two kinds of `optionType`:  A "flag" is a simple switch such as `--ship`.  An "enum" requires an additional value which must come from a list of supported values, for example `--profile npm`.  In the future, more options types may be introduced.
+Currently two kinds of `optionType` are supported:  A "flag" is a simple switch such as `--ship`.  An "enum" requires an additional value which must come from a list of supported values, for example `--locale fr-fr`.  In the future, more options types may be introduced.
 
 ## Using custom commands and options
 
-Your custom definitions will appear in Rush's command-line help:
+Your custom definitions will appear in Rush's command-line help for `rush import-strings -h`:
 
 ```
-///
+Rush Multi-Package Build Tool 4.0.0 - http://aka.ms/rush
+
+usage: rush import-strings [-h] [-p COUNT] [-t PROJECT1] [-f PROJECT2] [-v]
+                           [--locale {en-us,fr-fr,es-es,zh-cn}] [-s]
+                           
+
+Requests translated strings from the translation service and imports them 
+into each project.
+
+Optional arguments:
+  -h, --help            Show this help message and exit.
+  -p COUNT, --parallelism COUNT
+                        Change limit the number of simultaneous builds. This 
+                        value defaults to the number of CPU cores
+  -t PROJECT1, --to PROJECT1
+                        Build the specified project and all of its 
+                        dependencies
+  -f PROJECT2, --from PROJECT2
+                        Build all projects that directly or indirectly depend 
+                        on the specified project
+  -v, --verbose         Display the logs during the build, rather than just 
+                        displaying the build status summary
+  --locale {en-us,fr-fr,es-es,zh-cn}
+                        Selects a single instead of the default locale 
+                        (en-us) for non-ship builds or all locales for ship 
+                        builds.
+  -s, --ship            Perform a production build, including minification 
+                        and localization steps
+
 ```
 
 But how to implement them?  The commands correspond to script names in your **package.json** file.  Suppose it looks like this:
@@ -93,18 +114,22 @@ But how to implement them?  The commands correspond to script names in your **pa
   "main": "lib/index.js",
   "typings": "lib/index.d.ts",
   "scripts": {
-    "check-copyright": "./node_modules/.bin/check-copyright",
+    "import-strings": "./node_modules/.bin/loc-importer",
     "build": "./node_modules/.bin/gulp"
   }
 }
 ```
 
-If we run `rush check-copyright --profile npm`, then Rush will try to invoke the "check-copyright" script like this:
+If we run `rush import-strings --locale fr-fr`, then Rush will try to invoke the "import-strings" script like this:
 
 ```
-./node_modules/.bin/check-copyright --profile npm
+./node_modules/.bin/loc-importer --locale fr-fr
 ```
 
-In other words, custom options are simply appended to the NPM script command line.  This means you will run into trouble if you try to use script bodies such as "rimraf lib/*" which don't understand your custom options.  This is by design.  If you want custom options, NPM's feature is fundamentally going to provide a poor experience, because it offers no way to validate or document these command-line options for your developers.  In the future, we plan to make rush the standard way to invoke these scripts, so that you can leverage Rush's command-line validation and documentation model.    
+Since this enum has a default value, if we run `rush import-strings`, then **loc-importer** is invoked like this:
 
+```
+./node_modules/.bin/loc-importer --locale en-us
+```
 
+In other words, Rush's custom options are simply appended to the NPM script's command line.  This means you will run into trouble if you try to use script bodies such as `rimraf ./lib && rimraf ./temp` which won't support these options, or want them to be inserted in between commands.  This is by design:  If you want to provide command-line options for your developers, the NPM tool is inherently going to be a poor experience, because it has no way to check for mistakes or show command-line help.  In the future, we intend for Rush to act as a drop-in replacement for `npm run`, leveraging Rush's command-line validation and documentation model to provide a better experience.  In any case, you need to move your `rimraf` commands into a script that understands Rush's options.  For a large repo with many projects, this is a good practice in general.
