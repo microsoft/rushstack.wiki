@@ -4,7 +4,7 @@ Let's suppose we have 3 project folders, like this:
 - **~/demo/lib1**: a library which depends on **lib2**
 - **~/demo/lib2**: another library
 
-We'll assume that each of these libraries builds using [gulp](http://gulpjs.com/).  (In principle Rush can work with any build system, since it only looks at your package.json file, but non-Gulp scenarios currently need some work. Feel free to open a GitHub issue.)  For example, you might compile your application by invoking these commands:
+We'll assume that each of these libraries builds using [gulp](http://gulpjs.com/).  (In principle Rush can work with any build system, since it only looks at your package.json file, but we don't test that very thoroughly. Feel free to open a GitHub issue if you find any problems.)  Let's say that you build your application by invoking these commands:
 
 ```
 $ cd ~/demo/application
@@ -17,11 +17,11 @@ $ gulp
 The first step is to create a config file "**~/demo/rush.json**".  It should conform to [rush.schema.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/src/rush.schema.json).  Your config file would look like this:
 
 ```JavaScript
+// Comments are allowed in all Rush config files :-)
 {
-  // NOTE: Comments are allowed in all Rush config files :-)
-  "rushMinimumVersion": "2.5.0",
-  "npmVersion": "4.5.0",
-  "nodeSupportedVersionRange": ">=6.9.0 <7.0.0",
+  "rushVersion": "4.0.0",
+  "npmVersion": "5.5.1",
+  "nodeSupportedVersionRange": ">=8.9.0 <9.0.0",
 
   "projects": [
     {
@@ -45,9 +45,9 @@ Notes about options:
 
 | JSON Field                 | Notes                                                                 |
 | :------------------------- | :-------------------------------------------------------------------- |
-| rushMinimumVersion         | Specify your version of Rush here.  If developers have an old version, they will be asked to upgrade.  This ensures their Rush tool will support all the settings in your rush.json. |
-| npmVersion                 | Rush will install and use this specific version of NPM when building. This is needed to get deterministic results, since the NPM tool has unpredictable quirks depending on its version. |
-| nodeSupportedVersionRange  | This field tells developers which versions of the NodeJS engine to use for your repo, to minimize the time you waste with engine bugs.  We suggest to disallow NodeJS releases that are not [LTS](https://github.com/nodejs/LTS), since they frequently seem to have problems. |
+| rushVersion         | Set this to the current release of Rush.  As the repo maintainer, you will need to upgrade this periodically. (See below.) |
+| npmVersion                 | Set this to the current release of [NPM](https://www.npmjs.com/package/npm).  Rush will install and use this specific version of the NPM tool inside your repo. This ensures deterministic build behavior, since NPM has unpredictable quirks depending on its version. |
+| nodeSupportedVersionRange  | This field tells developers which versions of the NodeJS engine to use for your repo, to minimize the time you waste with engine bugs.  We suggest to disallow NodeJS releases that are not [LTS](https://nodejs.org/en/download/releases/), since they frequently seem to have problems. [(More details here.)](https://github.com/nodejs/Release) |
 | packageName                | This must match the "name" field in the **package.json** file for the project. |
 | projectFolder              | The folder for the project, relative to the repo root.  Typically this is the same as packageName, but if you use scopes (e.g. "@microsoft/rush") you probably will not include the scope. |
 | shouldPublish              | If true, then this package will be published when running "rush publish", and changes will be detected for it when running "rush change". |
@@ -79,32 +79,30 @@ Note: When using Rush, we recommend to avoid project-specific **.gitignore** fil
 
 ## Step 4: Verify that it builds
 
-Rush will use the `scripts` section of your `package.json` to determine which scripts to run during a build. You should create both `clean` and `test` script. If your project does not have any tests, Rush will fallback to the `build` script. For example:
+In order to build your projects, Rush will look for a `build` script in the `scripts` section of your `package.json` file. (Prior to Rush 4, it also looked for `clean` and `test` scripts, but that is no longer the case.)  For example:
 
 ```json
 {
   ...
   "scripts": {
-    "clean": "gulp clean",
-    "test": "gulp test"
+    "build": "gulp --clean"
   }
    ...
 }
 ```
 
-There are a few things to keep in mind when filling out these scripts:
+There are a few things to keep in mind when creating these scripts:
 
-* If you specify a single-word command like "gulp" or "make", Rush will look for the program in the `common\temp\node_modules\.bin` folder. If it can't find it, Rush will default to whatever is on the Path.
+* Rush will normally use your system PATH environment variable to find the script commands.  However, if you specify a single-word command like "gulp" or "make", Rush will first look for the program in the `common\temp\node_modules\.bin` folder. 
 
-* If you want a script to perform a no-op, simply enter a blank quote (e.g. "")
 
-* Rush always runs "clean" before "test"
+* If the process returns a non-zero exit status, Rush will assume there was a failure and will block downstream builds.
 
-* If the command returns a non-zero error code, Rush will assume there was a failure and will block downstream builds.
+* If the command writes anything to the `stderr` stream, Rush will interpret this to mean that at least one error or warning was reported.  This will break the build.  (This is by design -- if you allow people to merge PRs that "cry wolf", pretty soon you will find that so many warnings have accumulated that nobody even reads them any more.)  Some tooling libraries (e.g. Jest) write to `stderr` as part of their normal operation; you will need to [redirect their output](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build/src/tasks/JestReporter.ts).
 
-* If the command writes to standard error, Rush will assume something bad occurred, but (unless you are using `--production`) will continue building downstream projects. These will be reported at the end of the build.
+* If certain projects don't need to be processed by `rush build`, you still need a `build` entry.  Set the value to an empty string ("") and Rush will ignore it.
 
-Now, let's try building your project:
+Now let's try building your project:
 
 From anywhere under **~/demo**, run this command:
 ```
@@ -114,7 +112,7 @@ $ rush rebuild
 If it worked, great! Proceed to Step 5.
 
 If something failed, you may need to investigate.  Important points to keep in mind:
-- **DO NOT USE NPM COMMANDS**.  While you are Rush-linked, you must NOT use commands like "**npm link**" or "**npm install**" inside a project folder.  (If you need to do that, first do "**rush unlink**".)
+- **DO NOT USE NPM COMMANDS**.  While your **node_modules** folder is Rush-linked, you must NOT use commands like "**npm link**" or "**npm install**" inside a project folder.  (If you need to do that, first do "**rush unlink**".)
 - It is safe to run Gulp commands in any project folder (e.g. "**gulp clean**" or "**gulp build**").  You don't need to do "**rush rebuild**" every time.
 - If you edit any **package.json** files, you must run "**rush install**" afterwards.
 
@@ -154,8 +152,9 @@ $ rush install --no-link
 # Run "rush link" explicitly, so your CI system can measure it as a separate step
 $ rush link
 
-# Do a full clean production build, showing detailed logs in realtime
-$ rush rebuild --verbose --production
+# Do a full "ship" build, showing detailed logs in realtime
+# (We assume "--ship" was defined in common/config/rush/command-line.json)
+$ rush rebuild --ship --verbose
 ```
 
 Your script will also need to install the right version of the Rush tool somehow.  We maintain a script [InstallRushOnlyIfNeeded.js](https://github.com/Microsoft/web-build-tools/blob/master/common/scripts/InstallRushOnlyIfNeeded.js) that you might find useful.
