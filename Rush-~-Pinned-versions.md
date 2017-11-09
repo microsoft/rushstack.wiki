@@ -1,7 +1,8 @@
 # Background
 
-Rush performs a single install for all your projects by creating a repo-level **common/temp/package.json**, which references specially-modified versions of each project's **package.json** file. For example:
+Rush performs a single install for all your projects by creating a fake **rush-common** project in your common folder that references tarballs containing the dependencies for each project. For example, suppose your **rush.json** has two projects "**project1**" and "**project2**".  The generated file might look like this:
 
+**common/temp/package.json**
 ```json
 {
   "name": "rush-common",
@@ -15,7 +16,7 @@ Rush performs a single install for all your projects by creating a repo-level **
 }
 ```
 
-NPM considers each of these "**\@rush/temp** projects to be a direct dependency for the **rush-common** project. Typically, NPM will install all the direct dependencies first (at the root of the **node_modules** tree), and only then proceed to download the indirect dependencies. However, this means that the direct dependencies of your projects are treated like indirect dependencies. This can result in some unfortunate behavior. 
+NPM considers each of these "**\@rush-temp**" scoped projects to be a direct dependency for the **rush-common** project. In general NPM installs a project's direct dependencies first (at the root of the **node_modules** tree), and only then proceed to download the indirect dependencies.  But since your real project's direct dependencies are now indirect dependencies for the **rush-common** project, the `npm install` behavior could be different.
 
 Suppose **project-1/package.json** looks like this:
 
@@ -30,7 +31,7 @@ Suppose **project-1/package.json** looks like this:
 }
 ```
 
-And let's say **library-b** looks like this:
+And let's say **library-b** (from the internet) looks like this:
 
 ```json
 {
@@ -72,11 +73,11 @@ node_modules/
   library-b/ (1.1.3)
 ```
 
-... which are all valid solutions of the SemVer equation.  Similar problems arise with NPM's [peer dependencies](https://nodejs.org/en/blog/npm/peer-dependencies/).
+... which are both valid solutions to the SemVer equation.  Similar problems can arise when using Rush with NPM's [peer dependencies](https://nodejs.org/en/blog/npm/peer-dependencies/).
 
 # Pinned Versions
 
-To ensure Rush more faithfully replicates the NPM behavior, we introduce the concept of "pinned versions", which are dependencies added to the top-level **common/temp/package.json**.
+To control these effects Rush introduces a concept of "pinned versions", which are dependencies that get explicitly added to the top-level **common/temp/package.json**.
 
 You can "pin" a version by adding it to the config file **pinned-versions.json**.  For example:
 
@@ -87,7 +88,7 @@ You can "pin" a version by adding it to the config file **pinned-versions.json**
 }
 ```
 
-This will cause it to be added to the **common/temp/package.json** from our above example, like this:
+This will cause **css-loader** to be added to the **common/temp/package.json** from our above example, like this:
 
 ```json
 {
@@ -107,7 +108,7 @@ This will cause it to be added to the **common/temp/package.json** from our abov
 
 # Implicitly Pinned Versions
 
-In general, you don't need to pin versions explicitly.  In our original example, Rush would normally automatically solve the problem for you using "implicitly pinned versions".  Most likely your **common/temp/package.json** will already look like this:
+In general, *you don't need to pin versions explicitly*.  In our original example, Rush would probably automatically solve the problem for you using "implicitly pinned versions".  Most likely your **common/temp/package.json** will already look like this:
 
 ```json
 {
@@ -124,4 +125,4 @@ In general, you don't need to pin versions explicitly.  In our original example,
 }
 ```
 
-As long as two projects don't request incompatible versions of a library, Rush will implicitly pin their versions.  For example, if **project1** and **project2** were requesting different versions of **library-b**, then you might need to get involved.
+As long as two projects don't request incompatible versions of a library, Rush will implicitly pin their versions.  But if **project1** and **project2** were requesting different versions of **library-b**, then you might need to get involved, and maybe use **pinned-versions.json** to resolve your issue.
