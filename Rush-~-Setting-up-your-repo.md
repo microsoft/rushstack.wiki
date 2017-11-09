@@ -81,7 +81,7 @@ Note: When using Rush, we recommend to avoid project-specific **.gitignore** fil
 
 In order to build your projects, Rush will look for a `build` script in the `scripts` section of your `package.json` file. (Prior to Rush 4, it also looked for `clean` and `test` scripts, but that is no longer the case.)  For example:
 
-```json
+```
 {
   ...
   "scripts": {
