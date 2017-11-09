@@ -1,4 +1,4 @@
-The  [rush-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/rush/rush-lib/src/rush-schema.json) JSON schema defines some additional settings you can specify in **rush.json**.
+The  [rush-schema.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush-lib/src/schemas/rush.schema.json) JSON schema defines some additional settings you can specify in **rush.json**.
 
 ## projectFolderMinDepth: Controlling folder size
 
@@ -49,7 +49,7 @@ Rush can help, though.  The "gitPolicy" setting in **rush.json** allows you to s
   },
 ```
 
-Whenever the developer runs "rush install", Rush will check that their e-mail address follows one of the patterns.  If not, it displays a warning like this:
+Whenever the developer runs `rush install`, Rush will check that their e-mail address follows one of the patterns.  If not, it displays a warning like this:
 
 ```
 $ rush install
@@ -84,9 +84,9 @@ Continuing the example scenario from [[Setting up your repo|Rush ~ Setting up yo
 
 ```JavaScript
 {
-  "rushMinimumVersion": "2.5.0",
-  "npmVersion": "4.5.0",
-  "nodeSupportedVersionRange": ">=6.9.0 <7.0.0",
+  "rushVersion": "4.0.0",
+  "npmVersion": "5.5.1",
+  "nodeSupportedVersionRange": ">=8.9.0 <9.0.0",
 
   "approvedPackagesPolicy": {
     "reviewCategories": [ "published", "internal" ],
@@ -147,4 +147,4 @@ Rush has no way to detect whether an NPM package is for the browser or not.  Sin
 
 #### How approvals work
 
-Whenever "rush install" is run, the content in these files will be broadened to match the current contents of package.json.  This file should be committed to Git.  When the developer creates a pull request, the PR diff can be used e.g. to trigger a special approval.
+Whenever `rush install` is run, the content in these files will be broadened to match the current contents of package.json.  This file should be committed to Git.  When the developer creates a pull request, the PR diff can be used e.g. to trigger a special approval.

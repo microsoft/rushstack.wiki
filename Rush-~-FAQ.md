@@ -18,7 +18,7 @@ Nope!  Rush works within the existing systems and standards.  It just does thing
 
 ### Have you heard of Yarn or pnpm?
 
-Yes, we're very interested in these tools!  They both promise to make "npm install" go a lot faster.  **Yarn** is a faster implementation of NPM's wacky node_modules layout, whereas **[pnpm](https://github.com/pnpm/pnpm)** replaces it with a different layout that greatly simplifies the install algorithm.  Since Rush runs `npm install` behind the scenes, and both of these tools are drop-in replacements for`npm install`, it would be pretty straightforward for Rush to support them.  Unfortunately both tools seem to be not quite production ready -- last we checked, neither is able to successfully install our production repositories.  :-(  As soon as that changes, we'll certainly jump on board.
+Yes, we're very interested in these tools!  They both promise to make `npm install` go a lot faster.  **Yarn** is a faster implementation of NPM's wacky node_modules layout, whereas **[pnpm](https://github.com/pnpm/pnpm)** replaces it with a different layout that greatly simplifies the install algorithm.  Since Rush runs `npm install` behind the scenes, and both of these tools are drop-in replacements for`npm install`, it would be pretty straightforward for Rush to support them.  Unfortunately both tools seem to be not quite production ready -- last we checked, neither is able to successfully install our production repositories.  :-(  As soon as that changes, we'll certainly jump on board.
 
 ### After installing Rush, why am I stilling see the old version?
 
@@ -58,10 +58,10 @@ C:\Program Files (x86)\nodist
 
 If you install packages from a custom NPM registry (e.g. a private server for your company or a caching proxy), then your project maintainer will instruct you to add special configuration settings in your .npmrc file.  If these settings are incorrect, "npm install" may report confusing errors that seem to indicate a network failure.  It's important to understand that the NPM tool looks for ".npmrc" files multiple locations (and ignores other locations).
 
-Without Rush, NPM looks for ".npmrc" in these two places, *and merges their contents*:
+Without Rush, NPM looks for "**.npmrc**" in these two places, *and merges their contents*:
 - in the same folder as your package.json (useful for storing project-specific settings in Git)
 - in your user home directory (your authentication token goes here)
 
-When Rush invokes "npm install", it looks for ".npmrc" in these two places:
-- "./common/config/rush/.npmrc" (which gets copied to "./common/temp/.npmrc" during install)
+When Rush invokes "npm install", it looks for "**.npmrc**" in these two places:
+- "**./common/config/rush/.npmrc**" (which gets copied to "**./common/temp/.npmrc**" during install)
 - in your user home directory
