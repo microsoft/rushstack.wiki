@@ -54,7 +54,7 @@ In the past, developers could install any version of Rush that satisfies the `ru
 
 - When a bug or compatibility issue occurred, people would have trouble reproducing it
 - If the latest Rush release contained a bug, there was no easy way to downgrade everyone while waiting for a fix
-- Certain class of bugs (e.g. shrinkwrap file format changes) arise only when your Rush version is different from the person who ran `rush generate`
+- A certain class of bugs (e.g. shrinkwrap file format changes) arise only when your Rush version is different from the person who ran `rush generate`
  
 Rush 4 solves all these problems by replacing `rushMinimumVersion` with an explicit `rushVersion`.  When you invoke Rush 4 from the command line, the “version selector” feature will examine this setting and automatically install that version of the engine (i.e. **rush-lib** package).  Regardless of which version of Rush a developer installed globally, inside a given repo the Rush tool will behave like the release specified in **rush.json**.  Even the `rush –h` command line help will be from this version.  (It even works for previous Rush versions -- Rush 4 will simply install the rushMinimumVersion.)
  
