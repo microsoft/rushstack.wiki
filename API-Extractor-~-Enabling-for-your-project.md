@@ -73,7 +73,7 @@ const extractor: Extractor = new Extractor(config, options);
 extractor.analyzeProject();
 ```
 
-Unlike the command-line, the library API also enables you to provide an already initialized TypeScript compiler state at runtime, via the [IExtractorOptions interface]().  This allows you to reuse the exact same configuration that your build scripts provided to the **typescript** engine.  It is also faster, because it avoids invoking the compiler analysis a second time on the same input files.
+Unlike the command-line, the library API also enables you to provide an already initialized TypeScript compiler state at runtime, via the [IExtractorOptions interface](https://microsoft.github.io/web-build-tools/api/api-extractor.iextractoroptions.html).  This allows you to reuse the exact same configuration that your build scripts provided to the **typescript** engine.  It is also faster, because it avoids invoking the compiler analysis a second time on the same input files.
 
 Here's how to provide the `ts.Program` compiler state:
 
@@ -90,6 +90,7 @@ const parsedCommandLine: ts.ParsedCommandLine = ts.parseJsonConfigFileContent(
 const program: ts.Program = ts.createProgram(parsedCommandLine.fileNames,
   parsedCommandLine.options);
 
+// The IExtractorConfig interface represents the API Extractor config file contents
 const config: IExtractorConfig = {
   compiler: {
     configType: 'runtime',
@@ -100,9 +101,14 @@ const config: IExtractorConfig = {
   }
 };
 
+// The IExtractorOptions interface represents additional runtime state
+// that is NOT part of the config file
 const options: IExtractorOptions = {
+  // Whether this is a production build or not
   localBuild: process.argv.indexOf('--ship') < 0,
+  // A compiler object, since we specified configType=runtime above
   compilerProgram: program,
+  // A custom logging function
   customLogger: {
     logVerbose: (message: string) => { /* don't log verbose messages */ }
   }
