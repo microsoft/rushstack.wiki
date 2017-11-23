@@ -55,6 +55,7 @@ If your TypeScript project is compiled using a system of build scripts, you can 
 ```typescript
 import { Extractor, IExtractorConfig, IExtractorOptions } from '@microsoft/api-extractor';
 
+// This interface represents the API Extractor config file contents
 const config: IExtractorConfig = {
   compiler: {
     configType: 'tsconfig',
@@ -65,7 +66,13 @@ const config: IExtractorConfig = {
   }
 };
 
+// This interface provides additional runtime state
+// that is NOT part of the config file
 const options: IExtractorOptions = {
+  // Indicates that API Extractor is running as part of a local build,
+  // e.g. on developer's machine. For example, if the *.api.ts output file 
+  // has differences, it will be automatically overwritten for a
+  // local build, whereas this should report an error for a production build. 
   localBuild: process.argv.indexOf('--ship') < 0
 }
 
@@ -90,7 +97,7 @@ const parsedCommandLine: ts.ParsedCommandLine = ts.parseJsonConfigFileContent(
 const program: ts.Program = ts.createProgram(parsedCommandLine.fileNames,
   parsedCommandLine.options);
 
-// The IExtractorConfig interface represents the API Extractor config file contents
+// This interface represents the API Extractor config file contents
 const config: IExtractorConfig = {
   compiler: {
     configType: 'runtime',
@@ -101,13 +108,18 @@ const config: IExtractorConfig = {
   }
 };
 
-// The IExtractorOptions interface represents additional runtime state
+// This interface provides additional runtime state
 // that is NOT part of the config file
 const options: IExtractorOptions = {
-  // Whether this is a production build or not
+  // Indicates that API Extractor is running as part of a local build,
+  // e.g. on developer's machine. For example, if the *.api.ts output file 
+  // has differences, it will be automatically overwritten for a
+  // local build, whereas this should report an error for a production build. 
   localBuild: process.argv.indexOf('--ship') < 0,
+
   // A compiler object, since we specified configType=runtime above
   compilerProgram: program,
+
   // A custom logging function
   customLogger: {
     logVerbose: (message: string) => { /* don't log verbose messages */ }
