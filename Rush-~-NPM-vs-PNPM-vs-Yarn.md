@@ -16,4 +16,21 @@ PNPM has a few other benefits:
 * **Simpler structure** – this will enable to more easily implement Rush feature requests such as repo-to-repo linking.
 
 ## How to tell Rush which package manager to use
-Switching between PNPM and NPM is fairly trivial. Simply open your `rush.json` file, and either set the `npmVersion` or `pnpmVersion` field to whichever version of the package manager you are interested in doing. For example, this repository is using pnpm, and the `rush.json` file looks like [this](https://github.com/Microsoft/web-build-tools/blob/master/rush.json#L2). The `office-ui-fabric-react` repository is currently using NPM, and has a `rush.json` which looks like [this](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/rush.json#L2). **Note that they are using NPM 5, which is not fully supported by Rush!**
+Switching between PNPM and NPM is fairly trivial. Simply open your `rush.json` file, and either set the `npmVersion` or `pnpmVersion` field to whichever version of the package manager you are interested in doing.
+
+For example, this repository is using PNPM, and the `rush.json` file looks like [this](https://github.com/Microsoft/web-build-tools/blob/master/rush.json#L2):
+```
+{
+  "pnpmVersion": "1.25.1",
+  ...
+}
+```
+
+The [office-ui-fabric-react](https://github.com/OfficeDev/office-ui-fabric-react) repository is currently using NPM, and has a `rush.json` which looks like [this](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/rush.json#L2):
+```
+{
+  "npmVersion": "5.5.1",
+  ...
+}
+```
+**Note that they are using NPM 5, which is not fully supported by Rush!**
