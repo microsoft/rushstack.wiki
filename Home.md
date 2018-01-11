@@ -24,6 +24,9 @@ Testing locally, in web-build-tools, PNPM appears to greatly improve rush genera
 * **Rigor** – PNPM creates links in the node_modules folder *only* for direct dependencies. This means you can’t accidentally `require()` things that aren’t in your package.json, which can lead to strange errors for consumers of your library.
 * **Simpler structure** – this will enable to more easily implement Rush feature requests such as repo-to-repo linking.
 
+### How to use PNPM
+Simply change the `npmVersion` field in your `package.json` to `pnpmVersion`, as documented in the "How to tell Rush which package manager to use" section of [this page](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-NPM-vs-PNPM-vs-Yarn#how-to-tell-rush-which-package-manager-to-use).
+
 # November 3, 2017 - Rush 4 released!
 
 We’re excited to announce Rush version 4!  First things first...
