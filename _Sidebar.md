@@ -22,6 +22,7 @@ Rush: Advanced Topics<br/>
 ◾ [[Managing change logs|Rush ~ Managing change logs]]<br/>
 ◾ [[Pinned versions|Rush ~ Pinned versions]]<br/>
 ◾ [[Config file reference|Rush ~ Config file reference]]<br/>
-◾ [[Publishing packages|Rush ~ Publish]]
+◾ [[Publishing packages|Rush ~ Publish]]<br/>
+◾ [[NPM vs PNPM vs Yarn|Rush ~ NPM vs PNPM vs Yarn]]
 
 [API Reference (new!)](https://microsoft.github.io/web-build-tools/api/)
