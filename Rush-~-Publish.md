@@ -2,6 +2,22 @@
 
 There are two stages in a Rush publishing flow. The first stage is during development. Developers are asked to provide change files to track changes that deserve a space in change log. The second stage is at publishing time. Rush can be used to gather all change files to increase version, update change log, and publish new packages to a npm registry. 
 
+**Table of Contents**
+
+- [Track Changes](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-Publish#track-changes)
+
+    [How to enforce developers to provide change files](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-Publish#how-to-enforce-developers-to-provide-change-files)
+
+    [How a developer generates change files](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-Publish#how-a-developer-generates-change-files)
+
+- [Publish packages](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-Publish#publish-packages)
+
+    [Dry run mode](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-Publish#dry-run-mode)
+
+    [Publish mode](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-Publish#publish-mode)
+
+- [Summary](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-Publish#summary)
+
 ## Track Changes
 
 Only changes to public packages need to be tracked. People can control which package should get published and which package should not get published in rush.json by specifying field [shouldPublish](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-Setting-up-your-repo). Once public packages have been defined, repo admins can enforce developers to provide change files if they have modified any public packages. Developers can use a tool to generate change files after answering a few questions.
