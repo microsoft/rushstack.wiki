@@ -110,7 +110,7 @@ You need two steps to publish your packages when version policies are used. The 
 
 #### Command to increase version
 
-`rush bump`
+`rush version --bump`
 
 Running `rush bump` will increase package versions based on their associated version policies.
 
