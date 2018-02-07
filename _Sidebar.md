@@ -27,4 +27,5 @@ Rush: Advanced Topics<br/>
 
 [API Reference (new!)](https://microsoft.github.io/web-build-tools/api/)
 
-Need help? Try our [Gitter Chat Room](https://gitter.im/web-build-tools/web-build-tools)!
+*Need a quick answer?*<br />
+→ Try our [Gitter chat room](https://gitter.im/web-build-tools/web-build-tools)!
