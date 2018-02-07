@@ -26,3 +26,5 @@ Rush: Advanced Topics<br/>
 ◾ [[NPM vs PNPM vs Yarn|Rush ~ NPM vs PNPM vs Yarn]]
 
 [API Reference (new!)](https://microsoft.github.io/web-build-tools/api/)
+
+Need help? Try our [Gitter Chat Room](https://gitter.im/web-build-tools/web-build-tools)!
