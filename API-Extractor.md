@@ -22,11 +22,11 @@
 
 - Detect a project's exported API surface
 - Capture the contracts in a concise report designed to facilitate review
-- Warn about common mistakes (e.g. missing exports, inconsistent visibility, etc)
-- Generate \*.d.ts rollup files
-- Generate API documentation in portable format that's easy to integrate with your publishing pipeline
+- Warn about common mistakes (e.g. missing exports, inconsistent visibility, etc.)
+- Generate \*.d.ts rollups
+- Output API documentation in a portable format that's easy to integrate with your publishing pipeline
 
-Best of all, **API Extractor** is free and open source.  Community contributions are welcome!
+Best of all, **API Extractor** is free and open source.  Join the community and create a pull request!
 
 <!-- ---------------------------------------------------------------------------- -->
 <!-- Text above this line should stay in sync with api-extractor's README.md file -->
