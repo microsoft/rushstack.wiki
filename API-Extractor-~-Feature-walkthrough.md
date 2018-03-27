@@ -149,12 +149,12 @@ Having this synopsis in one easy-to-review report is very powerful.  Turning on 
 
 Each of the above files builds into a corresponding set of intermediary outputs:
 
-> lib/index.d.ts
-> lib/index.js
-> lib/log/Log.d.ts
-> lib/log/Log.js
-> lib/log/ILogHandler.d.ts
-> lib/log/ILogHandler.js
+> lib/index.d.ts<br/>
+> lib/index.js<br/>
+> lib/log/Log.d.ts<br/>
+> lib/log/Log.js<br/>
+> lib/log/ILogHandler.d.ts<br/>
+> lib/log/ILogHandler.js<br/>
 > *. . .*
 
 We can use a linker such as [Webpack](https://webpack.js.org) to roll up the \*.js files into a single output:  **dist/sp-core-library.js**
