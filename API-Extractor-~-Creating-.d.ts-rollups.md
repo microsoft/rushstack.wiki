@@ -75,7 +75,7 @@ This is an advanced scenario that assumes you will be publishing parallel releas
 
 
 
-Configuring **API Extractor** for this is actually fairly easy -- simply set `trimming` to **true** in the **api-extractor.json** config file seen above.  (For **gulp-core-build**,  instead set `dtsRollupTrimming` to **true**.)  
+Configuring **API Extractor** for this is actually fairly easy -- simply set `trimming` to **true** in the **api-extractor.json** config file seen above.  (For **gulp-core-build**,  instead set `dtsRollupTrimming` to **true**.)  Also update your `typings` field in **package.json** to something like **dist/internal/my-project.d.ts**.
 
 The real work item is to set up your build process to write corresponding outputs into the three separate folders.  Typically the operation would go like this:
 
