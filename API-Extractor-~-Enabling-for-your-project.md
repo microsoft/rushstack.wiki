@@ -18,7 +18,7 @@ Next, create a config file `api-extractor.json` for your project. Here's a simpl
     "rootFolder": "."
   },
   "project": {
-    "entryPointSourceFile": "src/index.ts"
+    "entryPointSourceFile": "lib/index.d.ts"
   }
 }
 ```
@@ -31,26 +31,32 @@ More information about this file format:
 
 - [api-extractor-defaults.json](https://github.com/Microsoft/web-build-tools/blob/master/apps/api-extractor/src/extractor/api-extractor-defaults.json) - the default values
 
-Finally, invoke the api-extractor tool in your project folder, like this:
+Finally, compile your project and then invoke the **api-extractor** tool in your project folder, like this:
 
 ```
 C:\> cd my-project
 C:\my-project> api-extractor run
 ```
 
-If the config file is not in your project root folder, you can specify it's location using the `--config` option.  For a non-production build, you should also include the `--local` option. For example:  
+If the config file is not in your project root folder, you can specify its location using the `--config` option.  For a non-production build, you should also include the `--local` option. For example:  
 
 ```
 C:\> cd my-project
 C:\my-project> api-extractor run --config .\config\api-extractor.json --local
 ```
 
-For more information about command-line options, try `api-extractor run -h`.
+For more information about command-line options, try: `api-extractor run -h`
+
+
+
+>  **IMPORTANT:**  You must compile your project before invoking **API Extractor**.  As of version 5, **api-extractor** processes the compiler's \*.d.ts outputs, not your TypeScript source files.  (This change makes it easier to support non-TypeScript projects that emit typings as output, and it also simplifies the \*.d.ts rollup stage.)
+
+
 
 
 # 2. Using a NodeJS build script
 
-If your TypeScript project is compiled using a system of build scripts, you can also invoke **API Extractor** using the [library API](https://microsoft.github.io/web-build-tools/api/api-extractor.html).  It accepts the same configuration structure as the `api-extractor.json`.  Here's a basic example:
+If your TypeScript project is compiled using build scripts, you can also invoke **API Extractor** using its [library API](https://microsoft.github.io/web-build-tools/api/api-extractor.html).  It accepts the same configuration structure as the `api-extractor.json`.  Here's a basic example:
 
 ```typescript
 import { Extractor, IExtractorConfig, IExtractorOptions } from '@microsoft/api-extractor';
@@ -62,7 +68,7 @@ const config: IExtractorConfig = {
     rootFolder: process.cwd()
   },
   project: {
-    entryPointSourceFile: 'src/index.ts'
+    entryPointSourceFile: 'lib/index.d.ts'
   }
 };
 
@@ -80,7 +86,7 @@ const extractor: Extractor = new Extractor(config, options);
 extractor.analyzeProject();
 ```
 
-Unlike the command-line, the library API also enables you to provide an already initialized TypeScript compiler state at runtime, via the [IExtractorOptions interface](https://microsoft.github.io/web-build-tools/api/api-extractor.iextractoroptions.html).  This allows you to reuse the exact same configuration that your build scripts provided to the **typescript** engine.  It is also faster, because it avoids invoking the compiler analysis a second time on the same input files.
+Unlike the command-line, the library API also enables you to provide an already initialized TypeScript compiler state at runtime, via the [IExtractorOptions interface](https://microsoft.github.io/web-build-tools/api/api-extractor.iextractoroptions.html).  This allows you to reuse the exact same configuration that your build scripts provided to the TypeScript compiler API. 
 
 Here's how to provide the `ts.Program` compiler state:
 
@@ -104,7 +110,7 @@ const config: IExtractorConfig = {
     rootFolder: process.cwd()
   },
   project: {
-    entryPointSourceFile: 'src/index.ts'
+    entryPointSourceFile: 'lib/index.d.ts'
   }
 };
 
@@ -133,6 +139,8 @@ extractor.analyzeProject();
 For a real world example, take a look at [ApiExtractorTask.ts](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build-typescript/src/ApiExtractorTask.ts) from **gulp-core-build**.
 
 
+
+
 # 3. If you use gulp-core-build...
 
 **API Extractor** is already integrated into Microsoft's **gulp-core-build** toolchain.  To enable it, you simply add config file to your project, like this:
@@ -143,17 +151,23 @@ For a real world example, take a look at [ApiExtractorTask.ts](https://github.co
   "enabled": true,
   "apiReviewFolder": "../common/reviews/api",
   "apiJsonFolder": "./lib",
-  "entry": "src/index.ts"
+  "entry": "lib/index.d.ts"
 }
 ```
 
+> **NOTE**: Although the **gulp-core-build** task's config file is also called "**api-extractor.json**", the JSON schema is completely different and considerably simpler.
+
+
+
 The configuration settings in detail:
 
-| Setting                    | What it does                    |
-| :------------------------- | :------------------------------ |
-| enabled                    | Whether the api-extractor task should run during the build. |
-| apiReviewFolder            | Where to write the \*.api.ts output file.  This file should be tracked by git, and used to trigger a PR approval policy. |
-| apiJsonFolder              | Where to write the \*.api.json output file, used to generate documentation. |
-| entry                      | The TypeScript entry point.  This should match the "main" and "entry" fields in your **package.json** file (except that "entry" identifies the source file, not the target files).  |
+| Setting           | What it does                                                 |
+| :---------------- | :----------------------------------------------------------- |
+| enabled           | Whether the **API Extractor** task should run during the build. |
+| entry             | The TypeScript entry point.  This should match the "main" and "entry" fields in your **package.json** file (except that "entry" identifies the source file, not the target files). |
+| apiReviewFolder   | Where to write the \*.api.ts output file.  This file should be tracked by git, and used to trigger a PR approval policy.  The default value is "**./etc**". |
+| apiJsonFolder     | Where to write the \*.api.json output file, used to generate documentation.  The default value is "**./dist**". |
+| generateDtsRollup | If true, then API Extractor will generate *.d.ts rollup files for this project.  The default value is **false**. |
+| dtsRollupTrimming | Only used if `generateDtsRollup` is **true**.  If `dtsRollupTrimming` is **true**, then the  **API Extractor** task will generate separate \*.d.ts rollup files for internal, beta, and public release types; otherwise a single *.d.ts file will be generated with no trimming. |
 
-That's it!  To see an example config file, take a look at [config/api-extractor.json](https://github.com/Microsoft/web-build-tools/blob/master/core-build/gulp-core-build/config/api-extractor.json) for **gulp-core-build** itself.
+That's it!  To see an example config file, take a look at [config/api-extractor.json](https://github.com/Microsoft/web-build-tools/blob/master/libraries/node-core-library/config/api-extractor.json) for **node-core-library**.
