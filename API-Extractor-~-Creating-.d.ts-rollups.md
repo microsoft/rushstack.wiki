@@ -1,6 +1,10 @@
 ## \*.d.ts rollup without trimming
 
-If you want to create a \*.d.ts rollup for your project, add a "dtsRollup" block to your **api-extractor.json** config file like this:
+If you want to create a \*.d.ts rollup for your project:
+
+
+
+1<!-- -->. Add a `dtsRollup` section to your **api-extractor.json** config file like this:
 
 **api-extractor.json**<br/>
 
@@ -25,7 +29,11 @@ If you want to create a \*.d.ts rollup for your project, add a "dtsRollup" block
 
 
 
-You also need to make sure your **package.json** file has a `typings` field that points to your rollup target file (not the original entry point such as **lib/index.d.ts**).  And you need to add a `tsdoc` field.  For example:
+2<!-- -->.  Make sure your **package.json** file has a `typings` field that points to your rollup target file (not the original entry point such as **lib/index.d.ts**). 
+
+3<!-- -->.  Add a `tsdoc` field as shown below.  
+
+Full example:
 
 **package.json**<br/>
 
@@ -47,9 +55,35 @@ You also need to make sure your **package.json** file has a `typings` field that
 }
 ```
 
-When you invoke **API Extractor**, it should now generate the **dist/my-project.d.ts** file as part of its output.  For a working example, take a look at the [build-tests/api-extractor-test-01](https://github.com/Microsoft/web-build-tools/tree/master/build-tests/api-extractor-test-01) project.
+When you invoke **API Extractor**, it will now generate the **dist/my-project.d.ts** file as part of its output.  For a working example, take a look at the [build-tests/api-extractor-test-01](https://github.com/Microsoft/web-build-tools/tree/master/build-tests/api-extractor-test-01) project.
 
 To learn about other configuration options that control the rollups, see the [IExtractorDtsRollupConfig](https://github.com/Microsoft/web-build-tools/blob/master/apps/api-extractor/src/extractor/IExtractorConfig.ts) interface documentation.
 
 
+
+## \*.d.ts rollup with trimming
+
+This is an advanced scenario that assumes you will be publishing parallel releases of your package.  For example:
+
+| NPM Package Version          | Publish Folder | Trimming                                    |
+| ---------------------------- | -------------- | ------------------------------------------- |
+| my-project@1.0.0-internal \* | dist/internal/ | none                                        |
+| my-project@1.0.0-beta        | dist/beta/     | excludes `@internal`, and `@alpha`          |
+| my-project@1.0.0             | dist/public/   | excludes `@internal`, `@alpha`, and `@beta` |
+
+*\* The **my-project@1.0.0-internal** version typically will be published to a private NPM registry.*
+
+
+
+Configuring **API Extractor** for this is actually fairly easy -- simply set `trimming` to **true** in the **api-extractor.json** config file seen above.  (For **gulp-core-build**,  instead set `dtsRollupTrimming` to **true**.)  
+
+The real work item is to set up your build process to write corresponding outputs into the three separate folders.  Typically the operation would go like this:
+
+1. Build all your outputs into **dist/internal/**.
+2. Run API Extractor to write a \*.d.ts rollup to **dist/internal/my-project.d.ts**.
+3. Copy your **package.json** into **dist/internal/**, possibly removing unnecessary entries.
+4. Run `npm publish` in the **dist/internal/** folder.
+5. Repeat the above steps for **dist/beta** and **dist/public**.
+
+For a working example that shows the different levels of trimming, take a look at the [build-tests/api-extractor-test-04](https://github.com/Microsoft/web-build-tools/tree/master/build-tests/api-extractor-test-04) project.
 
