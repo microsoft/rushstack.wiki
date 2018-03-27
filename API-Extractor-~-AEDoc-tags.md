@@ -13,6 +13,10 @@ Key goals of the "AEDoc" syntax:
 * **Back-end agnostic** - AEDoc does not informally "pass through" HTML or Markdown codes; the API JSON files use a rich text element stream that is suitable for producing consistent results in multiple formats (e.g. HTML, Markdown, PDF, or a proprietary system)
 
 
+> **UPDATE**: We're working to standardize the syntax used by various tools that process TypeScript source code.  Eventually AEDoc will align with this effort.  If you're interested, please check out the [Microsoft/tsdoc](https://github.com/Microsoft/tsdoc) project.
+
+
+
 ## AEDoc comment structure
 
 Here's some sample TypeScript code that illustrates how AEDoc markup looks:
@@ -86,7 +90,7 @@ The release tag applies recursively to members of a container (e.g. class or int
 
 Lastly, note that certain logical rules apply.  For example, a `@public` function should not return a `@beta` type.  A `@beta` class should not inherit from an `@internal` base class.  etc.  **API Extractor** does not currently validate these rules, but it will soon.
 
- 
+
 ## AEDoc tags
 
 Here is a full listing of all currently supported AEDoc tags:
