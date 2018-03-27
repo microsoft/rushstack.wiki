@@ -67,11 +67,11 @@ This is an advanced scenario that assumes you will be publishing parallel releas
 
 | NPM Package Version          | Publish Folder | Trimming                                    |
 | ---------------------------- | -------------- | ------------------------------------------- |
-| my-project@1.0.0-internal \* | dist/internal/ | none                                        |
-| my-project@1.0.0-beta        | dist/beta/     | excludes `@internal`, and `@alpha`          |
-| my-project@1.0.0             | dist/public/   | excludes `@internal`, `@alpha`, and `@beta` |
+| my-project\@1.0.0-internal \* | dist/internal/ | none                                        |
+| my-project\@1.0.0-beta        | dist/beta/     | excludes `@internal`, and `@alpha`          |
+| my-project\@1.0.0             | dist/public/   | excludes `@internal`, `@alpha`, and `@beta` |
 
-*\* The **my-project@1.0.0-internal** version typically will be published to a private NPM registry.*
+*\* The **my-project\@1.0.0-internal** version typically will be published to a private NPM registry.*
 
 
 
