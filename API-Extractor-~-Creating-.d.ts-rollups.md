@@ -42,14 +42,14 @@ You also need to make sure your **package.json** file has a `typings` field that
     "build": "node build.js"
   },
   "devDependencies": {
-    "@microsoft/api-extractor": "5.6.1"
+    "@microsoft/api-extractor": "^5.6.1"
   }
 }
 ```
 
-When you invoke **API Extractor**, it should now generate the **dist/my-project.d.ts** file as part of its output.
+When you invoke **API Extractor**, it should now generate the **dist/my-project.d.ts** file as part of its output.  For a working example, take a look at the [build-tests/api-extractor-test-01](https://github.com/Microsoft/web-build-tools/tree/master/build-tests/api-extractor-test-01) project.
 
-To learn about other configuration options that control this process, take a look at the [IExtractorDtsRollupConfig](https://github.com/Microsoft/web-build-tools/blob/master/apps/api-extractor/src/extractor/IExtractorConfig.ts)  interface documentation.
+To learn about other configuration options that control the rollups, see the [IExtractorDtsRollupConfig](https://github.com/Microsoft/web-build-tools/blob/master/apps/api-extractor/src/extractor/IExtractorConfig.ts) interface documentation.
 
 
 
