@@ -71,7 +71,7 @@ This is an advanced scenario that assumes you will be publishing parallel releas
 | my-project@<!-- -->1.0.0-beta        | dist/beta/     | excludes `@internal`, and `@alpha`          |
 | my-project@<!-- -->1.0.0             | dist/public/   | excludes `@internal`, `@alpha`, and `@beta` |
 
-*\* The **my-project@<!-- -->1.0.0-internal** version typically will be published to a private NPM registry.*
+*\* The **my-project@<!-- -->1.0.0-internal** version typically would be published only to a private NPM registry for first-party development.*
 
 
 
