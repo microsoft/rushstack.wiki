@@ -11,7 +11,7 @@ export { default as ILogHandler } from './log/ILogHandler';
 
 These definitions come from three other source files (excerpted here for brevity):
 
-**log/Log.ts**<br/>
+**src/log/Log.ts**<br/>
 ```TypeScript
 import DefaultLogHandler from './DefaultLogHandler';
 import ILogHandler from './ILogHandler';
@@ -27,9 +27,9 @@ export default class Log {
 
   /**
    * Configures the logger with a different target.
-   * @internal
+   * @beta
    */
-  public static _initialize(logHandler: ILogHandler): void {
+  public static initialize(logHandler: ILogHandler): void {
     Log._logHandler = logHandler;
   }
 
@@ -63,11 +63,11 @@ export default class Log {
 
 ```
 
-**log/ILogHandler.ts**<br/>
+**src/log/ILogHandler.ts**<br/>
 ```TypeScript
 /**
  * The redirectable implementation for the Log class.
- * @alpha
+ * @beta
  */
 export interface ILogHandler {
   verbose(source: string, message: string): void;
@@ -79,8 +79,10 @@ export interface ILogHandler {
 export default ILogHandler;
 ```
 
-**log/DefaultLogHandler.ts**<br/>
+**src/log/DefaultLogHandler.ts**<br/>
 *(private in this example, so its implementation is unimportant and left to your imagination.)*
+
+
 
 ## The API Review File (*.api.ts)
 
@@ -108,7 +110,7 @@ This setup enables us to define a PR policy that requires approval from a projec
 
 **sp-core-library.api.ts**<br/>
 ```TypeScript
-// @alpha
+// @beta
 interface ILogHandler {
   // (undocumented)
   error(source: string, error: Error): void;
@@ -122,8 +124,8 @@ interface ILogHandler {
 
 // @public
 class Log {
-  // @internal
-  public static _initialize(logHandler: ILogHandler): void;
+  // @beta
+  public static initialize(logHandler: ILogHandler): void;
   public static error(source: string, error: Error): void;
   public static info(source: string, message: string): void;
   public static verbose(source: string, message: string): void;
@@ -141,7 +143,67 @@ From the perspective of a reviewer:
 
 Having this synopsis in one easy-to-review report is very powerful.  Turning on **API Extractor** for a project is often an enlightening moment.  ("What is THAT doing in there?!  These names are pretty confusing!  Why didn't anyone write documentation?!" and so forth.)  Although we may work with these source files every day, it's easy to miss the big picture without a tool to visualize it.
 
-# The API JSON File (*.api.json)
+
+
+## The *.d.ts Rollup File
+
+Each of the above files builds into a corresponding set of intermediary outputs:
+
+> lib/index.d.ts
+> lib/index.js
+> lib/log/Log.d.ts
+> lib/log/Log.js
+> lib/log/ILogHandler.d.ts
+> lib/log/ILogHandler.js
+> *. . .*
+
+We can use a linker such as [Webpack](https://webpack.js.org) to roll up the \*.js files into a single output:  **dist/sp-core-library.js**
+
+In the same way, **API Extractor** can produce a rollup for your \*.d.ts files: **dist/sp-core-library.d.ts**
+
+Optionally, we can enable \*.d.ts trimming to exclude the `@beta` members from the rollup file.  The result might look like this:
+
+```typescript
+/* Excluded from this release type: ILogHandler */
+
+/**
+ * The Log class provides static methods for logging messages at different levels (verbose,
+ * info, warning, error) and with context information. Context information helps identify
+ * which component generated the messages and makes the messages useful and filterable.
+ * @public
+ */
+export declare class Log {
+  private static _logHandler;
+
+  /* Excluded from this release type: _initialize */
+    
+  /**
+   * Logs a verbose message
+   * @param   source - the source from where the message is logged, e.g., the class name.
+   *          The source provides context information for the logged message.
+   *          If the source's length is more than 20, only the first 20 characters are kept.
+   * @param   message - the message to be logged
+   *          If the message's length is more than 100, only the first 100 characters are kept.
+   */
+  public static verbose(source: string, message: string, scope?: ServiceScope): void;
+
+  . . .
+  public static info(source: string, message: string): void;
+
+  . . .
+  public static warn(source: string, message: string): void;
+
+  . . .
+  public static error(source: string, error: Error): void;
+}
+```
+
+With this feature, when developers are targeting production, they no longer have to worry about accidentally taking a dependency on your unstable **initialize()** function. It won't even appear in their VS Code IntelliSense!  They would need to explicitly opt-in to the "beta" release to get those definitions. (Similarly, `@internal` and `@alpha` APIs would only be accessible to first-party developers who are targeting an "internal" release.)
+
+
+
+
+## The API JSON File (*.api.json)
 
 For each project, **API Extractor** also outputs a JSON file that can be used to generate online documentation using the [[api-documenter tool|API-Extractor-~-Rendering-API-docs]].  For example, our **sp-core-library** gets rendered [like this](https://docs.microsoft.com/en-us/javascript/api/sp-core-library).
 
@@ -208,6 +270,6 @@ However, this is just one possibility.  The API JSON files have a simple format 
 }
 ```
 
-Complete documentation of this file format is provided in the JSON Schema [api-json-schema.json](https://raw.githubusercontent.com/Microsoft/web-build-tools/master/apps/api-extractor/src/schemas/api-json-schema.json), which every API JSON file conforms to.
+Complete documentation of this file format is provided in the JSON Schema [api-json-schema.json](https://raw.githubusercontent.com/Microsoft/web-build-tools/master/apps/api-extractor/src/api/api-json.schema.json), which every API JSON file conforms to.
 
 The API JSON file does not need to be tracked by Git.  However, it should be included with your other outputs when publishing an NPM package, because **api-extractor** will use it to resolve `{@inheritdoc}` and `{@link}` references for projects that consume your library.
