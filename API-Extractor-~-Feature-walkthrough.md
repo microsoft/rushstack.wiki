@@ -175,7 +175,7 @@ Optionally, we can enable \*.d.ts trimming to exclude the `@beta` members from t
 export declare class Log {
   private static _logHandler;
 
-  /* Excluded from this release type: _initialize */
+  /* Excluded from this release type: initialize */
     
   /**
    * Logs a verbose message
