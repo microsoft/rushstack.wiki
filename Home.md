@@ -1,3 +1,11 @@
+# March 26, 2018 - API Extractor now supports \*.d.ts rollups
+
+As of version 5.6.0, **API Extractor** can now generate rollups for your \*.d.ts files, similar to how Webpack generates rollups for your \*.js files.  It can also trim definitions according to their release tags:  For example, if a member is marked as `@internal`, it no longer show up in the VS Code IntelliSense for developers targeting a production release.  Check out the [[Feature walkthrough|API Extractor ~ Feature walkthrough#the-dts-rollup-file]] page for an example usage scenario.  The [[Creating .d.ts rollups|API Extractor ~ Creating .d.ts rollups]] page explains how to configure it.  The \*.d.ts rollup feature was several months in development, and involved a significant [overhaul of the semantic analyzer](https://github.com/Microsoft/web-build-tools/pull/560) that in the future will allow **API Extractor** to support a much broader range of TypeScript constructs (which has been a frequent user request).
+
+# March 5, 2018 - TSDoc project is live
+
+We've launched a new GitHub project [Microsoft/TSDoc](https://github.com/Microsoft/tsdoc) which aims to standardize the JSDoc-style tags used for TypeScript doc comments.  Eventually **API Extractor**'s [AEDoc](https://github.com/Microsoft/web-build-tools/wiki/API-Extractor-~-AEDoc-tags) tags will integrated with the TSDoc standard, to improve interoperability with other documentation tools.
+
 # January 8, 2018 - Rush now has preliminary support for PNPM
 
 We have added support in Rush for the [PNPM package manager](https://github.com/pnpm/pnpm). PNPM has several advantages over NPM, including performance, disk efficiency, rigor and simplicity. The primary idea behind PNPM is to install packages a single time, and construct your node_modules folder using only symlinks. By comparison, NPM imposes a tree of physical folders that often requires excessive duplication of the exact same contents.
