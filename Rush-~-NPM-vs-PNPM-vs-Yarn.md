@@ -33,4 +33,3 @@ The [office-ui-fabric-react](https://github.com/OfficeDev/office-ui-fabric-react
   ...
 }
 ```
-**Note that they are using NPM 5, which is not fully supported by Rush!**
