@@ -26,10 +26,3 @@ For example, this repository is using PNPM, and the `rush.json` file looks like 
 }
 ```
 
-The [office-ui-fabric-react](https://github.com/OfficeDev/office-ui-fabric-react) repository is currently using NPM, and has a `rush.json` which looks like [this](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/rush.json#L2):
-```
-{
-  "npmVersion": "5.5.1",
-  ...
-}
-```
