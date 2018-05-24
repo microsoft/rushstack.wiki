@@ -1,4 +1,4 @@
-## Prerequisites for building this repo
+## Setting up your machine
 
 - **NodeJS 8 or newer**: We recommend to use [nvm](https://github.com/creationix/nvm) (for Mac/Linux) or [nvm-windows](https://github.com/coreybutler/nvm-windows) (for Windows) so that you can easily switch between different NodeJS engine verisons.  When installing NodeJS, make sure to first uninstall any previous versions and clean up their files.  See [FAQ: After installing Rush, why am I stilling see the old version?](https://github.com/Microsoft/web-build-tools/wiki/Rush-~-FAQ#after-installing-rush-why-am-i-stilling-see-the-old-version) for more about this.
 
@@ -13,7 +13,7 @@ C:\>npm install -g gulp
 C:\>npm install -g @microsoft/rush
 ```
 
-## Building this repo
+## Building the projects
 
 We use the [Rush](http://rushjs.io) tool for building projects in the **web-build-tools** monorepo.  
 
