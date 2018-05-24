@@ -46,6 +46,6 @@ C:\Repos\web-build-tools\libraries\rush-core-library>gulp
 
 **Important**: You generally should **not** use the NPM tool when working in a Rush repo.  See the [Rush documentation](http://rushjs.io) for more information about this tool.
 
-## Creating a Pull Request
+## Submitting a Pull Request
 
-To submit a feature for one of the **web-build-tools** project, fork the repo and create a pull request.  If your PR primarily affects a single project, add the project name as a prefix to your PR title.  For example: "**[api-extractor] Added a new API feature**" or "**[node-core-libary] Fixed a bug in the library**".
+We welcome contributions!  To submit a feature for one of the **web-build-tools** projects, fork the repo and create a pull request.  If your PR primarily affects a single project, add the project name as a prefix to your PR title.  For example: "**[api-extractor] Added a new API feature**" or "**[node-core-libary] Fixed a bug in the library**".
