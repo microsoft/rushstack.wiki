@@ -1,6 +1,8 @@
 # web-build-tools
 [[NEWS|Home]]
 
+[[Contributing to this repo]]<br/>
+
 [[API Extractor]]<br/>
 ◾ [[Feature walkthrough|API Extractor ~ Feature walkthrough]]<br/>
 ◾ [[AEDoc tags|API Extractor ~ AEDoc tags]] ★<br/>
