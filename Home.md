@@ -1,3 +1,22 @@
+# June 29, 2018 - Rush 5 released
+
+After a couple months of internal builds (using the "dev" disttag), today we finally published the official release of [Rush 5](https://www.npmjs.com/package/@microsoft/rush/v/5.0.0).  Unlike previous releases which were generally backwards compatible, Rush 5 has a number of **breaking changes**.  That's why we let it bake so long before releasing.
+
+*NOTE: These "breaking changes" should NOT affect you until you update your *rush.json* file to specify `"rushVersion": "5.0.0"`.  Otherwise, Rush's "version selector" feature ensures that you will continue to get the Rush 4 behavior inside your repo folder, even when your globally installed "rush" command is version 5.*
+
+Early next week we'll post some detailed docs and Rush 4->5 migration instructions.  But here's a quick summary of the main changes:
+ 
+- `rush generate` is replaced by a simplified command `rush update` (can also be used instead of `rush install`, except for CI jobs)
+- Some command-line options and config file formats have changed, although the old->new mapping is pretty straightforward
+- There’s a new `rushx` executable that works like `npm run` (but with command-line help and eventually options validation)
+- You can now define global custom commands, that run once for the entire repo
+- We’ve formalized how a CI job [installs Rush and other tools](https://github.com/Microsoft/web-build-tools/blob/93387ba49721794d575f04ff44d4a8234b3a0032/.travis.yml#L8), via the new *common/scripts/install-run.js* and *install-run-rush.js* scripts (which are populated by Rush)
+- The .npmrc file now supports custom environment variables for auth tokens
+- People can use the RUSH_PREVIEW_VERSION environment variable to privately preview new releases of Rush
+- A bunch of bug fixes
+
+See the [CHANGELOG.md file](https://github.com/Microsoft/web-build-tools/blob/master/apps/rush/CHANGELOG.md) for a full list of changes in this release.
+
 # March 26, 2018 - API Extractor now supports \*.d.ts rollups
 
 As of version 5.6.0, **API Extractor** can now generate rollups for your \*.d.ts files, similar to how Webpack generates rollups for your \*.js files.  It can also trim definitions according to their release tags:  For example, if a member is marked as `@internal`, it no longer show up in the VS Code IntelliSense for developers targeting a production release.  Check out the [[Feature walkthrough|API Extractor ~ Feature walkthrough#the-dts-rollup-file]] page for an example usage scenario.  The [[Creating .d.ts rollups|API Extractor ~ Creating .d.ts rollups]] page explains how to configure it.  The \*.d.ts rollup feature was several months in development, and involved a significant [overhaul of the semantic analyzer](https://github.com/Microsoft/web-build-tools/pull/560) that in the future will allow **API Extractor** to support a much broader range of TypeScript constructs (which has been a frequent user request).
