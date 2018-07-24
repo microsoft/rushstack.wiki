@@ -5,7 +5,7 @@
 
 Suppose you simply want to publish API documentation on your GitHub web site, as a collection of [markdown](https://en.wikipedia.org/wiki/Markdown) files (*.md). The steps are pretty straightforward:
 
-1. Install the [api-documenter tool](https://www.npmjs.com/package/@microsoft/api-documienter) from NPM, by running this command:
+1. Install the [api-documenter tool](https://www.npmjs.com/package/@microsoft/api-documenter) from NPM, by running this command:
 
     ```
     npm install -g @microsoft/api-documenter
