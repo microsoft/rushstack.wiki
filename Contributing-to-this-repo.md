@@ -44,8 +44,18 @@ C:\Repos\web-build-tools>cd libraries\rush-core-library
 C:\Repos\web-build-tools\libraries\rush-core-library>gulp
 ```
 
-**Important**: You generally should **not** use the NPM tool when working in a Rush repo.  See the [Rush documentation](http://rushjs.io) for more information about this tool.
+**Important**: You generally should **not** use the NPM tool when working in a Rush repo.  See the [Rush documentation](https://rushjs.io/pages/developer/new_developer/) for more information about this tool.
 
 ## Submitting a Pull Request
 
-We welcome contributions!  To submit a feature for one of the **web-build-tools** projects, fork the repo and create a pull request.  If your PR primarily affects a single project, add the project name as a prefix to your PR title.  For example: "**[api-extractor] Added a new API feature**" or "**[node-core-libary] Fixed a bug in the library**".
+We welcome contributions!  To submit a feature for one of the **web-build-tools** projects:
+
+1. Fork the repo.
+2. Create a Git branch and commit your changes.
+3. If you modified any package.json files, run `rush check` to make sure the versions are consistent.
+4. Run `rush change`; if prompted, enter a change log message, and commit the files that get created.
+5. Create a [pull request](https://help.github.com/articles/creating-a-pull-request/)
+6. If your PR primarily affects a single project, add the project name as a prefix to your PR title.  For example: "**[api-extractor] Added a new API feature**" or "**[node-core-libary] Fixed a bug in the library**".
+7. If the Travis build fails, examine the log files.  Make sure you followed steps 3 and 4 above.
+
+Someone should review your PR within a day or so.  If nobody is responding, please contact the Rush developers via the [web-build-tools Gitter community](https://gitter.im/web-build-tools/web-build-tools).
