@@ -53,7 +53,7 @@ We welcome contributions!  To submit a feature for one of the **web-build-tools*
 1. Fork the repo.
 2. Create a Git branch and commit your changes.
 3. If you modified any package.json files, run `rush check` to make sure the versions are consistent.
-4. Run `rush change`; if prompted, enter a change log message, and commit the files that get created.
+4. Run `rush change`; if prompted, [enter a change log message](https://rushjs.io/pages/best_practices/change_logs/), and commit the files that get created.
 5. Create a [pull request](https://help.github.com/articles/creating-a-pull-request/)
 6. If your PR primarily affects a single project, add the project name as a prefix to your PR title.  For example: "**[api-extractor] Added a new API feature**" or "**[node-core-libary] Fixed a bug in the library**".
 7. If the Travis build fails, examine the log files.  Make sure you followed steps 3 and 4 above.
