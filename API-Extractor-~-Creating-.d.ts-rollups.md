@@ -10,7 +10,7 @@ If you want to create a \*.d.ts rollup for your project:
 
 ```javascript
 {
-  "$schema": "https://dev.office.com/json-schemas/api-extractor/api-extractor.schema.json",
+  "$schema": ""https://developer.microsoft.com/json-schemas/api-extractor/api-extractor.schema.json"",
   "compiler" : {
     "configType": "tsconfig",
     "rootFolder": "."
