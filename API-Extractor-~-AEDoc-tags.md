@@ -253,7 +253,7 @@ class BaseWidget implements IWidget {
 
 ### @preapproved
 
-When an API is marked as `@internal`, this does not prevent its signature from being emitted in the API files (**\*.api.ts**).  This is because an review policy is often interested in internal APIs.  (Is it a breaking change?  Why do we keep adding more junk to that "`InternalUtilities`" class? etc.)  However, if it is not useful to review a particular API item, it can be marked as `@preapproved`.  This prevents it from being emitted in the API file, and thus exempts it from any review policies.
+When an API is marked as `@internal`, this does not prevent its signature from being emitted in the API files (**\*.api.ts**).  This is because a review policy is often interested in internal APIs.  (Is it a breaking change?  Why do we keep adding more junk to that "`InternalUtilities`" class? etc.)  However, if it is not useful to review a particular API item, it can be marked as `@preapproved`.  This prevents it from being emitted in the API file, and thus exempts it from any review policies.
 
 Example:
 ```javascript
