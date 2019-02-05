@@ -1,3 +1,9 @@
+> THIS NEWS FEED IS NO LONGER ACTIVE.  It will eventually be moved to the Rush Stack site.
+
+\>\> For the news about Rush, please see https://rushjs.io/pages/news/
+
+\>\> For the news about API Extractor, please see https://api-extractor.com/pages/news/
+
 # June 29, 2018 - Rush 5 released
 
 After a couple months of internal builds (using the "dev" disttag), today we finally published the official release of [Rush 5](https://www.npmjs.com/package/@microsoft/rush/v/5.0.0).  Unlike previous releases which were generally backwards compatible, Rush 5 has a number of **breaking changes**.  That's why we let it bake so long before releasing.
