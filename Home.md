@@ -1,8 +1,8 @@
 > THIS NEWS FEED IS NO LONGER ACTIVE.  It will eventually be moved to the Rush Stack site.
 
-\>\> For the news about Rush, please see https://rushjs.io/pages/news/
+\>\> For news about Rush, please see https://rushjs.io/pages/news/
 
-\>\> For the news about API Extractor, please see https://api-extractor.com/pages/news/
+\>\> For news about API Extractor, please see https://api-extractor.com/pages/news/
 
 # June 29, 2018 - Rush 5 released
 
